@@ -12,7 +12,7 @@ Ellipse::Ellipse(double r1, double r2, point_t center):
 }
 
 double Ellipse::getArea() const
-{ 
+{
   return r1_ * r2_ * PI;
 }
 
@@ -22,7 +22,7 @@ rectangle_t Ellipse::getFrameRect() const
 }
 
 void Ellipse::move(const point_t &newPos)
-{ 
+{
   center_ = newPos;
 }
 

@@ -14,7 +14,7 @@ double Diamond::getArea() const
   return (d1_ * d2_) / 2.0;
 }
 
-rectangle_t Diamond::getFrameRect() const 
+rectangle_t Diamond::getFrameRect() const
 {
   return {d1_, d2_, center_};
 }
