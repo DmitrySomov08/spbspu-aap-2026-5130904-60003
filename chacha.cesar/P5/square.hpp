@@ -5,19 +5,25 @@
 
 namespace chacha
 {
-  class Square: public Shape
-  {
-  public:
-    Square(double side, const point_t& bottom_left);
-    double getArea() const override;
-    rectangle_t getFrameRect() const override;
-    void move(double dx, double dy) override;
-    void move(const point_t& new_pos) override;
+class Square : public Shape
+{
+ public:
+  Square(double side, const point_t& bottom_left);
 
-  private:
-    double side_;
-    point_t center_;
-  };
-}
+  double getArea() const override;
+
+  rectangle_t getFrameRect() const override;
+
+  void move(double dx, double dy) override;
+
+  void move(const point_t& new_pos) override;
+
+  void scale(double factor) override;
+
+ private:
+  double side_;
+  point_t center_;
+};
+}  // namespace chacha
 
 #endif

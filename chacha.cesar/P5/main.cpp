@@ -1,5 +1,6 @@
 #include <iostream>
 #include <stdexcept>
+
 #include "square.hpp"
 #include "diamond.hpp"
 
@@ -15,8 +16,10 @@ int main()
 
   try
   {
-    const Square sq(sq_side, sq_pos);
-    const Diamond dm(dm_h_diag, dm_v_diag, dm_pos);
+    Shape* shapes[2];
+
+    shapes[0] = new Square(sq_side, sq_pos);
+    shapes[1] = new Diamond(dm_h_diag, dm_v_diag, dm_pos);
 
     double x = 0.0;
     double y = 0.0;
@@ -24,20 +27,36 @@ int main()
 
     if (!(std::cin >> x >> y >> scale))
     {
-      std::cout << "Square area: " << sq.getArea() << "\n";
-      std::cout << "Diamond area: " << dm.getArea() << "\n";
+      for (int i = 0; i < 2; ++i)
+      {
+        std::cout << "Square area: " << shapes[0]->getArea() << "\n";
+        std::cout << "Diamond area: " << shapes[1]->getArea() << "\n";
+      }
       throw std::invalid_argument("Error: invalid input");
     }
 
     if (scale <= 0)
     {
-      std::cout << "Square area: " << sq.getArea() << "\n";
-      std::cout << "Diamond area: " << dm.getArea() << "\n";
+      for (int i = 0; i < 2; ++i)
+      {
+        std::cout << "Square area: " << shapes[0]->getArea() << "\n";
+        std::cout << "Diamond area: " << shapes[1]->getArea() << "\n";
+      }
       throw std::invalid_argument("Error: scale must be positive");
     }
 
-    std::cout << "Square area: " << sq.getArea() << "\n";
-    std::cout << "Diamond area: " << dm.getArea() << "\n";
+    for (int i = 0; i < 2; ++i)
+    {
+      shapes[i]->scale(scale);
+    }
+
+    std::cout << "Square area: " << shapes[0]->getArea() << "\n";
+    std::cout << "Diamond area: " << shapes[1]->getArea() << "\n";
+
+    for (int i = 0; i < 2; ++i)
+    {
+      delete shapes[i];
+    }
   }
   catch (const std::exception& e)
   {
