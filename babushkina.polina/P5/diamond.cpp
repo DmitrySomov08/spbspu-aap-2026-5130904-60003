@@ -1,6 +1,8 @@
 #include "diamond.hpp"
 #include <iostream>
 
+const double HALF = 0.5;
+
 Diamond::Diamond(double d1, double d2, point_t center):
   d1_(d1), d2_(d2), center_(center)
 {
@@ -11,7 +13,7 @@ Diamond::Diamond(double d1, double d2, point_t center):
 
 double Diamond::getArea() const
 {
-  return (d1_ * d2_) / 2.0;
+  return (d1_ * d2_) * HALF;
 }
 
 rectangle_t Diamond::getFrameRect() const
@@ -19,9 +21,9 @@ rectangle_t Diamond::getFrameRect() const
   return {d1_, d2_, center_};
 }
 
-void Diamond::move(const point_t &newPos)
+void Diamond::move(const point_t &new_pos)
 {
-  center_ = newPos;
+  center_ = new_pos;
 }
 
 void Diamond::move(double dx, double dy)

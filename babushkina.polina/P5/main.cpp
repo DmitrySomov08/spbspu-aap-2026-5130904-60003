@@ -4,6 +4,7 @@
 #include <iostream>
 #include <stdexcept>
 
+const double HALF = 0.5;
 const double rect_width = 3.0;
 const double rect_height = 9.0;
 const point_t rect_pos = {10.0, 4.0};
@@ -19,9 +20,9 @@ const point_t dmnd_pos = {-4.0, 8.0};
 void scaleShapes(Shape **shapes, size_t count, const point_t &point, double factor)
 {
   for (size_t i = 0; i < count; ++i) {
-    rectangle_t frame = shapes[i]->getFrameRect();
-    point_t old_center = frame.pos;
-    point_t newCenter = {point.x + factor * (old_center.x - point.x),
+    const rectangle_t frame = shapes[i]->getFrameRect();
+    const point_t old_center = frame.pos;
+    const point_t newCenter = {point.x + factor * (old_center.x - point.x),
                          point.y + factor * (old_center.y - point.y)};
 
     shapes[i]->move(newCenter);
@@ -31,20 +32,20 @@ void scaleShapes(Shape **shapes, size_t count, const point_t &point, double fact
 
 rectangle_t getTotalFrameRect(Shape **shapes, size_t count)
 {
-  rectangle_t first = shapes[0]->getFrameRect();
+  const rectangle_t first = shapes[0]->getFrameRect();
 
-  double min_x = first.pos.x - first.width / 2.0;
-  double max_x = first.pos.x + first.width / 2.0;
-  double min_y = first.pos.y - first.height / 2.0;
-  double max_y = first.pos.y + first.height / 2.0;
+  double min_x = first.pos.x - first.width * HALF;
+  double max_x = first.pos.x + first.width * HALF;
+  double min_y = first.pos.y - first.height * HALF;
+  double max_y = first.pos.y + first.height * HALF;
 
   for (size_t i = 1; i < count; ++i) {
     rectangle_t frame = shapes[i]->getFrameRect();
 
-    double left = frame.pos.x - frame.width / 2.0;
-    double right = frame.pos.x + frame.width / 2.0;
-    double bottom = frame.pos.y - frame.height / 2.0;
-    double top = frame.pos.y + frame.height / 2.0;
+    const double left = frame.pos.x - frame.width * HALF;
+    const double right = frame.pos.x + frame.width * HALF;
+    const double bottom = frame.pos.y - frame.height * HALF;
+    const double top = frame.pos.y + frame.height * HALF;
 
     if (left < min_x) {
       min_x = left;
@@ -61,7 +62,7 @@ rectangle_t getTotalFrameRect(Shape **shapes, size_t count)
   }
   return {max_x - min_x,
           max_y - min_y,
-          {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+          {(min_x + max_x) * HALF, (min_y + max_y) * HALF}};
 }
 
 void printShapes(Shape **shapes, size_t count)
@@ -69,8 +70,8 @@ void printShapes(Shape **shapes, size_t count)
   double total_area = 0.0;
 
   for (size_t i = 0; i < count; ++i) {
-    double area = shapes[i]->getArea();
-    rectangle_t frame = shapes[i]->getFrameRect();
+    const double area = shapes[i]->getArea();
+    const rectangle_t frame = shapes[i]->getFrameRect();
 
     total_area += area;
 
@@ -84,7 +85,7 @@ void printShapes(Shape **shapes, size_t count)
 
   std::cout << "Total area: " << total_area << '\n';
 
-  rectangle_t total_frame = getTotalFrameRect(shapes, count);
+  const rectangle_t total_frame = getTotalFrameRect(shapes, count);
 
   std::cout << "Total frame rectangle: ";
   std::cout << "width: " << total_frame.width

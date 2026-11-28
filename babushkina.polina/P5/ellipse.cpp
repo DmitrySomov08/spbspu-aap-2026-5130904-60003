@@ -21,9 +21,9 @@ rectangle_t Ellipse::getFrameRect() const
   return {2 * r1_, 2 * r2_, center_};
 }
 
-void Ellipse::move(const point_t &newPos)
+void Ellipse::move(const point_t &new_pos)
 {
-  center_ = newPos;
+  center_ = new_pos;
 }
 
 void Ellipse::move(double dx, double dy)
