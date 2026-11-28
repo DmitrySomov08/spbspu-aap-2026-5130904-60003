@@ -35,7 +35,7 @@ namespace kudrenok
       return {0.0, 0.0, {0.0, 0.0}};
     }
 
-    const rectangle_t first = shapes->getFrameRect();
+    const rectangle_t first = shapes[0]->getFrameRect();
     double min_x = first.pos.x - first.width * half;
     double max_x = first.pos.x + first.width * half;
     double min_y = first.pos.y - first.height * half;
@@ -119,9 +119,9 @@ int main()
 
   try
   {
-    shapes = new kudrenok::Rectangle(rect_w, rect_h, rect_pos);
-    shapes = new kudrenok::Xquare(xq_side, xq_pos);
-    shapes = new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos);
+    shapes[0] = new kudrenok::Rectangle(rect_w, rect_h, rect_pos);
+    shapes[1] = new kudrenok::Xquare(xq_side, xq_pos);
+    shapes[2] = new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos);
 
     kudrenok::printShapes(shapes, n);
 
