@@ -6,7 +6,8 @@ andreikovets::Square::Square(double size, const point_t& pos):
   size_(size),
   pos_(pos)
 {
-  if (size_ <= 0.0) {
+  if (size_ <= 0.0)
+  {
     throw std::invalid_argument("Square size must be positive");
   }
 }
@@ -21,15 +22,15 @@ andreikovets::rectangle_t andreikovets::Square::getFrameRect() const
   return {size_, size_, pos_};
 }
 
-void andreikovets::Square::move(const point_t& newPos)
+void andreikovets::Square::move(const point_t& new_pos)
 {
-  pos_ = newPos;
+  pos_ = new_pos;
 }
 
-void andreikovets::Square::move(double addX, double addY)
+void andreikovets::Square::move(double add_x, double add_y)
 {
-  pos_.x += addX;
-  pos_.y += addY;
+  pos_.x += add_x;
+  pos_.y += add_y;
 }
 
 void andreikovets::Square::scaleShape(double factor)

@@ -5,8 +5,10 @@
 
 #include "shape.hpp"
 
-namespace andreikovets {
-  class Polygon: public Shape {
+namespace andreikovets
+{
+  class Polygon: public Shape
+  {
   public:
     Polygon(const Polygon& other);
     Polygon(Polygon&& other) noexcept;
@@ -16,8 +18,8 @@ namespace andreikovets {
     Polygon& operator=(Polygon&& other) noexcept;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(double addX, double addY) override;
-    void move(const point_t& newPos) override;
+    void move(double add_x, double add_y) override;
+    void move(const point_t& new_pos) override;
 
   protected:
     void scaleShape(double factor) override;
