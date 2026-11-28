@@ -28,14 +28,14 @@ namespace kudrenok
     shape->move(dx, dy);
   }
 
-    rectangle_t getTotalFrame(const Shape* const* shapes, size_t n)
+  rectangle_t getTotalFrame(const Shape* const* shapes, size_t n)
   {
     if (n == 0)
     {
       return {0.0, 0.0, {0.0, 0.0}};
     }
 
-    const rectangle_t first = shapes[0]->getFrameRect();
+    const rectangle_t first = shapes->getFrameRect();
     double min_x = first.pos.x - first.width * half;
     double max_x = first.pos.x + first.width * half;
     double min_y = first.pos.y - first.height * half;
@@ -72,7 +72,7 @@ namespace kudrenok
     return {w, h, {min_x + w * half, min_y + h * half}};
   }
 
-    void printShapes(const Shape* const* shapes, size_t n)
+  void printShapes(const Shape* const* shapes, size_t n)
   {
     double sum = 0.0;
     for (size_t i = 0; i < n; ++i)
@@ -91,6 +91,7 @@ namespace kudrenok
     std::cout << "Total frame: w = " << res.width << ", h = " << res.height;
     std::cout << ", pos = (" << res.pos.x << ", " << res.pos.y << ")\n";
   }
+
   void deleteShapes(Shape** shapes, size_t n)
   {
     for (size_t i = 0; i < n; ++i)
@@ -118,9 +119,9 @@ int main()
 
   try
   {
-    shapes[0] = new kudrenok::Rectangle(rect_w, rect_h, rect_pos);
-    shapes[1] = new kudrenok::Xquare(xq_side, xq_pos);
-    shapes[2] = new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos);
+    shapes = new kudrenok::Rectangle(rect_w, rect_h, rect_pos);
+    shapes = new kudrenok::Xquare(xq_side, xq_pos);
+    shapes = new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos);
 
     kudrenok::printShapes(shapes, n);
 
