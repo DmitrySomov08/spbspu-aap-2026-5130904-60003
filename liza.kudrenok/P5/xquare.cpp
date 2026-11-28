@@ -22,7 +22,7 @@ namespace kudrenok
   rectangle_t Xquare::getFrameRect() const
   {
     const double two = 2.0;
-    double diag = side_ * std::sqrt(two);
+    const double diag = side_ * std::sqrt(two);
     return {diag, diag, pos_};
   }
 
