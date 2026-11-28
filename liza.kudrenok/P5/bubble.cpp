@@ -30,7 +30,8 @@ namespace kudrenok
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {2.0 * rad_, 2.0 * rad_, cpos_};
+    const double two = 2.0;
+    return {two * rad_, two * rad_, cpos_};
   }
 
   void Bubble::move(const point_t& pos)
