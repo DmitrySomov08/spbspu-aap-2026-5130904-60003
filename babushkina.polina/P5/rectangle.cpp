@@ -4,7 +4,8 @@
 Rectangle::Rectangle(double width, double height, point_t pos):
   rect_{width, height, pos}
 {
-  if (rect_.width <= 0 || rect_.height <= 0) {
+  if (rect_.width <= 0 || rect_.height <= 0)
+  {
     throw std::invalid_argument("Error: bad size");
   }
 }
@@ -32,7 +33,8 @@ void Rectangle::move(double dx, double dy)
 
 void Rectangle::scale(double factor)
 {
-  if (factor <= 0) {
+  if (factor <= 0)
+  {
     throw std::invalid_argument("Error: factor must be positive");
   }
   rect_.width *= factor;

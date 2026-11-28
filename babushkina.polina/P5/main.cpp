@@ -23,7 +23,9 @@ void scaleShapes(Shape **shapes, size_t count, const point_t &point, double fact
   {
     const rectangle_t frame = shapes[i]->getFrameRect();
     const point_t old_center = frame.pos;
-    const point_t new_center = {point.x + factor * (old_center.x - point.x), point.y + factor * (old_center.y - point.y)};
+    const double new_x = point.x + factor * (old_center.x - point.x);
+    const double new_y = point.y + factor * (old_center.y - point.y);
+    const point_t new_center = {new_x, new_y};
 
     shapes[i]->move(new_center);
     shapes[i]->scale(factor);
@@ -158,7 +160,7 @@ int main()
     return 1;
   }
 
-  std::cout << "After scaling: ";
+  std::cout << "After scaling:\n";
   printShapes(shapes, CNT);
 
   for (size_t i = 0; i < CNT; i++)
