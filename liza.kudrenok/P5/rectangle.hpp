@@ -4,7 +4,7 @@
 
 namespace kudrenok
 {
-  class Rectangle : public Shape
+  class Rectangle: public Shape
   {
   public:
     Rectangle(double w, double h, const point_t& pos);
