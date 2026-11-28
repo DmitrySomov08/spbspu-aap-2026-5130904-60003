@@ -4,7 +4,7 @@
 
 namespace kudrenok
 {
-  class Bubble : public Shape
+  class Bubble: public Shape
   {
   public:
     Bubble(const point_t& cpos, double rad, const point_t& pos);
