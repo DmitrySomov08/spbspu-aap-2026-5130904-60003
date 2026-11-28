@@ -12,9 +12,9 @@ namespace kudrenok
       throw std::invalid_argument("Invalid radius");
     }
 
-    double dx = pos_.x - cpos_.x;
-    double dy = pos_.y - cpos_.y;
-    double dist2 = dx * dx + dy * dy;
+    const double dx = pos_.x - cpos_.x;
+    const double dy = pos_.y - cpos_.y;
+    const double dist2 = dx * dx + dy * dy;
 
     if (dist2 == 0.0 || dist2 >= rad_ * rad_)
     {
