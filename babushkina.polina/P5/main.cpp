@@ -1,0 +1,153 @@
+#include "diamond.hpp"
+#include "ellipse.hpp"
+#include "rectangle.hpp"
+#include <iostream>
+#include <stdexcept>
+
+const double rect_width = 3.0;
+const double rect_height = 9.0;
+const point_t rect_pos = {10.0, 4.0};
+
+const double ell_r1 = 5.0;
+const double ell_r2 = 7.0;
+const point_t ell_pos = {1.0, 6.0};
+
+const double dmnd_d1 = 11.0;
+const double dmnd_d2 = 2.0;
+const point_t dmnd_pos = {-4.0, 8.0};
+
+void scaleShapes(Shape **shapes, size_t count, const point_t &point, double factor)
+{
+  for (size_t i = 0; i < count; ++i) {
+    rectangle_t frame = shapes[i]->getFrameRect();
+    point_t old_center = frame.pos;
+    point_t newCenter = {point.x + factor * (old_center.x - point.x),
+                         point.y + factor * (old_center.y - point.y)};
+
+    shapes[i]->move(newCenter);
+    shapes[i]->scale(factor);
+  }
+}
+
+rectangle_t getTotalFrameRect(Shape **shapes, size_t count)
+{
+  rectangle_t first = shapes[0]->getFrameRect();
+
+  double min_x = first.pos.x - first.width / 2.0;
+  double max_x = first.pos.x + first.width / 2.0;
+  double min_y = first.pos.y - first.height / 2.0;
+  double max_y = first.pos.y + first.height / 2.0;
+
+  for (size_t i = 1; i < count; ++i) {
+    rectangle_t frame = shapes[i]->getFrameRect();
+
+    double left = frame.pos.x - frame.width / 2.0;
+    double right = frame.pos.x + frame.width / 2.0;
+    double bottom = frame.pos.y - frame.height / 2.0;
+    double top = frame.pos.y + frame.height / 2.0;
+
+    if (left < min_x) {
+      min_x = left;
+    }
+    if (right > max_x) {
+      max_x = right;
+    }
+    if (bottom < min_y) {
+      min_y = bottom;
+    }
+    if (top > max_y) {
+      max_y = top;
+    }
+  }
+  return {max_x - min_x,
+          max_y - min_y,
+          {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+}
+
+void printShapes(Shape **shapes, size_t count)
+{
+  double total_area = 0.0;
+
+  for (size_t i = 0; i < count; ++i) {
+    double area = shapes[i]->getArea();
+    rectangle_t frame = shapes[i]->getFrameRect();
+
+    total_area += area;
+
+    std::cout << "Figure " << i + 1 << ":\n";
+    std::cout << "Area: " << area << "\n";
+
+    std::cout << "Frame rectangle: ";
+    std::cout << "width: " << frame.width << ", height: " << frame.height;
+    std::cout << ", center: (" << frame.pos.x << ", " << frame.pos.y << ")\n\n";
+  }
+
+  std::cout << "Total area: " << total_area << '\n';
+
+  rectangle_t total_frame = getTotalFrameRect(shapes, count);
+
+  std::cout << "Total frame rectangle: ";
+  std::cout << "width: " << total_frame.width
+            << ", height: " << total_frame.height;
+  std::cout << ", center: (" << total_frame.pos.x << ", " << total_frame.pos.y
+            << ")\n";
+}
+
+int main()
+{
+  const size_t CNT = 3;
+  Shape *shapes[CNT]{};
+  try {
+    shapes[0] = new Rectangle(rect_width, rect_height, rect_pos);
+    shapes[1] = new Diamond(dmnd_d1, dmnd_d2, dmnd_pos);
+    shapes[2] = new Ellipse(ell_r1, ell_r2, ell_pos);
+
+    std::cout << "Before scaling:\n";
+    printShapes(shapes, CNT);
+
+  } catch (std::exception &e) {
+    std::cerr << e.what() << "\n";
+    for (size_t i = 0; i < CNT; i++) {
+      delete shapes[i];
+    }
+    return 1;
+  }
+
+  point_t point{};
+  std::cout << "Enter scaling point: ";
+  if (!(std::cin >> point.x >> point.y)) {
+    std::cerr << "Error: wrong input\n";
+    for (size_t i = 0; i < CNT; i++) {
+      delete shapes[i];
+    }
+    return 1;
+  }
+
+  double factor = 0;
+  std::cout << "Enter scaling factor: ";
+  if (!(std::cin >> factor)) {
+    std::cerr << "Error: wrong input\n";
+    for (size_t i = 0; i < CNT; i++) {
+      delete shapes[i];
+    }
+    return 1;
+  }
+
+  try {
+    scaleShapes(shapes, CNT, point, factor);
+  } catch (const std::exception &e) {
+    std::cerr << e.what() << "\n";
+    for (size_t i = 0; i < CNT; i++) {
+      delete shapes[i];
+    }
+    return 1;
+  }
+
+  std::cout << "After scaling: ";
+  printShapes(shapes, CNT);
+
+  for (size_t i = 0; i < CNT; i++) {
+    delete shapes[i];
+  }
+  return 0;
+}
