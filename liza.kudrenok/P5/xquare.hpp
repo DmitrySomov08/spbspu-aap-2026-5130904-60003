@@ -4,7 +4,7 @@
 
 namespace kudrenok
 {
-  class Xquare : public Shape
+  class Xquare: public Shape
   {
   public:
     Xquare(double side, const point_t& pos);
