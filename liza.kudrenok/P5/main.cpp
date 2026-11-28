@@ -27,6 +27,7 @@ namespace kudrenok
     shape->scale(k);
     shape->move(dx, dy);
   }
+
     rectangle_t getTotalFrame(const Shape* const* shapes, size_t n)
   {
     if (n == 0)
@@ -70,6 +71,7 @@ namespace kudrenok
     const double h = max_y - min_y;
     return {w, h, {min_x + w * half, min_y + h * half}};
   }
+
     void printShapes(const Shape* const* shapes, size_t n)
   {
     double sum = 0.0;
