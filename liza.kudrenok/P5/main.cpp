@@ -6,8 +6,8 @@
 
 namespace kudrenok
 {
-  const int success_Code = 0;
-  const int error_Code = 1;
+  const int success_code = 0;
+  const int error_code = 1;
   const double half = 0.5;
 
   void scaleShape(Shape* shape, const point_t& pos, double k)
