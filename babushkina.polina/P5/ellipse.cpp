@@ -4,9 +4,12 @@
 const double PI = 3.14;
 
 Ellipse::Ellipse(double r1, double r2, point_t center):
-  r1_(r1), r2_(r2), center_(center)
+  r1_(r1),
+  r2_(r2),
+  center_(center)
 {
-  if (r1_ <= 0 || r2_ <= 0) {
+  if (r1_ <= 0 || r2_ <= 0)
+  {
     throw std::invalid_argument("Error: bad size");
   }
 }
@@ -34,7 +37,8 @@ void Ellipse::move(double dx, double dy)
 
 void Ellipse::scale(double factor)
 {
-  if (factor <= 0) {
+  if (factor <= 0)
+  {
     throw std::invalid_argument("Error: factor must be positive");
   }
   r1_ *= factor;

@@ -2,7 +2,7 @@
 #define ELLIPSE_HPP
 #include "shape.hpp"
 
-class Ellipse : public Shape
+class Ellipse: public Shape
 {
 public:
   Ellipse(double r1, double r2, point_t center);

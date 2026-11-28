@@ -19,13 +19,13 @@ const point_t dmnd_pos = {-4.0, 8.0};
 
 void scaleShapes(Shape **shapes, size_t count, const point_t &point, double factor)
 {
-  for (size_t i = 0; i < count; ++i) {
+  for (size_t i = 0; i < count; ++i)
+  {
     const rectangle_t frame = shapes[i]->getFrameRect();
     const point_t old_center = frame.pos;
-    const point_t newCenter = {point.x + factor * (old_center.x - point.x),
-                         point.y + factor * (old_center.y - point.y)};
+    const point_t new_center = {point.x + factor * (old_center.x - point.x), point.y + factor * (old_center.y - point.y)};
 
-    shapes[i]->move(newCenter);
+    shapes[i]->move(new_center);
     shapes[i]->scale(factor);
   }
 }
@@ -39,37 +39,41 @@ rectangle_t getTotalFrameRect(Shape **shapes, size_t count)
   double min_y = first.pos.y - first.height * HALF;
   double max_y = first.pos.y + first.height * HALF;
 
-  for (size_t i = 1; i < count; ++i) {
-    rectangle_t frame = shapes[i]->getFrameRect();
+  for (size_t i = 1; i < count; ++i)
+  {
+    const rectangle_t frame = shapes[i]->getFrameRect();
 
     const double left = frame.pos.x - frame.width * HALF;
     const double right = frame.pos.x + frame.width * HALF;
     const double bottom = frame.pos.y - frame.height * HALF;
     const double top = frame.pos.y + frame.height * HALF;
 
-    if (left < min_x) {
+    if (left < min_x)
+    {
       min_x = left;
     }
-    if (right > max_x) {
+    if (right > max_x)
+    {
       max_x = right;
     }
-    if (bottom < min_y) {
+    if (bottom < min_y)
+    {
       min_y = bottom;
     }
-    if (top > max_y) {
+    if (top > max_y)
+    {
       max_y = top;
     }
   }
-  return {max_x - min_x,
-          max_y - min_y,
-          {(min_x + max_x) * HALF, (min_y + max_y) * HALF}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) * HALF, (min_y + max_y) * HALF}};
 }
 
 void printShapes(Shape **shapes, size_t count)
 {
   double total_area = 0.0;
 
-  for (size_t i = 0; i < count; ++i) {
+  for (size_t i = 0; i < count; ++i)
+  {
     const double area = shapes[i]->getArea();
     const rectangle_t frame = shapes[i]->getFrameRect();
 
@@ -88,17 +92,16 @@ void printShapes(Shape **shapes, size_t count)
   const rectangle_t total_frame = getTotalFrameRect(shapes, count);
 
   std::cout << "Total frame rectangle: ";
-  std::cout << "width: " << total_frame.width
-            << ", height: " << total_frame.height;
-  std::cout << ", center: (" << total_frame.pos.x << ", " << total_frame.pos.y
-            << ")\n";
+  std::cout << "width: " << total_frame.width << ", height: " << total_frame.height;
+  std::cout << ", center: (" << total_frame.pos.x << ", " << total_frame.pos.y << ")\n";
 }
 
 int main()
 {
   const size_t CNT = 3;
   Shape *shapes[CNT]{};
-  try {
+  try
+  {
     shapes[0] = new Rectangle(rect_width, rect_height, rect_pos);
     shapes[1] = new Diamond(dmnd_d1, dmnd_d2, dmnd_pos);
     shapes[2] = new Ellipse(ell_r1, ell_r2, ell_pos);
@@ -106,9 +109,12 @@ int main()
     std::cout << "Before scaling:\n";
     printShapes(shapes, CNT);
 
-  } catch (std::exception &e) {
+  }
+  catch (std::exception &e)
+  {
     std::cerr << e.what() << "\n";
-    for (size_t i = 0; i < CNT; i++) {
+    for (size_t i = 0; i < CNT; i++)
+    {
       delete shapes[i];
     }
     return 1;
@@ -116,9 +122,11 @@ int main()
 
   point_t point{};
   std::cout << "Enter scaling point: ";
-  if (!(std::cin >> point.x >> point.y)) {
+  if (!(std::cin >> point.x >> point.y))
+  {
     std::cerr << "Error: wrong input\n";
-    for (size_t i = 0; i < CNT; i++) {
+    for (size_t i = 0; i < CNT; i++)
+    {
       delete shapes[i];
     }
     return 1;
@@ -126,19 +134,25 @@ int main()
 
   double factor = 0;
   std::cout << "Enter scaling factor: ";
-  if (!(std::cin >> factor)) {
+  if (!(std::cin >> factor))
+  {
     std::cerr << "Error: wrong input\n";
-    for (size_t i = 0; i < CNT; i++) {
+    for (size_t i = 0; i < CNT; i++)
+    {
       delete shapes[i];
     }
     return 1;
   }
 
-  try {
+  try
+  {
     scaleShapes(shapes, CNT, point, factor);
-  } catch (const std::exception &e) {
+  }
+  catch (const std::exception &e)
+  {
     std::cerr << e.what() << "\n";
-    for (size_t i = 0; i < CNT; i++) {
+    for (size_t i = 0; i < CNT; i++)
+    {
       delete shapes[i];
     }
     return 1;
@@ -147,7 +161,8 @@ int main()
   std::cout << "After scaling: ";
   printShapes(shapes, CNT);
 
-  for (size_t i = 0; i < CNT; i++) {
+  for (size_t i = 0; i < CNT; i++)
+  {
     delete shapes[i];
   }
   return 0;

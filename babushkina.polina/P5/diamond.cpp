@@ -4,9 +4,12 @@
 const double HALF = 0.5;
 
 Diamond::Diamond(double d1, double d2, point_t center):
-  d1_(d1), d2_(d2), center_(center)
+  d1_(d1),
+  d2_(d2),
+  center_(center)
 {
-  if (d1_ <= 0 || d2_ <= 0) {
+  if (d1_ <= 0 || d2_ <= 0)
+  {
     throw std::invalid_argument("Error: bad size");
   }
 }
@@ -34,7 +37,8 @@ void Diamond::move(double dx, double dy)
 
 void Diamond::scale(double factor)
 {
-  if (factor <= 0) {
+  if (factor <= 0)
+  {
     throw std::invalid_argument("Error: factor must be positive");
   }
   d1_ *= factor;
