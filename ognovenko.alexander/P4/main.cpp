@@ -12,6 +12,11 @@ namespace ognovenko
 
   int hasAdjacentEqual(const char *str)
   {
+    if (str[0] == '\0')
+    {
+      return 0;
+    }
+
     for (int i = 1; str[i] != '\0'; ++i)
     {
       if (str[i] == str[i - 1])
@@ -98,6 +103,13 @@ int main()
     input[length] = static_cast< char >(ch);
     ++length;
     input[length] = '\0';
+  }
+
+  if (std::cin.eof() && length == 0)
+  {
+    delete[] input;
+    std::cerr << "Error: empty input\n";
+    return 1;
   }
 
   if (length > 0 && input[length - 1] == '\r')
