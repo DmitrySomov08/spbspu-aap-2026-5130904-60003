@@ -62,7 +62,7 @@ khaustov::rectangle_t khaustov::getCommonFrameRect(const rectangle_t* frameRects
   double yMin = frameRects[0].center.y - frameRects[0].height / 2;
   double yMax = frameRects[0].center.y + frameRects[0].height / 2;
 
-  for (int i = 1; i < count; i++) {
+  for (size_t i = 1; i < count; i++) {
     xMin = khaustov::min(xMin, frameRects[i].center.x - frameRects[i].width / 2);
     xMax = khaustov::max(xMax, frameRects[i].center.x + frameRects[i].width / 2);
 
@@ -84,7 +84,7 @@ void khaustov::scaleShapes(Shape** figures, size_t count, const point_t& scalePo
     throw std::invalid_argument("Incorrect factor");
   }
 
-  for (int i = 0; i < count; i++) {
+  for (size_t i = 0; i < count; i++) {
     if (figures[i] == nullptr) {
       throw std::invalid_argument("No figure");
     }
@@ -118,7 +118,7 @@ void khaustov::printInfo(const Shape* const* figures, size_t count)
   try {
     double sumArea = 0.0;
 
-    for (int i = 0; i < count; i++) {
+    for (size_t i = 0; i < count; i++) {
       if (figures[i] == nullptr) {
         throw std::invalid_argument("No figure");
       }
@@ -151,7 +151,7 @@ void khaustov::printInfo(const Shape* const* figures, size_t count)
 
 void khaustov::deleteFigures(Shape** shapes, size_t count)
 {
-  for (int i = 0; i < count; i++)
+  for (size_t i = 0; i < count; i++)
   {
     delete shapes[i];
     shapes[i] = nullptr;

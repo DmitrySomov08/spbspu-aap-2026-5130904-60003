@@ -31,7 +31,7 @@ namespace khaustov {
     double yMin = points_[0].y;
     double yMax = points_[0].y;
 
-    for (int i = 0; i < pointsCount_; i++) {
+    for (size_t i = 0; i < pointsCount_; i++) {
       xMin = khaustov::min(xMin, points_[i].x);
       xMax = khaustov::max(xMax, points_[i].x);
 
@@ -54,7 +54,7 @@ namespace khaustov {
     point_t center{};
     char turns[pointsCount_]{};
 
-    for (int i = 0; i < pointsCount_; i++) {
+    for (size_t i = 0; i < pointsCount_; i++) {
       const point_t& p1 = points_[(i + pointsCount_ - 1) % pointsCount_];
       const point_t& p2 = points_[i];
       const point_t& p3 = points_[(i + 1) % pointsCount_];
@@ -65,7 +65,7 @@ namespace khaustov {
 
     int countOfPluses = 0;
     int countOfMinuses = 0;
-    for (int i = 0; i < pointsCount_; i++) {
+    for (size_t i = 0; i < pointsCount_; i++) {
       if (turns[i] == '+') {
         countOfPluses++;
       }
@@ -107,7 +107,7 @@ namespace khaustov {
 
   void Concave::move(double dx, double dy)
   {
-    for (int i = 0; i < pointsCount_; i++) {
+    for (size_t i = 0; i < pointsCount_; i++) {
       points_[i].x += dx;
       points_[i].y += dy;
     }
@@ -121,7 +121,7 @@ namespace khaustov {
 
     const point_t center = getCenter();
 
-    for (int i = 0; i < pointsCount_; i++) {
+    for (size_t i = 0; i < pointsCount_; i++) {
       points_[i].x = center.x + (points_[i].x - center.x) * factor;
       points_[i].y = center.y + (points_[i].y - center.y) * factor;
     }
