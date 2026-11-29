@@ -2,13 +2,6 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace
-{
-constexpr double kHalf = 0.5;
-constexpr double kTwo = 2.0;
-constexpr double kSix = 6.0;
-}
-
 Polygon::Polygon(const point_t *ptr, size_t count) :
   count_(count),
   ptr_(nullptr)
@@ -37,6 +30,9 @@ Polygon::Polygon(const point_t *ptr, size_t count) :
 
 point_t Polygon::getCentroid() const
 {
+  const double half = 0.5;
+  const double six = 6.0;
+
   double signed_area = 0.0;
   double cx = 0.0;
   double cy = 0.0;
@@ -50,7 +46,7 @@ point_t Polygon::getCentroid() const
     cy += (ptr_[i].y + ptr_[next].y) * cross;
   }
 
-  signed_area *= kHalf;
+  signed_area *= half;
   if (std::abs(signed_area) == 0.0)
   {
     double sum_x = 0.0;
@@ -64,24 +60,28 @@ point_t Polygon::getCentroid() const
             sum_y / static_cast<double>(count_)};
   }
 
-  const double factor = 1.0 / (kSix * signed_area);
+  const double factor = 1.0 / (six * signed_area);
   return {cx * factor, cy * factor};
 }
 
 double Polygon::getArea() const
 {
+  const double half = 0.5;
+
   double total = 0.0;
   for (size_t i = 0; i < count_; i++)
   {
     const size_t next = (i + 1) % count_;
     total += ptr_[i].x * ptr_[next].y - ptr_[next].x * ptr_[i].y;
   }
-  total *= kHalf;
+  total *= half;
   return total;
 }
 
 rectangle_t Polygon::getFrameRect() const
 {
+  const double two = 2.0;
+
   double min_x = ptr_[0].x;
   double max_x = ptr_[0].x;
   double min_y = ptr_[0].y;
@@ -111,7 +111,7 @@ rectangle_t Polygon::getFrameRect() const
   }
 
   return {max_x - min_x, max_y - min_y,
-          {(max_x + min_x) / kTwo, (max_y + min_y) / kTwo}};
+          {(max_x + min_x) / two, (max_y + min_y) / two}};
 }
 
 void Polygon::move(const point_t &new_pos)
