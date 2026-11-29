@@ -1,4 +1,3 @@
-
 #include <cctype>
 #include <climits>
 #include <cstring>
@@ -7,6 +6,10 @@
 
 namespace ognovenko
 {
+  constexpr int alphabet_size = 26;
+  constexpr int initial_capacity = 16;
+  constexpr int missing_capacity = alphabet_size + 1;
+
   int hasAdjacentEqual(const char *str)
   {
     for (int i = 1; str[i] != '\0'; ++i)
@@ -22,11 +25,11 @@ namespace ognovenko
 
   int buildMissingLetters(const char *str, char *result)
   {
-    int present[26] = {};
+    int present[alphabet_size] = {};
 
     for (int i = 0; str[i] != '\0'; ++i)
     {
-      int ch = std::tolower(static_cast<unsigned char>(str[i]));
+      const int ch = std::tolower(static_cast<unsigned char>(str[i]));
       if (ch >= 'a' && ch <= 'z')
       {
         present[ch - 'a'] = 1;
@@ -34,7 +37,7 @@ namespace ognovenko
     }
 
     int length = 0;
-    for (int i = 0; i < 26; ++i)
+    for (int i = 0; i < alphabet_size; ++i)
     {
       if (present[i] == 0)
       {
@@ -50,7 +53,7 @@ namespace ognovenko
 
 int main()
 {
-  int capacity = 16;
+  int capacity = ognovenko::initial_capacity;
   int length = 0;
   char *input = new (std::nothrow) char[capacity];
 
@@ -62,7 +65,7 @@ int main()
 
   while (true)
   {
-    int ch = std::cin.get();
+    const int ch = std::cin.get();
     if (ch == '\n' || ch == std::char_traits<char>::eof())
     {
       break;
@@ -77,8 +80,8 @@ int main()
         return 1;
       }
 
-      int new_capacity = capacity * 2;
-      char *new_input = new (std::nothrow) char[new_capacity];
+      const int new_capacity = capacity * 2;
+      char *const new_input = new (std::nothrow) char[new_capacity];
       if (new_input == nullptr)
       {
         delete[] input;
@@ -103,7 +106,7 @@ int main()
   }
   input[length] = '\0';
 
-  char *missing = new (std::nothrow) char[27];
+  char *const missing = new (std::nothrow) char[ognovenko::missing_capacity];
   if (missing == nullptr)
   {
     delete[] input;
