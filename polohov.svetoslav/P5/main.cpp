@@ -7,10 +7,10 @@ namespace polohov {
 polohov::rectangle_t getBigFrame(polohov::Shape *const shapes[], size_t count) {
   polohov::rectangle_t first = shapes[0]->getFrameRect();
 
-  double minX = first.pos.x - first.width / 2.0;
-  double maxX = first.pos.x + first.width / 2.0;
-  double minY = first.pos.y - first.height / 2.0;
-  double maxY = first.pos.y + first.height / 2.0;
+  double min_x = first.pos.x - first.width / 2.0;
+  double max_x = first.pos.x + first.width / 2.0;
+  double min_y = first.pos.y - first.height / 2.0;
+  double max_y = first.pos.y + first.height / 2.0;
 
   for (std::size_t i = 1; i < count; ++i) {
     polohov::rectangle_t frame = shapes[i]->getFrameRect();
@@ -20,21 +20,23 @@ polohov::rectangle_t getBigFrame(polohov::Shape *const shapes[], size_t count) {
     double bottom = frame.pos.y - frame.height / 2.0;
     double top = frame.pos.y + frame.height / 2.0;
 
-    if (left < minX) {
-      minX = left;
+    if (left < min_x) {
+      min_x = left;
     }
-    if (right > maxX) {
-      maxX = right;
+    if (right > max_x) {
+      max_x = right;
     }
-    if (bottom < minY) {
-      minY = bottom;
+    if (bottom < min_y) {
+      min_y = bottom;
     }
-    if (top > maxY) {
-      maxY = top;
+    if (top > max_y) {
+      max_y = top;
     }
   }
 
-  return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
+  return {max_x - min_x,
+          max_y - min_y,
+          {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
 }
 void printFrameRect(const polohov::rectangle_t &frame) {
   std::cout << "  Width: " << frame.width << '\n';
@@ -70,12 +72,12 @@ void scaleShapes(polohov::Shape *const shapes[], std::size_t count,
 
   for (std::size_t i = 0; i < count; ++i) {
 
-    polohov::point_t oldPos = shapes[i]->getFrameRect().pos;
+    polohov::point_t old_pos = shapes[i]->getFrameRect().pos;
 
-    polohov::point_t newPos = {point.x + (oldPos.x - point.x) * factor,
-                               point.y + (oldPos.y - point.y) * factor};
+    polohov::point_t new_pos = {point.x + (old_pos.x - point.x) * factor,
+                                point.y + (old_pos.y - point.y) * factor};
 
-    shapes[i]->move(newPos);
+    shapes[i]->move(new_pos);
 
     shapes[i]->scale(factor);
   }

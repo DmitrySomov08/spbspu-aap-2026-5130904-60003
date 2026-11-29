@@ -9,7 +9,7 @@
 namespace polohov {
 class Ellipse : public Shape {
 public:
-  Ellipse(const point_t &pos, double radX, double radY);
+  Ellipse(const point_t &pos, double rad_x, double rad_y);
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(const point_t &pos) override;
@@ -18,8 +18,7 @@ public:
 
 private:
   point_t pos;
-  double radX;
-  double radY;
+  double rad_x, rad_y;
 };
 } // namespace polohov
 #endif
