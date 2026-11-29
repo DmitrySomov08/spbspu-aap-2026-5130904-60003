@@ -17,8 +17,9 @@ public:
   void scale(double factor) override;
 
 private:
-  point_t pos;
-  double rad_x, rad_y;
+  point_t pos_;
+  double rad_x_;
+  double rad_y_;
 };
 } // namespace polohov
 #endif
