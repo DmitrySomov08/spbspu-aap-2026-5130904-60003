@@ -41,45 +41,53 @@ void somov::printRectangle(const rectangle_t& rect)
 
 void somov::scaleByDot(Shape& shape, const point_t& dot, double factor)
 {
-  if (factor <= 0)
-  {
-    throw std::invalid_argument("ERROR: Incorrect factor!");
-  }
   const point_t oldPos = shape.getFrameRect().pos;
-  shape.move(dot);
   shape.scale(factor);
+  shape.move(dot);
 
   const double dx = factor * (oldPos.x - dot.x);
   const double dy = factor * (oldPos.y - dot.y);
   shape.move(dx, dy);
 }
 
-rectangle_t somov::getBigFrameRect(const Shape* s1, const Shape* s2, const Shape* s3)
+somov::rectangle_t somov::getBigFrameRect(const Shape* const* shapes, std::size_t count)
 {
+  if (count == 0)
+  {
+    throw std::invalid_argument("ERROR: No shapes!");
+  }
+
   const double half = 0.5;
-  const rectangle_t f1 = s1->getFrameRect();
-  const rectangle_t f2 = s2->getFrameRect();
-  const rectangle_t f3 = s3->getFrameRect();
+  const rectangle_t first = shapes[0]->getFrameRect();
+  double min_x = first.pos.x - (first.width * half);
+  double max_x = first.pos.x + (first.width * half);
+  double min_y = first.pos.y - (first.height * half);
+  double max_y = first.pos.y + (first.height * half);
 
-  const double x1_min = f1.pos.x - (f1.width * half);
-  const double x2_min = f2.pos.x - (f2.width * half);
-  const double x3_min = f3.pos.x - (f3.width * half);
-  const double min_x = findMin(x1_min, x2_min, x3_min);
-
-  const double x1_max = f1.pos.x + (f1.width * half);
-  const double x2_max = f2.pos.x + (f2.width * half);
-  const double x3_max = f3.pos.x + (f3.width * half);
-  const double max_x = findMax(x1_max, x2_max, x3_max);
-
-  const double y1_min = f1.pos.y - (f1.height * half);
-  const double y2_min = f2.pos.y - (f2.height * half);
-  const double y3_min = f3.pos.y - (f3.height * half);
-  const double min_y = findMin(y1_min, y2_min, y3_min);
-
-  const double y1_max = f1.pos.y + (f1.height * half);
-  const double y2_max = f2.pos.y + (f2.height * half);
-  const double y3_max = f3.pos.y + (f3.height * half);
-  const double max_y = findMax(y1_max, y2_max, y3_max);
+  for (std::size_t i = 1; i < count; ++i)
+  {
+    const rectangle_t frame = shapes[i]->getFrameRect();
+    const double x_min = frame.pos.x - (frame.width * half);
+    const double x_max = frame.pos.x + (frame.width * half);
+    const double y_min = frame.pos.y - (frame.height * half);
+    const double y_max = frame.pos.y + (frame.height * half);
+    if (x_min < min_x)
+    {
+      min_x = x_min;
+    }
+    if (x_max > max_x)
+    {
+      max_x = x_max;
+    }
+    if (y_min < min_y)
+    {
+      min_y = y_min;
+    }
+    if (y_max > max_y)
+    {
+      max_y = y_max;
+    }
+  }
 
   const double width = max_x - min_x;
   const double height = max_y - min_y;

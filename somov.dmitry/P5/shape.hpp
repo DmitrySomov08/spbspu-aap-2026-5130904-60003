@@ -1,17 +1,31 @@
 #ifndef SHAPE_HPP
 #define SHAPE_HPP
 
+#include <stdexcept>
 #include "base-types.hpp"
 
-class Shape
+namespace somov
 {
-public:
-  virtual double getArea() const = 0;
-  virtual rectangle_t getFrameRect() const = 0;
-  virtual void move(const point_t &) = 0;
-  virtual void move(double, double) = 0;
-  virtual void scale(double) = 0;
-  virtual ~Shape() = default;
-};
+  class Shape
+  {
+  public:
+    virtual double getArea() const = 0;
+    virtual rectangle_t getFrameRect() const = 0;
+    virtual void move(const point_t &) = 0;
+    virtual void move(double, double) = 0;
+    void scale(double factor)
+    {
+      if (factor <= 0)
+      {
+        throw std::invalid_argument("ERROR: Incorrect factor!");
+      }
+      scaleUnsafely(factor);
+    }
+    virtual ~Shape() = default;
+
+  protected:
+    virtual void scaleUnsafely(double) = 0;
+  };
+}
 
 #endif

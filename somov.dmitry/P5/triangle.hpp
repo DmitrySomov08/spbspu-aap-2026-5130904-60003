@@ -4,22 +4,26 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-class Triangle: public Shape
+namespace somov
 {
-public:
-  Triangle(point_t a, point_t b, point_t c);
+  class Triangle: public Shape
+  {
+  public:
+    Triangle(point_t a, point_t b, point_t c);
 
-  double getArea() const override;
-  rectangle_t getFrameRect() const override;
-  void move(const point_t &) override;
-  void move(double, double) override;
-  void scale(double) override;
+    double getArea() const override;
+    rectangle_t getFrameRect() const override;
+    void move(const point_t &) override;
+    void move(double, double) override;
 
-private:
-  point_t a_;
-  point_t b_;
-  point_t c_;
-  point_t center_;
-};
+  protected:
+    void scaleUnsafely(double) override;
+
+  private:
+    point_t a_;
+    point_t b_;
+    point_t c_;
+  };
+}
 
 #endif

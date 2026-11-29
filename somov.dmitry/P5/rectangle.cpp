@@ -1,44 +1,43 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
-Rectangle::Rectangle(double width, double height, point_t pos):
-  width_(width),
-  height_(height),
-  center_(pos)
+namespace somov
 {
-  if ((width_ <= 0) || (height_ <= 0))
+  Rectangle::Rectangle(double width, double height, point_t pos):
+    width_(width),
+    height_(height),
+    center_(pos)
   {
-    throw std::invalid_argument("ERROR: Incorrect sizes of rectangle!\n");
+    if ((width_ <= 0) || (height_ <= 0))
+    {
+      throw std::invalid_argument("ERROR: Incorrect sizes of rectangle!\n");
+    }
   }
-}
 
-double Rectangle::getArea() const
-{
-  return width_ * height_;
-}
-
-rectangle_t Rectangle::getFrameRect() const
-{
-  return {width_, height_, {center_.x, center_.y}};
-}
-
-void Rectangle::move(const point_t& new_pos)
-{
-  center_ = new_pos;
-}
-
-void Rectangle::move(double dx, double dy)
-{
-  center_.x += dx;
-  center_.y += dy;
-}
-
-void Rectangle::scale(double factor)
-{
-  if (factor <= 0)
+  double Rectangle::getArea() const
   {
-    throw std::invalid_argument("ERROR: Incorrect k!\n");
+    return width_ * height_;
   }
-  width_ = width_ * factor;
-  height_ = height_ * factor;
+
+  rectangle_t Rectangle::getFrameRect() const
+  {
+    return {width_, height_, {center_.x, center_.y}};
+  }
+
+  void Rectangle::move(const point_t& new_pos)
+  {
+    center_ = new_pos;
+  }
+
+  void Rectangle::move(double dx, double dy)
+  {
+    center_.x += dx;
+    center_.y += dy;
+  }
+
+  void Rectangle::scaleUnsafely(double factor)
+  {
+    width_ = width_ * factor;
+    height_ = height_ * factor;
+  }
 }
