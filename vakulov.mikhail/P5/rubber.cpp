@@ -3,20 +3,22 @@
 #include <cmath>
 #include <stdexcept>
 
-vakulov::Rubber::Rubber(const point_t& outerCenter, const double outerRadius,
-    const point_t& innerCenter, const double innerRadius):
-  innerCenter_(innerCenter),
-  outerOffset_{outerCenter.x - innerCenter.x, outerCenter.y - innerCenter.y},
-  outerRadius_(outerRadius),
-  innerRadius_(innerRadius)
+vakulov::Rubber::Rubber(
+    const point_t& outer_center, const double outer_radius, const point_t& inner_center, const double inner_radius):
+  inner_center_(inner_center),
+  outer_offset_{outer_center.x - inner_center.x, outer_center.y - inner_center.y},
+  outer_radius_(outer_radius),
+  inner_radius_(inner_radius)
 {
-  if ((innerRadius <= 0.0) || (outerRadius <= innerRadius)) {
+  if ((inner_radius <= 0.0) || (outer_radius <= inner_radius))
+  {
     throw std::invalid_argument("inv rubber radii");
   }
-  const double dx = outerOffset_.x;
-  const double dy = outerOffset_.y;
+  const double dx = outer_offset_.x;
+  const double dy = outer_offset_.y;
   const double distance = std::sqrt(dx * dx + dy * dy);
-  if ((distance == 0.0) || (distance >= outerRadius - innerRadius)) {
+  if ((distance == 0.0) || (distance >= outer_radius - inner_radius))
+  {
     throw std::invalid_argument("inv rubber centers");
   }
 }
@@ -24,34 +26,35 @@ vakulov::Rubber::Rubber(const point_t& outerCenter, const double outerRadius,
 double vakulov::Rubber::getArea() const
 {
   const double pi = 3.1415;
-  return pi * (outerRadius_ * outerRadius_ - innerRadius_ * innerRadius_);
+  return pi * (outer_radius_ * outer_radius_ - inner_radius_ * inner_radius_);
 }
 
 vakulov::rectangle_t vakulov::Rubber::getFrameRect() const
 {
-  const double diamMult = 2.0;
-  const double diameter = outerRadius_ * diamMult;
-  const point_t outerCenter{innerCenter_.x + outerOffset_.x, innerCenter_.y + outerOffset_.y};
-  return {diameter, diameter, outerCenter};
+  const double diam_mult = 2.0;
+  const double diameter = outer_radius_ * diam_mult;
+  const point_t outer_center{inner_center_.x + outer_offset_.x, inner_center_.y + outer_offset_.y};
+  return {diameter, diameter, outer_center};
 }
 
 void vakulov::Rubber::move(const point_t& pos)
 {
-  innerCenter_ = pos;
+  inner_center_ = pos;
 }
 
 void vakulov::Rubber::move(const double dx, const double dy)
 {
-  move({innerCenter_.x + dx, innerCenter_.y + dy});
+  move({inner_center_.x + dx, inner_center_.y + dy});
 }
 
 void vakulov::Rubber::scale(const double mult)
 {
-  if (mult <= 0.0) {
+  if (mult <= 0.0)
+  {
     throw std::invalid_argument("inv scale");
   }
-  outerOffset_.x *= mult;
-  outerOffset_.y *= mult;
-  outerRadius_ *= mult;
-  innerRadius_ *= mult;
+  outer_offset_.x *= mult;
+  outer_offset_.y *= mult;
+  outer_radius_ *= mult;
+  inner_radius_ *= mult;
 }

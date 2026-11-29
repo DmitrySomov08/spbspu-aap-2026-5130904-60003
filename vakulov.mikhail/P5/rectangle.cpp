@@ -7,7 +7,8 @@ vakulov::Rectangle::Rectangle(const point_t& center, const double width, const d
   width_(width),
   height_(height)
 {
-  if ((width <= 0.0) || (height <= 0.0)) {
+  if ((width <= 0.0) || (height <= 0.0))
+  {
     throw std::invalid_argument("inv rect dims");
   }
 }
@@ -34,7 +35,8 @@ void vakulov::Rectangle::move(const double dx, const double dy)
 
 void vakulov::Rectangle::scale(const double mult)
 {
-  if (mult <= 0.0) {
+  if (mult <= 0.0)
+  {
     throw std::invalid_argument("inv scale");
   }
   width_ *= mult;

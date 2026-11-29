@@ -1,10 +1,12 @@
-#ifndef VAKULOV_RECTANGLE_HPP
-#define VAKULOV_RECTANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
-namespace vakulov {
-  class Rectangle: public Shape {
+namespace vakulov
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(const point_t& center, double width, double height);
     double getArea() const override;

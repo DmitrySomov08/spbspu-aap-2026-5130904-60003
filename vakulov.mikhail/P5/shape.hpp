@@ -1,10 +1,12 @@
-#ifndef VAKULOV_SHAPE_HPP
-#define VAKULOV_SHAPE_HPP
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 
 #include "base-types.hpp"
 
-namespace vakulov {
-  class Shape {
+namespace vakulov
+{
+  class Shape
+  {
   public:
     virtual ~Shape();
     virtual double getArea() const = 0;

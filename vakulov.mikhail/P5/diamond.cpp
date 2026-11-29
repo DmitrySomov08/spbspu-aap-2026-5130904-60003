@@ -2,13 +2,13 @@
 
 #include <stdexcept>
 
-vakulov::Diamond::Diamond(const point_t& center,
-    const double horizontalDiagonal, const double verticalDiagonal):
+vakulov::Diamond::Diamond(const point_t& center, const double horizontal_diagonal, const double vertical_diagonal):
   center_(center),
-  horizontalDiagonal_(horizontalDiagonal),
-  verticalDiagonal_(verticalDiagonal)
+  horizontal_diagonal_(horizontal_diagonal),
+  vertical_diagonal_(vertical_diagonal)
 {
-  if ((horizontalDiagonal <= 0.0) || (verticalDiagonal <= 0.0)) {
+  if ((horizontal_diagonal <= 0.0) || (vertical_diagonal <= 0.0))
+  {
     throw std::invalid_argument("inv diamond diagonals");
   }
 }
@@ -16,12 +16,12 @@ vakulov::Diamond::Diamond(const point_t& center,
 double vakulov::Diamond::getArea() const
 {
   const double half = 0.5;
-  return horizontalDiagonal_ * verticalDiagonal_ * half;
+  return horizontal_diagonal_ * vertical_diagonal_ * half;
 }
 
 vakulov::rectangle_t vakulov::Diamond::getFrameRect() const
 {
-  return {horizontalDiagonal_, verticalDiagonal_, center_};
+  return {horizontal_diagonal_, vertical_diagonal_, center_};
 }
 
 void vakulov::Diamond::move(const point_t& pos)
@@ -36,9 +36,10 @@ void vakulov::Diamond::move(const double dx, const double dy)
 
 void vakulov::Diamond::scale(const double mult)
 {
-  if (mult <= 0.0) {
+  if (mult <= 0.0)
+  {
     throw std::invalid_argument("inv scale");
   }
-  horizontalDiagonal_ *= mult;
-  verticalDiagonal_ *= mult;
+  horizontal_diagonal_ *= mult;
+  vertical_diagonal_ *= mult;
 }

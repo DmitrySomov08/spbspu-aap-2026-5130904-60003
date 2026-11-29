@@ -1,13 +1,14 @@
-#ifndef VAKULOV_RUBBER_HPP
-#define VAKULOV_RUBBER_HPP
+#ifndef RUBBER_HPP
+#define RUBBER_HPP
 
 #include "shape.hpp"
 
-namespace vakulov {
-  class Rubber: public Shape {
+namespace vakulov
+{
+  class Rubber: public Shape
+  {
   public:
-    Rubber(const point_t& outerCenter, double outerRadius, const point_t& innerCenter,
-        double innerRadius);
+    Rubber(const point_t& outer_center, double outer_radius, const point_t& inner_center, double inner_radius);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& pos) override;
@@ -15,10 +16,10 @@ namespace vakulov {
     void scale(double mult) override;
 
   private:
-    point_t innerCenter_;
-    point_t outerOffset_;
-    double outerRadius_;
-    double innerRadius_;
+    point_t inner_center_;
+    point_t outer_offset_;
+    double outer_radius_;
+    double inner_radius_;
   };
 }
 
