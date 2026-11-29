@@ -1,7 +1,7 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
-Rectangle::Rectangle(double width, double height, const point_t &pos) :
+Rectangle::Rectangle(double width, double height, const point_t &pos):
   width_(width),
   height_(height),
   pos_(pos)
