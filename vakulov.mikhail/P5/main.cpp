@@ -67,16 +67,6 @@ void vakulov::print(const Shape* const shapes[], const std::size_t count)
 
 int main()
 {
-  const int input_error = 1;
-  vakulov::point_t pivot{};
-  double mult = 0.0;
-
-  if (!vakulov::read(pivot, mult))
-  {
-    std::cerr << "inv input\n";
-    return input_error;
-  }
-
   const vakulov::point_t rect_center{1.0, 1.0};
   const double rect_width = 4.0;
   const double rect_height = 2.0;
@@ -98,6 +88,16 @@ int main()
 
   std::cout << "before\n";
   vakulov::print(shapes, count);
+
+  const int input_error = 1;
+  vakulov::point_t pivot{};
+  double mult = 0.0;
+  if (!vakulov::read(pivot, mult))
+  {
+    std::cerr << "inv input\n";
+    return input_error;
+  }
+
   vakulov::scale(shapes, count, pivot, mult);
   std::cout << "after\n";
   vakulov::print(shapes, count);
