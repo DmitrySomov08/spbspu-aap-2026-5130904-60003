@@ -6,8 +6,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace khaustov {
-  class Concave : public Shape {
+namespace khaustov
+{
+  class Concave: public Shape
+  {
   public:
     Concave(const point_t& p1, const point_t& p2, const point_t& p3, const point_t& p4);
 
@@ -20,8 +22,8 @@ namespace khaustov {
     void scale(double factor) override;
 
   private:
-    static const size_t pointsCount_ = 4;
-    point_t points_[pointsCount_];
+    static const size_t pointsCount = 4;
+    point_t points_[pointsCount];
   };
 }
 

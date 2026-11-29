@@ -2,30 +2,31 @@
 
 #include <stdexcept>
 
-namespace khaustov {
+namespace khaustov
+{
   const double PI = 3.1415926535;
 
-  Ellipse::Ellipse(const point_t& center, double radiusX, double radiusY)
+  Ellipse::Ellipse(const point_t& center, double radius_x, double radius_y)
   {
-    if (radiusX <= 0 || radiusY <= 0) {
+    if (radius_x <= 0 || radius_y <= 0) {
       throw std::invalid_argument("Incorrect data");
     }
     center_ = center;
-    radiusX_ = radiusX;
-    radiusY_ = radiusY;
+    radius_x_ = radius_x;
+    radius_y_ = radius_y;
   }
 
   double Ellipse::getArea() const
   {
-    return PI * radiusX_ * radiusY_;;
+    return PI * radius_x_ * radius_y_;
   }
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    double width = 2 * radiusX_;
-    double height = 2 * radiusY_;
+    const double width = 2 * radius_x_;
+    const double height = 2 * radius_y_;
 
-    const rectangle_t frameRect = { width , height , center_ };
+    const rectangle_t frameRect = {width, height, center_};
 
     return frameRect;
   }
@@ -46,7 +47,7 @@ namespace khaustov {
     if (factor <= 0) {
       throw std::invalid_argument("Incorrect factor");
     }
-    radiusX_ *= factor;
-    radiusY_ *= factor;
+    radius_x_ *= factor;
+    radius_y_ *= factor;
   }
 }

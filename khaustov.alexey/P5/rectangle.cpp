@@ -2,7 +2,8 @@
 
 #include <stdexcept>
 
-namespace khaustov {
+namespace khaustov
+{
   Rectangle::Rectangle(double width, double height, const point_t& center)
   {
     if (width <= 0 || height <= 0) {
@@ -20,12 +21,12 @@ namespace khaustov {
 
   rectangle_t Rectangle::getFrameRect() const
   {
-    rectangle_t frameRect{};
-    frameRect.width = width_;
-    frameRect.height = height_;
-    frameRect.center = center_;
+    rectangle_t frame_rect{};
+    frame_rect.width = width_;
+    frame_rect.height = height_;
+    frame_rect.center = center_;
 
-    return frameRect;
+    return frame_rect;
   }
 
   void Rectangle::move(const point_t& point)
