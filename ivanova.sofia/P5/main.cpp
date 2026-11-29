@@ -1,34 +1,56 @@
+#include <algorithm>
 #include <iostream>
 #include <stdexcept>
-#include <algorithm>
 #include "base-types.hpp"
 #include "ellipse.hpp"
 #include "polygon.hpp"
 #include "rectangle.hpp"
 #include "shape.hpp"
 
-void scaleAroundPoint(Shape* shape, point_t center, double factor)
+namespace ivanova
+{
+const double two = 2.0;
+const double one = 1.0;
+
+const double rectWidth = 6.0;
+const double rectHeight = 4.0;
+const double rectX = 3.0;
+const double rectY = 2.0;
+
+const double ellipseX = 0.0;
+const double ellipseY = 0.0;
+const double ellipseR1 = 3.0;
+const double ellipseR2 = 2.0;
+
+const double polyX1 = 2.0;
+const double polyY1 = 2.0;
+const double polyX2 = 6.0;
+const double polyY2 = 2.0;
+const double polyX3 = 4.0;
+const double polyY3 = 6.0;
+
+void scaleAroundPoint(Shape *shape, point_t center, double factor)
 {
   if (shape == nullptr || factor <= 0.0)
   {
     throw std::invalid_argument("Invalid arguments for scaling");
   }
 
-  point_t shapeCenter = shape->getFrameRect().pos_;
-  const Polygon* poly = dynamic_cast<const Polygon*>(shape);
+  point_t shape_center = shape->getFrameRect().pos;
+  const Polygon *poly = dynamic_cast<const Polygon *>(shape);
   if (poly != nullptr)
   {
-    shapeCenter = poly->getCentroid();
+    shape_center = poly->getCentroid();
   }
 
-  double dx = (1.0 - factor) * (shapeCenter.x_ - center.x_);
-  double dy = (1.0 - factor) * (shapeCenter.y_ - center.y_);
+  const double dx = (one - factor) * (shape_center.x - center.x);
+  const double dy = (one - factor) * (shape_center.y - center.y);
 
   shape->move(dx, dy);
   shape->scale(factor);
 }
 
-double getTotalArea(Shape** shapes, int count)
+double getTotalArea(Shape **shapes, int count)
 {
   double sum = 0.0;
   for (int i = 0; i < count; ++i)
@@ -38,75 +60,80 @@ double getTotalArea(Shape** shapes, int count)
   return sum;
 }
 
-rectangle_t getTotalFrameRect(Shape** shapes, int count)
+rectangle_t getTotalFrameRect(Shape **shapes, int count)
 {
-  rectangle_t first = shapes[0]->getFrameRect();
-  double minX = first.pos_.x_ - first.width_ / 2.0;
-  double maxX = first.pos_.x_ + first.width_ / 2.0;
-  double minY = first.pos_.y_ - first.height_ / 2.0;
-  double maxY = first.pos_.y_ + first.height_ / 2.0;
+  const rectangle_t first = shapes[0]->getFrameRect();
+  double min_x = first.pos.x - first.width / two;
+  double max_x = first.pos.x + first.width / two;
+  double min_y = first.pos.y - first.height / two;
+  double max_y = first.pos.y + first.height / two;
 
   for (int i = 1; i < count; ++i)
   {
-    rectangle_t r = shapes[i]->getFrameRect();
-    double left = r.pos_.x_ - r.width_ / 2.0;
-    double right = r.pos_.x_ + r.width_ / 2.0;
-    double bottom = r.pos_.y_ - r.height_ / 2.0;
-    double top = r.pos_.y_ + r.height_ / 2.0;
+    const rectangle_t r = shapes[i]->getFrameRect();
+    const double left = r.pos.x - r.width / two;
+    const double right = r.pos.x + r.width / two;
+    const double bottom = r.pos.y - r.height / two;
+    const double top = r.pos.y + r.height / two;
 
-    minX = std::min(minX, left);
-    maxX = std::max(maxX, right);
-    minY = std::min(minY, bottom);
-    maxY = std::max(maxY, top);
+    min_x = std::min(min_x, left);
+    max_x = std::max(max_x, right);
+    min_y = std::min(min_y, bottom);
+    max_y = std::max(max_y, top);
   }
 
   rectangle_t result;
-  result.width_ = maxX - minX;
-  result.height_ = maxY - minY;
-  result.pos_.x_ = (minX + maxX) / 2.0;
-  result.pos_.y_ = (minY + maxY) / 2.0;
+  result.width = max_x - min_x;
+  result.height = max_y - min_y;
+  result.pos.x = (min_x + max_x) / two;
+  result.pos.y = (min_y + max_y) / two;
   return result;
 }
 
-void printShapes(Shape** shapes, int count)
+void printShapes(Shape **shapes, int count)
 {
   for (int i = 0; i < count; ++i)
   {
-    rectangle_t r = shapes[i]->getFrameRect();
+    const rectangle_t r = shapes[i]->getFrameRect();
     std::cout << "Figure " << (i + 1)
               << ": area = " << shapes[i]->getArea()
-              << ", frame = (" << r.width_ << ", " << r.height_
-              << ", pos = (" << r.pos_.x_ << ", " << r.pos_.y_ << "))\n";
+              << ", frame = (" << r.width << ", " << r.height
+              << ", pos = (" << r.pos.x << ", " << r.pos.y << "))\n";
   }
 
-  rectangle_t totalR = getTotalFrameRect(shapes, count);
+  const rectangle_t total_r = getTotalFrameRect(shapes, count);
   std::cout << "Total area = " << getTotalArea(shapes, count) << '\n';
-  std::cout << "Total frame = (" << totalR.width_ << ", " << totalR.height_
-            << ", pos = (" << totalR.pos_.x_ << ", " << totalR.pos_.y_ << "))\n";
+  std::cout << "Total frame = (" << total_r.width << ", " << total_r.height
+            << ", pos = (" << total_r.pos.x << ", " << total_r.pos.y << "))\n";
 }
 
-void freeShapes(Shape* shapes[], int count)
+void freeShapes(Shape *shapes[], int count)
 {
   for (int i = 0; i < count; ++i)
   {
     delete shapes[i];
   }
 }
+}
 
 int main()
 {
-  const int count = 3;
-  Shape* shapes[count] = {nullptr, nullptr, nullptr};
+  using namespace ivanova;
 
-  point_t pts[3] = {{2.0, 2.0}, {6.0, 2.0}, {4.0, 6.0}};
+  const int count = 3;
+  Shape *shapes[count] = {nullptr, nullptr, nullptr};
+
+  const point_t pts[3] = {{polyX1, polyY1},
+                          {polyX2, polyY2},
+                          {polyX3, polyY3}};
 
   try
   {
-    shapes[0] = new Rectangle(6.0, 4.0, {3.0, 2.0});
-    shapes[1] = new Ellipse({0.0, 0.0}, 3.0, 2.0);
+    shapes[0] = new Rectangle(rectWidth, rectHeight, {rectX, rectY});
+    shapes[1] = new Ellipse(ellipseR1, ellipseR2, {ellipseX, ellipseY});
     shapes[2] = new Polygon(pts, 3);
   }
-  catch (const std::exception& e)
+  catch (const std::exception &e)
   {
     std::cerr << "Error: " << e.what() << '\n';
     freeShapes(shapes, count);
@@ -121,24 +148,30 @@ int main()
   double factor = 0.0;
 
   std::cout << "Enter center X, Y and scale factor: ";
-  if (!(std::cin >> point_x >> point_y >> factor)) {
+  if (!(std::cin >> point_x >> point_y >> factor))
+  {
     std::cerr << "Error: wrong input\n";
     freeShapes(shapes, count);
     return 1;
   }
 
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     std::cerr << "Error: factor must be over 0\n";
     freeShapes(shapes, count);
     return 1;
   }
 
-  try {
-    point_t center = {point_x, point_y};
-    for (int i = 0; i < count; ++i) {
+  try
+  {
+    const point_t center = {point_x, point_y};
+    for (int i = 0; i < count; ++i)
+    {
       scaleAroundPoint(shapes[i], center, factor);
     }
-  } catch (const std::exception& e) {
+  }
+  catch (const std::exception &e)
+  {
     std::cerr << "Error: " << e.what() << '\n';
     freeShapes(shapes, count);
     return 1;
