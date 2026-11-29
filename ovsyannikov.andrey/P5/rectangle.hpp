@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace ovsyannikov {
-  class Rectangle: public Shape {
+namespace ovsyannikov
+{
+  class Rectangle: public Shape
+  {
   public:
     explicit Rectangle(const rectangle_t & rect);
     double getArea() const override;

@@ -5,7 +5,8 @@
 ovsyannikov::Rectangle::Rectangle(const rectangle_t & rect):
   rect_(rect)
 {
-  if ((rect_.width <= 0.0) || (rect_.height <= 0.0)) {
+  if ((rect_.width <= 0.0) || (rect_.height <= 0.0))
+  {
     throw std::invalid_argument("Rectangle sides must be positive");
   }
 }
@@ -32,7 +33,8 @@ void ovsyannikov::Rectangle::move(double dx, double dy)
 
 void ovsyannikov::Rectangle::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("Scale factor must be positive");
   }
   rect_.width *= factor;

@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace ovsyannikov {
-  class Diamond: public Shape {
+namespace ovsyannikov
+{
+  class Diamond: public Shape
+  {
   public:
     Diamond(const point_t & pos, double horizontal, double vertical);
     double getArea() const override;

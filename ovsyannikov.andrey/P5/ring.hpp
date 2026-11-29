@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace ovsyannikov {
-  class Ring: public Shape {
+namespace ovsyannikov
+{
+  class Ring: public Shape
+  {
   public:
     Ring(const point_t & pos, double inner_radius, double outer_radius);
     double getArea() const override;

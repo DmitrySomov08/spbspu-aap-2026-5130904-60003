@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <cstddef>
 #include <iostream>
 #include "base-types.hpp"
@@ -7,7 +6,8 @@
 #include "ring.hpp"
 #include "shape.hpp"
 
-namespace ovsyannikov {
+namespace ovsyannikov
+{
   void scaleShapes(Shape * const * shapes, std::size_t count, const point_t & pivot, double factor);
   void printShapes(std::ostream & out, const Shape * const * shapes, std::size_t count);
   void printFrame(std::ostream & out, const rectangle_t & frame);
@@ -33,7 +33,8 @@ int main()
 
   ovsyannikov::point_t pivot{};
   double factor = 0.0;
-  if (!(std::cin >> pivot.x >> pivot.y >> factor) || (factor <= 0.0)) {
+  if (!(std::cin >> pivot.x >> pivot.y >> factor) || (factor <= 0.0))
+  {
     std::cerr << "Enter two coordinates and a positive scale factor\n";
     return 1;
   }
@@ -47,7 +48,8 @@ int main()
 
 void ovsyannikov::scaleShapes(Shape * const * shapes, std::size_t count, const point_t & pivot, double factor)
 {
-  for (std::size_t i = 0; i < count; ++i) {
+  for (std::size_t i = 0; i < count; ++i)
+  {
     Shape & shape = *shapes[i];
     const point_t center = shape.getFrameRect().pos;
     const double dx = (center.x - pivot.x) * (factor - 1.0);
@@ -66,7 +68,8 @@ void ovsyannikov::printShapes(std::ostream & out, const Shape * const * shapes, 
   double bottom = first.pos.y - first.height * half;
   double top = first.pos.y + first.height * half;
   double total_area = 0.0;
-  for (std::size_t i = 0; i < count; ++i) {
+  for (std::size_t i = 0; i < count; ++i)
+  {
     const double area = shapes[i]->getArea();
     const rectangle_t frame = shapes[i]->getFrameRect();
     out << "Area: " << area << '\n';
@@ -74,10 +77,26 @@ void ovsyannikov::printShapes(std::ostream & out, const Shape * const * shapes, 
     printFrame(out, frame);
 
     total_area += area;
-    left = std::min(left, frame.pos.x - frame.width * half);
-    right = std::max(right, frame.pos.x + frame.width * half);
-    bottom = std::min(bottom, frame.pos.y - frame.height * half);
-    top = std::max(top, frame.pos.y + frame.height * half);
+    const double frame_left = frame.pos.x - frame.width * half;
+    const double frame_right = frame.pos.x + frame.width * half;
+    const double frame_bottom = frame.pos.y - frame.height * half;
+    const double frame_top = frame.pos.y + frame.height * half;
+    if (frame_left < left)
+    {
+      left = frame_left;
+    }
+    if (frame_right > right)
+    {
+      right = frame_right;
+    }
+    if (frame_bottom < bottom)
+    {
+      bottom = frame_bottom;
+    }
+    if (frame_top > top)
+    {
+      top = frame_top;
+    }
   }
 
   const rectangle_t total_frame{right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};

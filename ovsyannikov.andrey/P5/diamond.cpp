@@ -7,7 +7,8 @@ ovsyannikov::Diamond::Diamond(const point_t & pos, double horizontal, double ver
   horizontal_(horizontal),
   vertical_(vertical)
 {
-  if ((horizontal_ <= 0.0) || (vertical_ <= 0.0)) {
+  if ((horizontal_ <= 0.0) || (vertical_ <= 0.0))
+  {
     throw std::invalid_argument("Diamond diagonals must be positive");
   }
 }
@@ -35,7 +36,8 @@ void ovsyannikov::Diamond::move(double dx, double dy)
 
 void ovsyannikov::Diamond::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("Scale factor must be positive");
   }
   horizontal_ *= factor;

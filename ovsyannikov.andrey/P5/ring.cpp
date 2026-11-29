@@ -8,7 +8,8 @@ ovsyannikov::Ring::Ring(const point_t & pos, double inner_radius, double outer_r
   inner_radius_(inner_radius),
   outer_radius_(outer_radius)
 {
-  if ((inner_radius_ <= 0.0) || (inner_radius_ >= outer_radius_)) {
+  if ((inner_radius_ <= 0.0) || (inner_radius_ >= outer_radius_))
+  {
     throw std::invalid_argument("Ring radii must satisfy 0 < inner < outer");
   }
 }
@@ -37,7 +38,8 @@ void ovsyannikov::Ring::move(double dx, double dy)
 
 void ovsyannikov::Ring::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("Scale factor must be positive");
   }
   inner_radius_ *= factor;

@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace ovsyannikov {
-  class Shape {
+namespace ovsyannikov
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;
