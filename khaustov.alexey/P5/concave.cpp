@@ -18,7 +18,8 @@ namespace khaustov
   double Concave::getArea() const
   {
     double area = points_[3].x * points_[0].y - points_[0].x * points_[3].y;
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++)
+    {
       area += points_[i].x * points_[i + 1].y - points_[i + 1].x * points_[i].y;
     }
     area = khaustov::abs(area) / 2;
@@ -33,7 +34,8 @@ namespace khaustov
     double y_min = points_[0].y;
     double y_max = points_[0].y;
 
-    for (size_t i = 0; i < pointsCount; i++) {
+    for (size_t i = 0; i < pointsCount; i++)
+    {
       x_min = khaustov::min(x_min, points_[i].x);
       x_max = khaustov::max(x_max, points_[i].x);
 
@@ -56,7 +58,8 @@ namespace khaustov
     point_t center{};
     char turns[pointsCount]{};
 
-    for (size_t i = 0; i < pointsCount; i++) {
+    for (size_t i = 0; i < pointsCount; i++)
+    {
       const point_t& p1 = points_[(i + pointsCount - 1) % pointsCount];
       const point_t& p2 = points_[i];
       const point_t& p3 = points_[(i + 1) % pointsCount];
@@ -67,29 +70,42 @@ namespace khaustov
 
     int count_of_pluses = 0;
     int count_of_minuses = 0;
-    for (size_t i = 0; i < pointsCount; i++) {
-      if (turns[i] == '+') {
+    for (size_t i = 0; i < pointsCount; i++)
+    {
+      if (turns[i] == '+')
+      {
         count_of_pluses++;
-      } else if (turns[i] == '-') {
+      }
+      else if (turns[i] == '-')
+      {
         count_of_minuses++;
       }
     }
 
-    if (count_of_pluses == 1 && count_of_minuses == 3) {
-      for (int i = 0; i < 4; i++) {
-        if (turns[i] == '+') {
+    if (count_of_pluses == 1 && count_of_minuses == 3)
+    {
+      for (int i = 0; i < 4; i++)
+      {
+        if (turns[i] == '+')
+        {
           center = points_[i];
           break;
         }
       }
-    } else if (count_of_minuses == 1 && count_of_pluses == 3) {
-      for (int i = 0; i < 4; i++) {
-        if (turns[i] == '-') {
+    }
+    else if (count_of_minuses == 1 && count_of_pluses == 3)
+    {
+      for (int i = 0; i < 4; i++)
+      {
+        if (turns[i] == '-')
+        {
           center = points_[i];
           break;
         }
       }
-    } else {
+    }
+    else
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
@@ -108,7 +124,8 @@ namespace khaustov
 
   void Concave::move(double dx, double dy)
   {
-    for (size_t i = 0; i < pointsCount; i++) {
+    for (size_t i = 0; i < pointsCount; i++)
+    {
       points_[i].x += dx;
       points_[i].y += dy;
     }
@@ -116,13 +133,15 @@ namespace khaustov
 
   void Concave::scale(double factor)
   {
-    if (factor <= 0) {
+    if (factor <= 0)
+    {
       throw std::invalid_argument("Incorrect factor");
     }
 
     const point_t center = getCenter();
 
-    for (size_t i = 0; i < pointsCount; i++) {
+    for (size_t i = 0; i < pointsCount; i++)
+    {
       points_[i].x = center.x + (points_[i].x - center.x) * factor;
       points_[i].y = center.y + (points_[i].y - center.y) * factor;
     }

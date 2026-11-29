@@ -8,7 +8,8 @@ namespace khaustov
 
   Ellipse::Ellipse(const point_t& center, double radius_x, double radius_y)
   {
-    if (radius_x <= 0 || radius_y <= 0) {
+    if (radius_x <= 0 || radius_y <= 0)
+    {
       throw std::invalid_argument("Incorrect data");
     }
     center_ = center;
@@ -44,7 +45,8 @@ namespace khaustov
 
   void Ellipse::scale(double factor)
   {
-    if (factor <= 0) {
+    if (factor <= 0)
+    {
       throw std::invalid_argument("Incorrect factor");
     }
     radius_x_ *= factor;

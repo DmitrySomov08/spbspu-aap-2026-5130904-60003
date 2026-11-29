@@ -15,18 +15,21 @@ int main()
   const size_t figuresCount = 3;
   khaustov::Shape* figures[figuresCount] = {};
 
-  try {
+  try
+  {
     khaustov::point_t point_from_user{};
 
     std::cout << "Enter X of scale point: ";
     std::cin >> point_from_user.x;
-    if (std::cin.fail()) {
+    if (std::cin.fail())
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
     std::cout << "Enter Y of scale point: ";
     std::cin >> point_from_user.y;
-    if (std::cin.fail()) {
+    if (std::cin.fail())
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
@@ -34,7 +37,8 @@ int main()
 
     double factor = 0.0;
     std::cin >> factor;
-    if (std::cin.fail() || factor <= 0) {
+    if (std::cin.fail() || factor <= 0)
+    {
       throw std::invalid_argument("Incorrect data");
     }
 
@@ -63,11 +67,15 @@ int main()
 
     std::cout << "After scaling: \n";
     khaustov::printInfo(figures, figuresCount);
-  } catch (const std::invalid_argument& e) {
+  }
+  catch (const std::invalid_argument& e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     khaustov::deleteFigures(figures, figuresCount);
     return 1;
-  } catch (const std::bad_alloc& e) {
+  }
+  catch (const std::bad_alloc& e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     khaustov::deleteFigures(figures, figuresCount);
     return 2;

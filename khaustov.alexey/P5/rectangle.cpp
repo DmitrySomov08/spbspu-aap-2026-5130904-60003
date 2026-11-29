@@ -6,7 +6,8 @@ namespace khaustov
 {
   Rectangle::Rectangle(double width, double height, const point_t& center)
   {
-    if (width <= 0 || height <= 0) {
+    if (width <= 0 || height <= 0)
+    {
       throw std::invalid_argument("Incorrect data");
     }
     width_ = width;
@@ -42,7 +43,8 @@ namespace khaustov
 
   void Rectangle::scale(double factor)
   {
-    if (factor <= 0) {
+    if (factor <= 0)
+    {
       throw std::invalid_argument("Incorrect factor");
     }
     width_ *= factor;
