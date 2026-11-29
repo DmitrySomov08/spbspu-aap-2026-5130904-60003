@@ -29,7 +29,7 @@ namespace ognovenko
 
     for (int i = 0; str[i] != '\0'; ++i)
     {
-      const int ch = std::tolower(static_cast<unsigned char>(str[i]));
+      const int ch = std::tolower(static_cast< unsigned char >(str[i]));
       if (ch >= 'a' && ch <= 'z')
       {
         present[ch - 'a'] = 1;
@@ -41,7 +41,7 @@ namespace ognovenko
     {
       if (present[i] == 0)
       {
-        result[length] = static_cast<char>('a' + i);
+        result[length] = static_cast< char >('a' + i);
         ++length;
       }
     }
@@ -66,7 +66,7 @@ int main()
   while (true)
   {
     const int ch = std::cin.get();
-    if (ch == '\n' || ch == std::char_traits<char>::eof())
+    if (ch == '\n' || ch == std::char_traits< char >::eof())
     {
       break;
     }
@@ -95,7 +95,7 @@ int main()
       capacity = new_capacity;
     }
 
-    input[length] = static_cast<char>(ch);
+    input[length] = static_cast< char >(ch);
     ++length;
     input[length] = '\0';
   }
