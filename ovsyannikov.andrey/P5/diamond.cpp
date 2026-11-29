@@ -34,12 +34,8 @@ void ovsyannikov::Diamond::move(double dx, double dy)
   move({pos_.x + dx, pos_.y + dy});
 }
 
-void ovsyannikov::Diamond::scale(double factor)
+void ovsyannikov::Diamond::scaleShape(double factor)
 {
-  if (factor <= 0.0)
-  {
-    throw std::invalid_argument("Scale factor must be positive");
-  }
   horizontal_ *= factor;
   vertical_ *= factor;
 }

@@ -1,5 +1,7 @@
 #include <cstddef>
+#include <exception>
 #include <iostream>
+#include <stdexcept>
 #include "base-types.hpp"
 #include "diamond.hpp"
 #include "rectangle.hpp"
@@ -8,6 +10,7 @@
 
 namespace ovsyannikov
 {
+  void runDemo(Shape * const * shapes, std::size_t count);
   void scaleShapes(Shape * const * shapes, std::size_t count, const point_t & pivot, double factor);
   void printShapes(std::ostream & out, const Shape * const * shapes, std::size_t count);
   void printFrame(std::ostream & out, const rectangle_t & frame);
@@ -22,28 +25,48 @@ int main()
   const ovsyannikov::point_t diamond_pos{0.0, -4.0};
   const double horizontal = 6.0;
   const double vertical = 4.0;
-  ovsyannikov::Rectangle rectangle(rect_data);
-  ovsyannikov::Ring ring(ring_pos, inner_radius, outer_radius);
-  ovsyannikov::Diamond diamond(diamond_pos, horizontal, vertical);
-  ovsyannikov::Shape * const shapes[] = {&rectangle, &ring, &diamond};
-  const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
-
-  std::cout << "Before scaling\n";
-  ovsyannikov::printShapes(std::cout, shapes, count);
-
-  ovsyannikov::point_t pivot{};
-  double factor = 0.0;
-  if (!(std::cin >> pivot.x >> pivot.y >> factor) || (factor <= 0.0))
+  const std::size_t count = 3;
+  ovsyannikov::Shape * shapes[count]{};
+  int result = 0;
+  try
   {
-    std::cerr << "Enter two coordinates and a positive scale factor\n";
-    return 1;
+    shapes[0] = new ovsyannikov::Rectangle(rect_data);
+    shapes[1] = new ovsyannikov::Ring(ring_pos, inner_radius, outer_radius);
+    shapes[2] = new ovsyannikov::Diamond(diamond_pos, horizontal, vertical);
+    ovsyannikov::runDemo(shapes, count);
+  }
+  catch (const std::invalid_argument & error)
+  {
+    std::cerr << error.what() << '\n';
+    result = 1;
+  }
+  catch (const std::exception & error)
+  {
+    std::cerr << error.what() << '\n';
+    result = 2;
+  }
+  for (const ovsyannikov::Shape * const shape : shapes)
+  {
+    delete shape;
+  }
+  return result;
+}
+
+void ovsyannikov::runDemo(Shape * const * shapes, std::size_t count)
+{
+  std::cout << "Before scaling\n";
+  printShapes(std::cout, shapes, count);
+
+  point_t pivot{};
+  double factor = 0.0;
+  if (!(std::cin >> pivot.x >> pivot.y >> factor))
+  {
+    throw std::invalid_argument("Enter two coordinates and a positive scale factor");
   }
 
-  ovsyannikov::scaleShapes(shapes, count, pivot, factor);
+  scaleShapes(shapes, count, pivot, factor);
   std::cout << "After scaling\n";
-  ovsyannikov::printShapes(std::cout, shapes, count);
-
-  return 0;
+  printShapes(std::cout, shapes, count);
 }
 
 void ovsyannikov::scaleShapes(Shape * const * shapes, std::size_t count, const point_t & pivot, double factor)
@@ -52,10 +75,10 @@ void ovsyannikov::scaleShapes(Shape * const * shapes, std::size_t count, const p
   {
     Shape & shape = *shapes[i];
     const point_t center = shape.getFrameRect().pos;
+    shape.scale(factor);
     const double dx = (center.x - pivot.x) * (factor - 1.0);
     const double dy = (center.y - pivot.y) * (factor - 1.0);
     shape.move(dx, dy);
-    shape.scale(factor);
   }
 }
 

@@ -31,12 +31,8 @@ void ovsyannikov::Rectangle::move(double dx, double dy)
   move({rect_.pos.x + dx, rect_.pos.y + dy});
 }
 
-void ovsyannikov::Rectangle::scale(double factor)
+void ovsyannikov::Rectangle::scaleShape(double factor)
 {
-  if (factor <= 0.0)
-  {
-    throw std::invalid_argument("Scale factor must be positive");
-  }
   rect_.width *= factor;
   rect_.height *= factor;
 }

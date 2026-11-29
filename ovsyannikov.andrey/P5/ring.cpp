@@ -36,12 +36,8 @@ void ovsyannikov::Ring::move(double dx, double dy)
   move({pos_.x + dx, pos_.y + dy});
 }
 
-void ovsyannikov::Ring::scale(double factor)
+void ovsyannikov::Ring::scaleShape(double factor)
 {
-  if (factor <= 0.0)
-  {
-    throw std::invalid_argument("Scale factor must be positive");
-  }
   inner_radius_ *= factor;
   outer_radius_ *= factor;
 }

@@ -14,7 +14,9 @@ namespace ovsyannikov
     rectangle_t getFrameRect() const override;
     void move(const point_t & pos) override;
     void move(double dx, double dy) override;
-    void scale(double factor) override;
+
+  protected:
+    void scaleShape(double factor) override;
 
   private:
     point_t pos_;
