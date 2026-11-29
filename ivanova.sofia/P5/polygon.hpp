@@ -3,7 +3,7 @@
 #include <cstddef>
 #include "shape.hpp"
 
-class Polygon : public Shape
+class Polygon: public Shape
 {
 private:
   size_t count_;
