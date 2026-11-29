@@ -67,7 +67,8 @@ namespace boretskii {
     std::cout << " at (" << (max_x + min_x) / half << ", " << (max_y + min_y) / half << ")\n\n";
   }
 
-  static void scaleAll(Shape* const* shapes, point_t* centers, std::size_t count, const point_t& p, double k)
+  static void scaleAll(Shape* const* shapes, point_t* centers, const std::size_t count,
+    const point_t& p, const double k)
   {
     for (std::size_t i = 0; i < count; ++i) {
       const double dx = (1.0 - k) * (p.x - centers[i].x);
@@ -96,12 +97,16 @@ int main()
     {boretskii::polygonMinCoordinate, boretskii::polygonMaxCoordinate}
   };
   const std::size_t poly_verts_count = sizeof(poly_verts) / sizeof(poly_verts[0]);
-  boretskii::Polygon source_poly(poly_verts, poly_verts_count);
+  const boretskii::Polygon source_poly(poly_verts, poly_verts_count);
   boretskii::Polygon copied_poly(source_poly);
   boretskii::Polygon poly(std::move(copied_poly));
 
-  boretskii::Shape* shapes[] = {&rect, &bubble, &poly};
-  boretskii::point_t centers[] = {{0.0, 0.0}, {boretskii::bubbleRealCoordinate, boretskii::bubbleRealCoordinate}, {0.0, 0.0}};
+  boretskii::Shape* const shapes[] = {&rect, &bubble, &poly};
+  boretskii::point_t centers[] = {
+    {0.0, 0.0},
+    {boretskii::bubbleRealCoordinate, boretskii::bubbleRealCoordinate},
+    {0.0, 0.0}
+  };
   const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
   std::cout << "Before scaling:\n";

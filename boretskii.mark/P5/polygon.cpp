@@ -4,6 +4,9 @@
 #include <cmath>
 
 namespace boretskii {
+  constexpr double half = 2.0;
+  constexpr double centroidFactor = 6.0;
+
   Polygon::Polygon(const Polygon& other):
     vertices_(new point_t[other.vertices_count_]),
     vertices_count_(other.vertices_count_),
@@ -42,12 +45,12 @@ namespace boretskii {
       sum_x += (vertices[i].x + vertices[j].x) * cross;
       sum_y += (vertices[i].y + vertices[j].y) * cross;
     }
-    area /= 2.0;
+    area /= half;
     if (area == 0.0) {
       throw std::invalid_argument("ERROR");
     }
-    center_.x = sum_x / (6.0 * area);
-    center_.y = sum_y / (6.0 * area);
+    center_.x = sum_x / (centroidFactor * area);
+    center_.y = sum_y / (centroidFactor * area);
 
     vertices_ = new point_t[vertices_count_];
     for (std::size_t i = 0; i < vertices_count_; ++i) {
@@ -97,7 +100,7 @@ namespace boretskii {
       const std::size_t j = (i + 1) % vertices_count_;
       area += vertices_[i].x * vertices_[j].y - vertices_[j].x * vertices_[i].y;
     }
-    return std::abs(area) / 2.0;
+    return std::abs(area) / half;
   }
 
   rectangle_t Polygon::getFrameRect() const
@@ -124,7 +127,7 @@ namespace boretskii {
 
     const double width = max_x - min_x;
     const double height = max_y - min_y;
-    const point_t pos = {(max_x + min_x) / 2.0, (max_y + min_y) / 2.0};
+    const point_t pos = {(max_x + min_x) / half, (max_y + min_y) / half};
 
     return {width, height, pos};
   }
