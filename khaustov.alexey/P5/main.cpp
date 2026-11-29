@@ -57,7 +57,7 @@ int main()
 
     std::cout << "Before scaling: \n";
     khaustov::printInfo(figures, figuresCount);
-
+    
     khaustov::scaleShapes(figures, figuresCount, pointFromUser, factor);
 
     std::cout << "After scaling: \n";

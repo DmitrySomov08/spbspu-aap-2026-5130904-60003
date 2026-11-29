@@ -14,5 +14,4 @@ namespace khaustov {
   };
 }
 
-
 #endif

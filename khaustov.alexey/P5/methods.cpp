@@ -55,7 +55,7 @@ khaustov::rectangle_t khaustov::getCommonFrameRect(const rectangle_t* frameRects
   if (count == 0) {
     throw std::invalid_argument("No figures");
   }
-
+  
   double xMin = frameRects[0].center.x - frameRects[0].width / 2;
   double xMax = frameRects[0].center.x + frameRects[0].width / 2;
 
