@@ -10,7 +10,7 @@ namespace boretskii {
     Polygon(const Polygon& other);
     Polygon(Polygon&& other) noexcept;
     ~Polygon() override;
-    
+
     Polygon& operator=(const Polygon& other);
     Polygon& operator=(Polygon&& other) noexcept;
 

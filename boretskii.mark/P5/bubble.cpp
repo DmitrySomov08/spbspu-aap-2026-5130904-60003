@@ -3,7 +3,7 @@
 #include <cmath>
 
 namespace boretskii {
-  Bubble::Bubble(double radius, const point_t& geo_center, 
+  Bubble::Bubble(double radius, const point_t& geo_center,
                  const point_t& real_center):
     radius_(radius),
     geo_center_(geo_center),

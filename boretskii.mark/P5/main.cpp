@@ -10,7 +10,7 @@ namespace boretskii {
   void printInfo(Shape** shapes, size_t count)
   {
     double total_area = 0.0;
-    
+
     rectangle_t first_frame = shapes[0]->getFrameRect();
     double min_x = first_frame.pos.x - first_frame.width / 2.0;
     double max_x = first_frame.pos.x + first_frame.width / 2.0;
@@ -20,11 +20,11 @@ namespace boretskii {
     for (size_t i = 0; i < count; ++i) {
       double area = shapes[i]->getArea();
       rectangle_t frame = shapes[i]->getFrameRect();
-      
+
       total_area += area;
 
       std::cout << "Shape " << i + 1 << " Area: " << area << "\n";
-      std::cout << "Frame: " << frame.width << "x" << frame.height 
+      std::cout << "Frame: " << frame.width << "x" << frame.height
                 << " at (" << frame.pos.x << ", " << frame.pos.y << ")\n";
 
       double left = frame.pos.x - frame.width / 2.0;
@@ -48,11 +48,11 @@ namespace boretskii {
 
     std::cout << "Total Area: " << total_area << "\n";
     std::cout << "Overall Frame: " << (max_x - min_x) << "x" << (max_y - min_y)
-              << " at (" << (max_x + min_x) / 2.0 << ", " 
+              << " at (" << (max_x + min_x) / 2.0 << ", "
               << (max_y + min_y) / 2.0 << ")\n\n";
   }
 
-  void scaleAll(Shape** shapes, point_t* centers, size_t count, 
+  void scaleAll(Shape** shapes, point_t* centers, size_t count,
                 const point_t& p, double k)
   {
     for (size_t i = 0; i < count; ++i) {
@@ -74,7 +74,7 @@ int main()
 
   Rectangle rect({0.0, 0.0}, 10.0, 5.0);
   Bubble bubble(3.0, {10.0, 10.0}, {12.0, 12.0});
-  
+
   point_t poly_verts[] = {{-5.0, -5.0}, {5.0, -5.0}, {5.0, 5.0}, {-5.0, 5.0}};
   Polygon poly(poly_verts, 4);
 
@@ -88,7 +88,7 @@ int main()
   point_t p;
   double k;
   std::cout << "Enter scaling point (x y) and coefficient k: ";
-  
+
   std::cin >> p.x >> p.y >> k;
 
   if (!std::cin || k <= 0) {
