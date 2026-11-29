@@ -1,33 +1,35 @@
-//
-// Created by Светослав Полохов on 29.11.2026.
-//
 #include "ellipse.hpp"
 #include <stdexcept>
 
-const double PI = 3.1415926535;
+namespace {
+constexpr double pi = 3.1415926535;
+constexpr double diameter_factor = 2.0;
+} // namespace
 
-polohov::Ellipse::Ellipse(const point_t &posN, double new_radX,
-                          double new_radY) {
-  pos = posN;
-  if ((new_radX <= 0.0) || (new_radY <= 0.0)) {
+polohov::Ellipse::Ellipse(const point_t &pos, double rad_x, double rad_y)
+    : pos(pos), rad_x(rad_x), rad_y(rad_y) {
+  if (rad_x <= 0.0 || rad_y <= 0.0) {
     throw std::invalid_argument("Wrong radiuses");
   }
-  radX = new_radX;
-  radY = new_radY;
 }
 
-double polohov::Ellipse::getArea() const { return PI * radX * radY; }
+double polohov::Ellipse::getArea() const { return pi * rad_x * rad_y; }
+
 polohov::rectangle_t polohov::Ellipse::getFrameRect() const {
-  return {2.0 * radX, 2.0 * radY, pos};
+  return {diameter_factor * rad_x, diameter_factor * rad_y, pos};
 }
-void polohov::Ellipse::move(const point_t &posN) { pos = posN; }
+
+void polohov::Ellipse::move(const point_t &pos) { this->pos = pos; }
+
 void polohov::Ellipse::move(double dx, double dy) {
   move({pos.x + dx, pos.y + dy});
 }
-void polohov::Ellipse::scale(double nfactor) {
-  if (nfactor <= 0.0) {
+
+void polohov::Ellipse::scale(double factor) {
+  if (factor <= 0.0) {
     throw std::invalid_argument("Wrong scale factor");
   }
-  radX *= nfactor;
-  radY *= nfactor;
+
+  rad_x *= factor;
+  rad_y *= factor;
 }
