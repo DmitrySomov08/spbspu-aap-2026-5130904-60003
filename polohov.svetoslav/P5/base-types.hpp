@@ -1,7 +1,3 @@
-//
-// Created by Светослав Полохов on 29.11.2026.
-//
-
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 namespace polohov {

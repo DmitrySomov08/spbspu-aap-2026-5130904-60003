@@ -1,7 +1,3 @@
-//
-// Created by Светослав Полохов on 29.11.2026.
-//
-
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 #include "base-types.hpp"

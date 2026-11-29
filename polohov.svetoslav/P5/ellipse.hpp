@@ -1,7 +1,3 @@
-//
-// Created by Светослав Полохов on 29.11.2026.
-//
-
 #ifndef ELLIPSE_HPP
 #define ELLIPSE_HPP
 #include "shape.hpp"
