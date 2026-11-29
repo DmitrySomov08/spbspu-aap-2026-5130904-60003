@@ -1,16 +1,10 @@
 #include "ellipse.hpp"
 #include <stdexcept>
 
-namespace
-{
-constexpr double kPi = 3.14;
-constexpr double kTwo = 2.0;
-}
-
 Ellipse::Ellipse(double r1, double r2, point_t center) :
+  pos_(center),
   r1_(r1),
-  r2_(r2),
-  pos_(center)
+  r2_(r2)
 {
   if (r1_ <= 0.0 || r2_ <= 0.0)
   {
@@ -20,12 +14,14 @@ Ellipse::Ellipse(double r1, double r2, point_t center) :
 
 double Ellipse::getArea() const
 {
-  return kPi * r1_ * r2_;
+  const double pi = 3.14;
+  return pi * r1_ * r2_;
 }
 
 rectangle_t Ellipse::getFrameRect() const
 {
-  return {r1_ * kTwo, r2_ * kTwo, pos_};
+  const double two = 2.0;
+  return {r1_ * two, r2_ * two, pos_};
 }
 
 void Ellipse::move(const point_t &new_pos)
