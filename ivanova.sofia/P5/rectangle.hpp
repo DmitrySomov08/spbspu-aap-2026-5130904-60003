@@ -2,7 +2,7 @@
 #define RECTANGLE_HPP
 #include "shape.hpp"
 
-class Rectangle: public Shape
+class Rectangle : public Shape
 {
 private:
   double width_;
@@ -10,15 +10,15 @@ private:
   point_t pos_;
 
 public:
-  Rectangle(double width, double height, const point_t& pos);
+  Rectangle(double width, double height, const point_t &pos);
 
   double getArea() const override;
 
   rectangle_t getFrameRect() const override;
 
-  void move(const point_t& newPos) override;
+  void move(const point_t &new_pos) override;
 
-  void move(const double delta_x, const double delta_y) override;
+  void move(double delta_x, double delta_y) override;
 
   void scale(double factor) override;
 };
