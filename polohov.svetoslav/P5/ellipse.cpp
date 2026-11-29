@@ -2,10 +2,10 @@
 #include "ellipse.hpp"
 #include <stdexcept>
 
-namespace {
+namespace polohov {
 constexpr double pi = 3.14159265358979323846;
 constexpr double diameter_factor = 2.0;
-} // namespace
+} // namespace polohov
 
 polohov::Ellipse::Ellipse(const point_t &pos, double rad_x, double rad_y)
     : pos_(pos), rad_x_(rad_x), rad_y_(rad_y) {

@@ -5,7 +5,7 @@
 #include <cstddef>
 #include <iostream>
 
-namespace {
+namespace polohov {
 
 constexpr double half = 0.5;
 
@@ -18,7 +18,7 @@ constexpr polohov::point_t ellipse_center = {3.0, -1.0};
 constexpr double ellipse_rad_x = 2.0;
 constexpr double ellipse_rad_y = 1.0;
 
-} // namespace
+} // namespace polohov
 
 namespace polohov {
 
