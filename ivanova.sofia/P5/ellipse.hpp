@@ -3,7 +3,7 @@
 
 #include "shape.hpp"
 
-class Ellipse : public Shape
+class Ellipse: public Shape
 {
 private:
   point_t pos_;
