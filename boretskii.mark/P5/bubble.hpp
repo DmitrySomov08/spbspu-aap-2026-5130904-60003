@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace boretskii {
-  class Bubble: public Shape {
+namespace boretskii
+{
+  class Bubble: public Shape
+  {
   public:
     Bubble(double radius, const point_t& geo_center, const point_t& real_center);
     ~Bubble() override = default;

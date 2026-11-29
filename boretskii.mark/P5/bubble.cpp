@@ -3,7 +3,8 @@
 #include <stdexcept>
 #include <cmath>
 
-namespace boretskii {
+namespace boretskii
+{
   Bubble::Bubble(double radius, const point_t& geo_center, const point_t& real_center):
     radius_(radius),
     geo_center_(geo_center),
@@ -13,7 +14,8 @@ namespace boretskii {
     const double dy = real_center_.y - geo_center_.y;
     const double distance_sq = dx * dx + dy * dy;
 
-    if (radius_ <= 0 || distance_sq == 0 || distance_sq >= radius_ * radius_) {
+    if (radius_ <= 0 || distance_sq == 0 || distance_sq >= radius_ * radius_)
+    {
       throw std::invalid_argument("ERROR");
     }
   }
@@ -47,7 +49,8 @@ namespace boretskii {
 
   void Bubble::scale(double k)
   {
-    if (k <= 0) {
+    if (k <= 0)
+    {
       throw std::invalid_argument("ERROR");
     }
     radius_ *= k;

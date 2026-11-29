@@ -5,8 +5,10 @@
 
 #include "shape.hpp"
 
-namespace boretskii {
-  class Polygon: public Shape {
+namespace boretskii
+{
+  class Polygon: public Shape
+  {
   public:
     Polygon(const Polygon& other);
     Polygon(Polygon&& other) noexcept;

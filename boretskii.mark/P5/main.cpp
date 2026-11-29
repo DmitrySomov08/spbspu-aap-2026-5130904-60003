@@ -8,7 +8,8 @@
 #include "bubble.hpp"
 #include "polygon.hpp"
 
-namespace boretskii {
+namespace boretskii
+{
   constexpr int invalidInputCode = 1;
 
   constexpr double half = 2.0;
@@ -33,7 +34,8 @@ namespace boretskii {
     double min_y = first_frame.pos.y - first_frame.height / half;
     double max_y = first_frame.pos.y + first_frame.height / half;
 
-    for (std::size_t i = 0; i < count; ++i) {
+    for (std::size_t i = 0; i < count; ++i)
+    {
       const double area = shapes[i]->getArea();
       const rectangle_t frame = shapes[i]->getFrameRect();
 
@@ -48,16 +50,20 @@ namespace boretskii {
       const double bottom = frame.pos.y - frame.height / half;
       const double top = frame.pos.y + frame.height / half;
 
-      if (left < min_x) {
+      if (left < min_x)
+      {
         min_x = left;
       }
-      if (right > max_x) {
+      if (right > max_x)
+      {
         max_x = right;
       }
-      if (bottom < min_y) {
+      if (bottom < min_y)
+      {
         min_y = bottom;
       }
-      if (top > max_y) {
+      if (top > max_y)
+      {
         max_y = top;
       }
     }
@@ -70,7 +76,8 @@ namespace boretskii {
   static void scaleAll(
       Shape* const* shapes, point_t* centers, const std::size_t count, const point_t& p, const double k)
   {
-    for (std::size_t i = 0; i < count; ++i) {
+    for (std::size_t i = 0; i < count; ++i)
+    {
       const double dx = (1.0 - k) * (p.x - centers[i].x);
       const double dy = (1.0 - k) * (p.y - centers[i].y);
 
@@ -112,7 +119,8 @@ int main()
 
   std::cin >> p.x >> p.y >> k;
 
-  if (!std::cin || k <= 0) {
+  if (!std::cin || k <= 0)
+  {
     std::cerr << "Error: invalid scaling parameters.\n";
     return boretskii::invalidInputCode;
   }
