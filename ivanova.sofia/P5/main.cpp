@@ -120,9 +120,9 @@ int main()
   double point_y = 0.0;
   double factor = 0.0;
 
-  std::cout << "Enter center X and Y: ";
-  if (!(std::cin >> point_x >> point_y)) {
-    std::cerr << "Error: X and Y must be numbers\n";
+  std::cout << "Enter center X, Y and scale factor: ";
+  if (!(std::cin >> point_x >> point_y >> factor)) {
+    std::cerr << "Error: wrong input\n";
     freeShapes(shapes, count);
     return 1;
   }
