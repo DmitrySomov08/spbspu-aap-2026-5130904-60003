@@ -13,7 +13,7 @@ namespace khaustov {
     getCenter();
   }
 
-  double Concave::getArea() const 
+  double Concave::getArea() const
   {
     double area = points_[3].x * points_[0].y - points_[0].x * points_[3].y;
     for (int i = 0; i < 3; i++) {
