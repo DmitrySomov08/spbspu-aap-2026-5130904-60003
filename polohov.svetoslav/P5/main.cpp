@@ -111,6 +111,7 @@ int main() {
 
   polohov::Ellipse ellipse(polohov::ellipse_center, polohov::ellipse_rad_x,
                            polohov::ellipse_rad_y);
+  polohov::Shape *shapes[] = {&rectangle, &square, &ellipse};
 
   const char *names[] = {"Rectangle", "Square", "Ellipse"};
 
