@@ -2,7 +2,7 @@
 #include <cmath>
 #include <stdexcept>
 
-Polygon::Polygon(const point_t *ptr, size_t count) :
+Polygon::Polygon(const point_t *ptr, size_t count):
   count_(count),
   ptr_(nullptr)
 {
@@ -56,8 +56,8 @@ point_t Polygon::getCentroid() const
       sum_x += ptr_[i].x;
       sum_y += ptr_[i].y;
     }
-    return {sum_x / static_cast<double>(count_),
-            sum_y / static_cast<double>(count_)};
+    const double size = static_cast< double >(count_);
+    return {sum_x / size, sum_y / size};
   }
 
   const double factor = 1.0 / (six * signed_area);
@@ -110,8 +110,8 @@ rectangle_t Polygon::getFrameRect() const
     }
   }
 
-  return {max_x - min_x, max_y - min_y,
-          {(max_x + min_x) / two, (max_y + min_y) / two}};
+  const point_t center = {(max_x + min_x) / two, (max_y + min_y) / two};
+  return {max_x - min_x, max_y - min_y, center};
 }
 
 void Polygon::move(const point_t &new_pos)
