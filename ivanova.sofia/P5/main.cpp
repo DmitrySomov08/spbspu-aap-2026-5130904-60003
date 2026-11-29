@@ -9,111 +9,110 @@
 
 namespace ivanova
 {
-const double two = 2.0;
-const double one = 1.0;
+  const double two = 2.0;
+  const double one = 1.0;
 
-const double rectWidth = 6.0;
-const double rectHeight = 4.0;
-const double rectX = 3.0;
-const double rectY = 2.0;
+  const double rectWidth = 6.0;
+  const double rectHeight = 4.0;
+  const double rectX = 3.0;
+  const double rectY = 2.0;
 
-const double ellipseX = 0.0;
-const double ellipseY = 0.0;
-const double ellipseR1 = 3.0;
-const double ellipseR2 = 2.0;
+  const double ellipseX = 0.0;
+  const double ellipseY = 0.0;
+  const double ellipseR1 = 3.0;
+  const double ellipseR2 = 2.0;
 
-const double polyX1 = 2.0;
-const double polyY1 = 2.0;
-const double polyX2 = 6.0;
-const double polyY2 = 2.0;
-const double polyX3 = 4.0;
-const double polyY3 = 6.0;
+  const double polyX1 = 2.0;
+  const double polyY1 = 2.0;
+  const double polyX2 = 6.0;
+  const double polyY2 = 2.0;
+  const double polyX3 = 4.0;
+  const double polyY3 = 6.0;
 
-void scaleAroundPoint(Shape *shape, point_t center, double factor)
-{
-  if (shape == nullptr || factor <= 0.0)
+  void scaleAroundPoint(Shape *shape, point_t center, double factor)
   {
-    throw std::invalid_argument("Invalid arguments for scaling");
+    if (shape == nullptr || factor <= 0.0)
+    {
+      throw std::invalid_argument("Invalid arguments for scaling");
+    }
+
+    point_t shape_center = shape->getFrameRect().pos;
+    const Polygon *const poly = dynamic_cast< const Polygon * >(shape);
+    if (poly != nullptr)
+    {
+      shape_center = poly->getCentroid();
+    }
+
+    const double dx = (one - factor) * (shape_center.x - center.x);
+    const double dy = (one - factor) * (shape_center.y - center.y);
+
+    shape->move(dx, dy);
+    shape->scale(factor);
   }
 
-  point_t shape_center = shape->getFrameRect().pos;
-  const Polygon *poly = dynamic_cast<const Polygon *>(shape);
-  if (poly != nullptr)
+  double getTotalArea(Shape **shapes, int count)
   {
-    shape_center = poly->getCentroid();
+    double sum = 0.0;
+    for (int i = 0; i < count; ++i)
+    {
+      sum += shapes[i]->getArea();
+    }
+    return sum;
   }
 
-  const double dx = (one - factor) * (shape_center.x - center.x);
-  const double dy = (one - factor) * (shape_center.y - center.y);
-
-  shape->move(dx, dy);
-  shape->scale(factor);
-}
-
-double getTotalArea(Shape **shapes, int count)
-{
-  double sum = 0.0;
-  for (int i = 0; i < count; ++i)
+  rectangle_t getTotalFrameRect(Shape **shapes, int count)
   {
-    sum += shapes[i]->getArea();
-  }
-  return sum;
-}
+    const rectangle_t first = shapes[0]->getFrameRect();
+    double min_x = first.pos.x - first.width / two;
+    double max_x = first.pos.x + first.width / two;
+    double min_y = first.pos.y - first.height / two;
+    double max_y = first.pos.y + first.height / two;
 
-rectangle_t getTotalFrameRect(Shape **shapes, int count)
-{
-  const rectangle_t first = shapes[0]->getFrameRect();
-  double min_x = first.pos.x - first.width / two;
-  double max_x = first.pos.x + first.width / two;
-  double min_y = first.pos.y - first.height / two;
-  double max_y = first.pos.y + first.height / two;
+    for (int i = 1; i < count; ++i)
+    {
+      const rectangle_t r = shapes[i]->getFrameRect();
+      const double left = r.pos.x - r.width / two;
+      const double right = r.pos.x + r.width / two;
+      const double bottom = r.pos.y - r.height / two;
+      const double top = r.pos.y + r.height / two;
 
-  for (int i = 1; i < count; ++i)
-  {
-    const rectangle_t r = shapes[i]->getFrameRect();
-    const double left = r.pos.x - r.width / two;
-    const double right = r.pos.x + r.width / two;
-    const double bottom = r.pos.y - r.height / two;
-    const double top = r.pos.y + r.height / two;
+      min_x = std::min(min_x, left);
+      max_x = std::max(max_x, right);
+      min_y = std::min(min_y, bottom);
+      max_y = std::max(max_y, top);
+    }
 
-    min_x = std::min(min_x, left);
-    max_x = std::max(max_x, right);
-    min_y = std::min(min_y, bottom);
-    max_y = std::max(max_y, top);
+    rectangle_t result;
+    result.width = max_x - min_x;
+    result.height = max_y - min_y;
+    result.pos.x = (min_x + max_x) / two;
+    result.pos.y = (min_y + max_y) / two;
+    return result;
   }
 
-  rectangle_t result;
-  result.width = max_x - min_x;
-  result.height = max_y - min_y;
-  result.pos.x = (min_x + max_x) / two;
-  result.pos.y = (min_y + max_y) / two;
-  return result;
-}
-
-void printShapes(Shape **shapes, int count)
-{
-  for (int i = 0; i < count; ++i)
+  void printShapes(Shape **shapes, int count)
   {
-    const rectangle_t r = shapes[i]->getFrameRect();
-    std::cout << "Figure " << (i + 1)
-              << ": area = " << shapes[i]->getArea()
-              << ", frame = (" << r.width << ", " << r.height
-              << ", pos = (" << r.pos.x << ", " << r.pos.y << "))\n";
+    for (int i = 0; i < count; ++i)
+    {
+      const rectangle_t r = shapes[i]->getFrameRect();
+      std::cout << "Figure " << (i + 1) << ": area = " << shapes[i]->getArea();
+      std::cout << ", frame = (" << r.width << ", " << r.height;
+      std::cout << ", pos = (" << r.pos.x << ", " << r.pos.y << "))\n";
+    }
+
+    const rectangle_t total = getTotalFrameRect(shapes, count);
+    std::cout << "Total area = " << getTotalArea(shapes, count) << '\n';
+    std::cout << "Total frame = (" << total.width << ", " << total.height;
+    std::cout << ", pos = (" << total.pos.x << ", " << total.pos.y << "))\n";
   }
 
-  const rectangle_t total_r = getTotalFrameRect(shapes, count);
-  std::cout << "Total area = " << getTotalArea(shapes, count) << '\n';
-  std::cout << "Total frame = (" << total_r.width << ", " << total_r.height
-            << ", pos = (" << total_r.pos.x << ", " << total_r.pos.y << "))\n";
-}
-
-void freeShapes(Shape *shapes[], int count)
-{
-  for (int i = 0; i < count; ++i)
+  void freeShapes(Shape *shapes[], int count)
   {
-    delete shapes[i];
+    for (int i = 0; i < count; ++i)
+    {
+      delete shapes[i];
+    }
   }
-}
 }
 
 int main()
@@ -123,9 +122,7 @@ int main()
   const int count = 3;
   Shape *shapes[count] = {nullptr, nullptr, nullptr};
 
-  const point_t pts[3] = {{polyX1, polyY1},
-                          {polyX2, polyY2},
-                          {polyX3, polyY3}};
+  const point_t pts[] = {{polyX1, polyY1}, {polyX2, polyY2}, {polyX3, polyY3}};
 
   try
   {
