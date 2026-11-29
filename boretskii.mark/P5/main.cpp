@@ -11,15 +11,27 @@
 namespace boretskii {
   constexpr int invalidInputCode = 1;
 
+  constexpr double half = 2.0;
+
+  constexpr double rectangleWidth = 10.0;
+  constexpr double rectangleHeight = 5.0;
+
+  constexpr double bubbleRadius = 3.0;
+  constexpr double bubbleGeoCoordinate = 10.0;
+  constexpr double bubbleRealCoordinate = 12.0;
+
+  constexpr double polygonMinCoordinate = -5.0;
+  constexpr double polygonMaxCoordinate = 5.0;
+
   static void printInfo(const Shape* const* shapes, std::size_t count)
   {
     double total_area = 0.0;
 
     const rectangle_t first_frame = shapes[0]->getFrameRect();
-    double min_x = first_frame.pos.x - first_frame.width / 2.0;
-    double max_x = first_frame.pos.x + first_frame.width / 2.0;
-    double min_y = first_frame.pos.y - first_frame.height / 2.0;
-    double max_y = first_frame.pos.y + first_frame.height / 2.0;
+    double min_x = first_frame.pos.x - first_frame.width / half;
+    double max_x = first_frame.pos.x + first_frame.width / half;
+    double min_y = first_frame.pos.y - first_frame.height / half;
+    double max_y = first_frame.pos.y + first_frame.height / half;
 
     for (std::size_t i = 0; i < count; ++i) {
       const double area = shapes[i]->getArea();
@@ -31,10 +43,10 @@ namespace boretskii {
       std::cout << "Frame: " << frame.width << "x" << frame.height;
       std::cout << " at (" << frame.pos.x << ", " << frame.pos.y << ")\n";
 
-      const double left = frame.pos.x - frame.width / 2.0;
-      const double right = frame.pos.x + frame.width / 2.0;
-      const double bottom = frame.pos.y - frame.height / 2.0;
-      const double top = frame.pos.y + frame.height / 2.0;
+      const double left = frame.pos.x - frame.width / half;
+      const double right = frame.pos.x + frame.width / half;
+      const double bottom = frame.pos.y - frame.height / half;
+      const double top = frame.pos.y + frame.height / half;
 
       if (left < min_x) {
         min_x = left;
@@ -52,7 +64,7 @@ namespace boretskii {
 
     std::cout << "Total Area: " << total_area << "\n";
     std::cout << "Overall Frame: " << (max_x - min_x) << "x" << (max_y - min_y);
-    std::cout << " at (" << (max_x + min_x) / 2.0 << ", " << (max_y + min_y) / 2.0 << ")\n\n";
+    std::cout << " at (" << (max_x + min_x) / half << ", " << (max_y + min_y) / half << ")\n\n";
   }
 
   static void scaleAll(Shape* const* shapes, point_t* centers, std::size_t count, const point_t& p, double k)
@@ -72,17 +84,24 @@ namespace boretskii {
 
 int main()
 {
-  boretskii::Rectangle rect({0.0, 0.0}, 10.0, 5.0);
-  boretskii::Bubble bubble(3.0, {10.0, 10.0}, {12.0, 12.0});
+  boretskii::Rectangle rect({0.0, 0.0}, boretskii::rectangleWidth, boretskii::rectangleHeight);
+  boretskii::Bubble bubble(boretskii::bubbleRadius,
+    {boretskii::bubbleGeoCoordinate, boretskii::bubbleGeoCoordinate},
+    {boretskii::bubbleRealCoordinate, boretskii::bubbleRealCoordinate});
 
-  const boretskii::point_t poly_verts[] = {{-5.0, -5.0}, {5.0, -5.0}, {5.0, 5.0}, {-5.0, 5.0}};
+  const boretskii::point_t poly_verts[] = {
+    {boretskii::polygonMinCoordinate, boretskii::polygonMinCoordinate},
+    {boretskii::polygonMaxCoordinate, boretskii::polygonMinCoordinate},
+    {boretskii::polygonMaxCoordinate, boretskii::polygonMaxCoordinate},
+    {boretskii::polygonMinCoordinate, boretskii::polygonMaxCoordinate}
+  };
   const std::size_t poly_verts_count = sizeof(poly_verts) / sizeof(poly_verts[0]);
   boretskii::Polygon source_poly(poly_verts, poly_verts_count);
   boretskii::Polygon copied_poly(source_poly);
   boretskii::Polygon poly(std::move(copied_poly));
 
   boretskii::Shape* shapes[] = {&rect, &bubble, &poly};
-  boretskii::point_t centers[] = {{0.0, 0.0}, {12.0, 12.0}, {0.0, 0.0}};
+  boretskii::point_t centers[] = {{0.0, 0.0}, {boretskii::bubbleRealCoordinate, boretskii::bubbleRealCoordinate}, {0.0, 0.0}};
   const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
   std::cout << "Before scaling:\n";
