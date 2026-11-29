@@ -1,12 +1,11 @@
 #include "rectangle.hpp"
-#include<stdexcept>
+#include <stdexcept>
 
-Rectangle::Rectangle(double width, double height, const point_t& pos)
+Rectangle::Rectangle(double width, double height, const point_t &pos) :
+  width_(width),
+  height_(height),
+  pos_(pos)
 {
-  width_ = width;
-  height_ = height;
-  pos_ = pos;
-
   if (width_ <= 0.0 || height_ <= 0.0)
   {
     throw std::invalid_argument("Invalid rectangle parametrs");
@@ -23,20 +22,20 @@ rectangle_t Rectangle::getFrameRect() const
   return {width_, height_, pos_};
 }
 
-void Rectangle::move(const point_t& newPos)
+void Rectangle::move(const point_t &new_pos)
 {
-  pos_ = newPos;
+  pos_ = new_pos;
 }
 
-void Rectangle::move(const double delta_x, const double delta_y)
+void Rectangle::move(double delta_x, double delta_y)
 {
-  pos_.x_ += delta_x;
-  pos_.y_ += delta_y;
+  pos_.x += delta_x;
+  pos_.y += delta_y;
 }
 
 void Rectangle::scale(double factor)
 {
-  if (factor <= 0)
+  if (factor <= 0.0)
   {
     throw std::invalid_argument("Scale factor must be positive");
   }
