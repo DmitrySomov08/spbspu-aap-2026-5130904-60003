@@ -105,13 +105,12 @@ void scaleShapes(Shape *const shapes[], std::size_t count, const point_t &point,
 } // namespace polohov
 
 int main() {
-  polohov::Rectangle rectangle(rectangle_parameters);
+  polohov::Rectangle rectangle(polohov::rectangle_parameters);
 
-  polohov::Square square(square_center, square_side);
+  polohov::Square square(polohov::square_center, polohov::square_side);
 
-  polohov::Ellipse ellipse(ellipse_center, ellipse_rad_x, ellipse_rad_y);
-
-  polohov::Shape *shapes[] = {&rectangle, &square, &ellipse};
+  polohov::Ellipse ellipse(polohov::ellipse_center, polohov::ellipse_rad_x,
+                           polohov::ellipse_rad_y);
 
   const char *names[] = {"Rectangle", "Square", "Ellipse"};
 
