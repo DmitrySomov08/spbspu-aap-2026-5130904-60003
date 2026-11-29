@@ -1,42 +1,57 @@
 #include "bubble.hpp"
+
 #include <stdexcept>
 #include <cmath>
 
 namespace boretskii {
-  constexpr double pi = 3.141592653589793;
+  Bubble::Bubble(double radius, const point_t& geo_center, const point_t& real_center):
+    radius_(radius),
+    geo_center_(geo_center),
+    real_center_(real_center)
+  {
+    const double dx = real_center_.x - geo_center_.x;
+    const double dy = real_center_.y - geo_center_.y;
+    const double distance_sq = dx * dx + dy * dy;
 
-  Bubble::Bubble(double radius, point_t geo_center, point_t real_center)
-      : radius_(radius), geo_center_(geo_center), real_center_(real_center) {
-    if (radius_ <= 0.0) {
-      throw std::invalid_argument("Invalid bubble radius");
+    if (radius_ <= 0 || distance_sq == 0 || distance_sq >= radius_ * radius_) {
+      throw std::invalid_argument("ERROR");
     }
   }
 
-  double Bubble::getArea() const {
-    return pi * radius_ * radius_;
+  double Bubble::getArea() const
+  {
+    return M_PI * radius_ * radius_;
   }
 
-  rectangle_t Bubble::getFrameRect() const {
-    return {2.0 * radius_, 2.0 * radius_, geo_center_};
+  rectangle_t Bubble::getFrameRect() const
+  {
+    return {2 * radius_, 2 * radius_, geo_center_};
   }
 
-  void Bubble::move(const point_t &pos) {
-    move(pos.x - geo_center_.x, pos.y - geo_center_.y);
+  void Bubble::move(const point_t& point)
+  {
+    const double dx = geo_center_.x - real_center_.x;
+    const double dy = geo_center_.y - real_center_.y;
+    real_center_ = point;
+    geo_center_.x = point.x + dx;
+    geo_center_.y = point.y + dy;
   }
 
-  void Bubble::move(double dx, double dy) {
-    geo_center_.x += dx;
-    geo_center_.y += dy;
+  void Bubble::move(double dx, double dy)
+  {
     real_center_.x += dx;
     real_center_.y += dy;
+    geo_center_.x += dx;
+    geo_center_.y += dy;
   }
 
-  void Bubble::scale(double factor) {
-    if (factor <= 0.0) {
-      throw std::invalid_argument("Invalid scale factor");
+  void Bubble::scale(double k)
+  {
+    if (k <= 0) {
+      throw std::invalid_argument("ERROR");
     }
-    radius_ *= factor;
-    real_center_.x = geo_center_.x + factor * (real_center_.x - geo_center_.x);
-    real_center_.y = geo_center_.y + factor * (real_center_.y - geo_center_.y);
+    radius_ *= k;
+    geo_center_.x = real_center_.x + k * (geo_center_.x - real_center_.x);
+    geo_center_.y = real_center_.y + k * (geo_center_.y - real_center_.y);
   }
 }

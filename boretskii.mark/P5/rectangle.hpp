@@ -6,17 +6,19 @@
 namespace boretskii {
   class Rectangle: public Shape {
   public:
-    Rectangle(double width, double height, point_t pos);
+    Rectangle(const point_t& pos, double width, double height);
+    ~Rectangle() override = default;
+
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(const point_t &pos) override;
+    void move(const point_t& point) override;
     void move(double dx, double dy) override;
-    void scale(double factor) override;
+    void scale(double k) override;
 
   private:
+    point_t pos_;
     double width_;
     double height_;
-    point_t pos_;
   };
 }
 
