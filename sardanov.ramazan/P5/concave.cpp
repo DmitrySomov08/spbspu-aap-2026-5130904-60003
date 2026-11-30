@@ -81,12 +81,8 @@ void sardanov::Concave::move(double dx, double dy)
   center_.y += dy;
 }
 
-void sardanov::Concave::scale(double factor)
+void sardanov::Concave::scaleUnsafely(double factor)
 {
-  if (factor <= 0.0)
-  {
-    throw std::invalid_argument("Scale factor must be positive");
-  }
   a_ = scalePoint(a_, center_, factor);
   b_ = scalePoint(b_, center_, factor);
   c_ = scalePoint(c_, center_, factor);

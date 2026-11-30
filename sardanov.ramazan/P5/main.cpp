@@ -15,6 +15,14 @@ namespace sardanov
   {
     const double half = 0.5;
 
+    void deleteShapes(Shape* const* shapes, std::size_t size)
+    {
+      for (std::size_t i = 0; i < size; ++i)
+      {
+        delete shapes[i];
+      }
+    }
+
     void scaleShape(Shape& shape, const point_t& point, double factor)
     {
       const point_t before = shape.getFrameRect().pos;
@@ -80,49 +88,61 @@ namespace sardanov
 
 int main()
 {
+  const double rect_x = -2.0;
+  const double rect_y = 1.0;
+  const double rect_width = 3.0;
+  const double rect_height = 2.0;
+  const double xquare_x = 4.0;
+  const double xquare_y = 2.0;
+  const double xquare_side = 2.0;
+  const double a_x = 0.0;
+  const double a_y = 0.0;
+  const double b_x = 4.0;
+  const double b_y = 0.0;
+  const double c_x = 4.0;
+  const double c_y = 4.0;
+  const double center_x = 2.0;
+  const double center_y = 1.0;
+
+  const std::size_t size = 3;
+  sardanov::Shape* shapes[size] = {nullptr, nullptr, nullptr};
+
+  int ret_code = 0;
+
   try
   {
-    const double rect_x = -2.0;
-    const double rect_y = 1.0;
-    const double rect_width = 3.0;
-    const double rect_height = 2.0;
-    const double xquare_x = 4.0;
-    const double xquare_y = 2.0;
-    const double xquare_side = 2.0;
-    const double a_x = 0.0;
-    const double a_y = 0.0;
-    const double b_x = 4.0;
-    const double b_y = 0.0;
-    const double c_x = 4.0;
-    const double c_y = 4.0;
-    const double center_x = 2.0;
-    const double center_y = 1.0;
-    sardanov::Rectangle rectangle({rect_x, rect_y}, rect_width, rect_height);
-    sardanov::Xquare xquare({xquare_x, xquare_y}, xquare_side);
-    sardanov::Concave concave({a_x, a_y}, {b_x, b_y}, {c_x, c_y}, {center_x, center_y});
-
-    sardanov::Shape* shapes[] = {&rectangle, &xquare, &concave};
-    const std::size_t size = sizeof(shapes) / sizeof(shapes[0]);
+    shapes[0] = new sardanov::Rectangle({rect_x, rect_y}, rect_width, rect_height);
+    shapes[1] = new sardanov::Xquare({xquare_x, xquare_y}, xquare_side);
+    shapes[2] = new sardanov::Concave({a_x, a_y}, {b_x, b_y}, {c_x, c_y}, {center_x, center_y});
 
     std::cout << "Before scaling:\n";
-
     sardanov::printShapes(shapes, size);
+
     sardanov::point_t point = {0.0, 0.0};
     double factor = 0.0;
+
     std::cin >> point.x >> point.y >> factor;
+
     if (!std::cin || factor <= 0.0)
     {
       std::cerr << "Invalid input: expected x, y and positive scale factor\n";
-      return 1;
+      ret_code = 1;
     }
-    sardanov::scaleAll(shapes, size, point, factor);
-    std::cout << "After scaling:\n";
-    sardanov::printShapes(shapes, size);
+    else
+    {
+      sardanov::scaleAll(shapes, size, point, factor);
+
+      std::cout << "After scaling:\n";
+      sardanov::printShapes(shapes, size);
+    }
   }
   catch (const std::exception& e)
   {
     std::cerr << "Error: " << e.what() << "\n";
-    return 2;
+    ret_code = 2;
   }
-  return 0;
+
+  sardanov::deleteShapes(shapes, size);
+
+  return ret_code;
 }

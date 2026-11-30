@@ -42,12 +42,7 @@ void sardanov::Xquare::move(double dx, double dy)
   center_.y += dy;
 }
 
-void sardanov::Xquare::scale(double factor)
+void sardanov::Xquare::scaleUnsafely(double factor)
 {
-  if (factor <= 0.0)
-  {
-    throw std::invalid_argument("Scale factor must be positive");
-  }
-
   side_ *= factor;
 }

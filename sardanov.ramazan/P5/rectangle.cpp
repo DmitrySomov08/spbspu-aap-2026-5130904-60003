@@ -32,13 +32,8 @@ void sardanov::Rectangle::move(double dx, double dy)
   rect_.pos.y += dy;
 }
 
-void sardanov::Rectangle::scale(double factor)
+void sardanov::Rectangle::scaleUnsafely(double factor)
 {
-  if (factor <= 0.0)
-  {
-    throw std::invalid_argument("Scale factor must be positive");
-  }
-
   rect_.width *= factor;
   rect_.height *= factor;
 }
