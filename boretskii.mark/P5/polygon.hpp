@@ -27,7 +27,6 @@ namespace boretskii
   private:
     point_t* vertices_;
     std::size_t vertices_count_;
-    point_t center_;
   };
 }
 

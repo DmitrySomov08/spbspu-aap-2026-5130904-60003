@@ -1,6 +1,8 @@
 #include <cstddef>
 #include <iostream>
 #include <utility>
+#include <exception>
+#include <stdexcept>
 
 #include "base-types.hpp"
 #include "shape.hpp"
@@ -74,61 +76,103 @@ namespace boretskii
   }
 
   static void scaleAll(
-      Shape* const* shapes, point_t* centers, const std::size_t count, const point_t& p, const double k)
+      Shape* const* shapes, const std::size_t count, const point_t& p, const double k)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
-      const double dx = (1.0 - k) * (p.x - centers[i].x);
-      const double dy = (1.0 - k) * (p.y - centers[i].y);
+      const point_t center = shapes[i]->getFrameRect().pos;
+
+      const double dx = (1.0 - k) * (p.x - center.x);
+      const double dy = (1.0 - k) * (p.y - center.y);
 
       shapes[i]->scale(k);
       shapes[i]->move(dx, dy);
-
-      centers[i].x += dx;
-      centers[i].y += dy;
     }
   }
 }
 
 int main()
 {
-  boretskii::Rectangle rect({0.0, 0.0}, boretskii::rectangleWidth, boretskii::rectangleHeight);
-  boretskii::Bubble bubble(boretskii::bubbleRadius, {boretskii::bubbleGeoCoordinate, boretskii::bubbleGeoCoordinate},
-      {boretskii::bubbleRealCoordinate, boretskii::bubbleRealCoordinate});
+  boretskii::Shape* shapes[] = {nullptr, nullptr, nullptr};
 
-  const boretskii::point_t poly_verts[] = {{boretskii::polygonMinCoordinate, boretskii::polygonMinCoordinate},
+  boretskii::Polygon* source_poly = nullptr;
+  boretskii::Polygon* copied_poly = nullptr;
+
+  try
+  {
+    shapes[0] = new boretskii::Rectangle(
+        {0.0, 0.0},
+        boretskii::rectangleWidth,
+        boretskii::rectangleHeight
+    );
+
+    shapes[1] = new boretskii::Bubble(
+        boretskii::bubbleRadius,
+        {boretskii::bubbleGeoCoordinate, boretskii::bubbleGeoCoordinate},
+        {boretskii::bubbleRealCoordinate, boretskii::bubbleRealCoordinate}
+    );
+
+    const boretskii::point_t poly_verts[] = {
+      {boretskii::polygonMinCoordinate, boretskii::polygonMinCoordinate},
       {boretskii::polygonMaxCoordinate, boretskii::polygonMinCoordinate},
       {boretskii::polygonMaxCoordinate, boretskii::polygonMaxCoordinate},
-      {boretskii::polygonMinCoordinate, boretskii::polygonMaxCoordinate}};
-  const std::size_t poly_verts_count = sizeof(poly_verts) / sizeof(poly_verts[0]);
-  const boretskii::Polygon source_poly(poly_verts, poly_verts_count);
-  boretskii::Polygon copied_poly(source_poly);
-  boretskii::Polygon poly(std::move(copied_poly));
+      {boretskii::polygonMinCoordinate, boretskii::polygonMaxCoordinate}
+    };
 
-  boretskii::Shape* const shapes[] = {&rect, &bubble, &poly};
-  boretskii::point_t centers[]
-      = {{0.0, 0.0}, {boretskii::bubbleRealCoordinate, boretskii::bubbleRealCoordinate}, {0.0, 0.0}};
-  const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
+    const std::size_t poly_verts_count = sizeof(poly_verts) / sizeof(poly_verts[0]);
 
-  std::cout << "Before scaling:\n";
-  boretskii::printInfo(shapes, count);
+    source_poly = new boretskii::Polygon(poly_verts, poly_verts_count);
+    copied_poly = new boretskii::Polygon(*source_poly);
 
-  boretskii::point_t p = {0.0, 0.0};
-  double k = 0.0;
-  std::cout << "Enter scaling point (x y) and coefficient k: ";
+    shapes[2] = new boretskii::Polygon(std::move(*copied_poly));
 
-  std::cin >> p.x >> p.y >> k;
+    delete copied_poly;
+    copied_poly = nullptr;
 
-  if (!std::cin || k <= 0)
+    delete source_poly;
+    source_poly = nullptr;
+
+    const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
+
+    std::cout << "Before scaling:\n";
+    boretskii::printInfo(shapes, count);
+
+    boretskii::point_t p = {0.0, 0.0};
+    double k = 0.0;
+
+    std::cout << "Enter scaling point (x y) and coefficient k: ";
+
+    std::cin >> p.x >> p.y >> k;
+
+    if (!std::cin || k <= 0.0)
+    {
+      throw std::invalid_argument("invalid scaling parameters");
+    }
+
+    boretskii::scaleAll(shapes, count, p, k);
+
+    std::cout << "\nAfter scaling:\n";
+    boretskii::printInfo(shapes, count);
+  }
+  catch (const std::exception& error)
   {
-    std::cerr << "Error: invalid scaling parameters.\n";
+    std::cerr << "Error: " << error.what() << "\n";
+
+    for (std::size_t i = 0; i < sizeof(shapes) / sizeof(shapes[0]); ++i)
+    {
+      delete shapes[i];
+    }
+
+    delete copied_poly;
+    delete source_poly;
+
     return boretskii::invalidInputCode;
   }
 
-  boretskii::scaleAll(shapes, centers, count, p, k);
-
-  std::cout << "\nAfter scaling:\n";
-  boretskii::printInfo(shapes, count);
+  for (std::size_t i = 0; i < sizeof(shapes) / sizeof(shapes[0]); ++i)
+  {
+    delete shapes[i];
+  }
 
   return 0;
 }
