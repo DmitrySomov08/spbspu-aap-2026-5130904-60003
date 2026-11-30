@@ -103,15 +103,32 @@ namespace polohov
 
 int main()
 {
-  polohov::Rectangle rectangle(polohov::rectangle_parameters);
-  polohov::Square square(polohov::square_center, polohov::square_side);
-  polohov::Ellipse ellipse(polohov::ellipse_center, polohov::ellipse_rad_x, polohov::ellipse_rad_y);
+  const std::size_t count = 3;
 
-  polohov::Shape *shapes[] = {&rectangle, &square, &ellipse};
+  polohov::Shape **shapes = new polohov::Shape *[count]
+  {
+  };
+
+  try
+  {
+    shapes[0] = new polohov::Rectangle(polohov::rectangle_parameters);
+
+    shapes[1] = new polohov::Square(polohov::square_center, polohov::square_side);
+
+    shapes[2] = new polohov::Ellipse(polohov::ellipse_center, polohov::ellipse_rad_x, polohov::ellipse_rad_y);
+  }
+  catch (...)
+  {
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      delete shapes[i];
+    }
+
+    delete[] shapes;
+    throw;
+  }
 
   const char *names[] = {"Rectangle", "Square", "Ellipse"};
-
-  const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
   std::cout << "=== BEFORE SCALING ===\n";
   polohov::printInfo(shapes, names, count);
@@ -124,6 +141,13 @@ int main()
   if (!(std::cin >> point.x >> point.y >> factor) || factor <= 0.0)
   {
     std::cerr << "Error: invalid scaling parameters\n";
+
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      delete shapes[i];
+    }
+
+    delete[] shapes;
     return 1;
   }
 
@@ -131,6 +155,13 @@ int main()
 
   std::cout << "=== AFTER SCALING ===\n";
   polohov::printInfo(shapes, names, count);
+
+  for (std::size_t i = 0; i < count; ++i)
+  {
+    delete shapes[i];
+  }
+
+  delete[] shapes;
 
   return 0;
 }
