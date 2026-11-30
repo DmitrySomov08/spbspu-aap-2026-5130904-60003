@@ -12,8 +12,10 @@ namespace zhukovskaya
     virtual rectangle_t getFrameRect() const = 0;
     virtual void move(const point_t &new_place) = 0;
     virtual void move(double dx, double dy) = 0;
-    void scale(double ratio) {
-      if (ratio <= 0.0) {
+    void scale(double ratio) 
+    {
+      if (ratio <= 0.0) 
+      {
         throw std::invalid_argument("Ratio must be >0");
       }
       scaleUnsafely(ratio);

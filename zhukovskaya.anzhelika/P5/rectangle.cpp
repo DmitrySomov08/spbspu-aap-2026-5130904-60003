@@ -1,42 +1,40 @@
 #include "rectangle.hpp"
 #include <iostream>
 #include <stdexcept>
-
-Rectangle::Rectangle(double width, double height, const point_t &center):
-  rect_{width, height, center}
+namespace zhukovskaya 
 {
-  if (width <= 0.0 || height <= 0.0)
+  Rectangle::Rectangle(double width, double height, const point_t &center):
+    rect_{width, height, center}
   {
-    throw std::invalid_argument("arguments must be > 0");
+    if (width <= 0.0 || height <= 0.0)
+    {
+      throw std::invalid_argument("arguments must be > 0");
+    }
   }
-}
 
-double Rectangle::getArea() const
-{
-  return rect_.width * rect_.height;
-}
-rectangle_t Rectangle::getFrameRect() const
-{
-  return rect_;
-}
-
-void Rectangle::move(point_t &new_place)
-{
-  rect_.pos = new_place;
-}
-
-void Rectangle::move(double dx, double dy)
-{
-  rect_.pos.x += dx;
-  rect_.pos.y += dy;
-}
-
-void Rectangle::scale(double ratio)
-{
-  if (ratio <= 0)
+  double Rectangle::getArea() const
   {
-    throw std::invalid_argument("the ratio must be >0");
+    return rect_.width * rect_.height;
   }
-  rect_.width *= ratio;
-  rect_.height *= ratio;
+  rectangle_t Rectangle::getFrameRect() const
+  {
+    return rect_;
+  }
+
+  void Rectangle::move(const point_t &new_place)
+  {
+    rect_.pos = new_place;
+  }
+
+  void Rectangle::move(double dx, double dy)
+  {
+    rect_.pos.x += dx;
+    rect_.pos.y += dy;
+  }
+
+  void Rectangle::scaleUnsafely(double ratio) 
+  {
+    rect_.width *= ratio;
+    rect_.height *= ratio;
+  }
 }

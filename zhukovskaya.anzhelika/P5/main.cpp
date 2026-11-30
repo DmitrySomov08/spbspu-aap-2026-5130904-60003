@@ -92,8 +92,8 @@ namespace zhukovskaya
   }
 }
 int main()
-using namespace zhukovskaya; 
 {
+using namespace zhukovskaya; 
   const size_t shape_cnt = 3;
   Shape *shapes[shape_cnt] = {nullptr, nullptr, nullptr};
   try
@@ -105,7 +105,7 @@ using namespace zhukovskaya;
   catch (const std::exception &e)
   {
     std::cerr << "error of figure creating" << e.what() << "\n";
-    deleteShapes(shapes, shapes_cnt);
+    deleteShapes(shapes, shape_cnt);
     return 1;
   }
 
@@ -119,13 +119,7 @@ using namespace zhukovskaya;
   if (!(std::cin >> pnt.x >> pnt.y >> ratio))
   {
     std::cerr << "error: invalid arguments\n";
-    deleteShapes(shapes, shapes_cnt);
-    return 1;
-  }
-  if (ratio <= 0.0)
-  {
-    std::cerr << "the ratio must be >0\n";
-    deleteShapes(shapes, shapes_cnt);
+    deleteShapes(shapes, shape_cnt);
     return 1;
   }
   for (size_t i = 0; i < shape_cnt; ++i)
@@ -135,7 +129,7 @@ using namespace zhukovskaya;
   std::cout << "after scale:\n";
   printInfo(shapes, shape_cnt);
 
-  deleteShapes(shapes, shapes_cnt);
+  deleteShapes(shapes, shape_cnt);
 
   return 0;
 }
