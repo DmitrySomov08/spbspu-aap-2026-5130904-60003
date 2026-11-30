@@ -18,6 +18,5 @@ namespace babushkina
   private:
     rectangle_t rect_;
   };
-
-  #endif
 }
+#endif

@@ -20,6 +20,5 @@ namespace babushkina
     double r2_;
     point_t center_;
   };
-
-  #endif
 }
+#endif
