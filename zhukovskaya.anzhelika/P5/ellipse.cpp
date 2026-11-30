@@ -12,7 +12,7 @@ namespace zhukovskaya
     {
       throw std::invalid_argument("radiuses muse be >0");
     }
-  };
+  }
 
 
   double Ellipse::getArea() const
