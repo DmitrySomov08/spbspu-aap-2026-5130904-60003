@@ -3,25 +3,28 @@
 
 #include "shape.hpp"
 
-class Ellipse: public Shape
+namespace ivanova
 {
-private:
-  point_t pos_;
-  double r1_;
-  double r2_;
+  class Ellipse : public Shape
+  {
+  private:
+    point_t pos_;
+    double r1_;
+    double r2_;
 
-public:
-  Ellipse(double r1, double r2, point_t center);
+  public:
+    Ellipse(double r1, double r2, point_t center);
 
-  double getArea() const override;
+    double getArea() const override;
 
-  rectangle_t getFrameRect() const override;
+    rectangle_t getFrameRect() const override;
 
-  void move(const point_t &new_pos) override;
+    void move(const point_t& new_pos) override;
 
-  void move(double delta_x, double delta_y) override;
+    void move(double delta_x, double delta_y) override;
 
-  void scale(double factor) override;
-};
+    void scale(double factor) override;
+  };
+}
 
 #endif
