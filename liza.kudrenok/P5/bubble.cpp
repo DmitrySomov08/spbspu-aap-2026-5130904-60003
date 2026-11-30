@@ -1,9 +1,12 @@
 #include "bubble.hpp"
 #include <stdexcept>
+
 namespace kudrenok
 {
-    const double pi = 3.141592;
-    Bubble::Bubble(const point_t& cpos, double rad, const point_t& pos):
+  const double pi = 3.14159265358979323846;
+
+  Bubble::Bubble(const point_t& cpos, double rad, const point_t& pos):
+
     cpos_(cpos),
     rad_(rad),
     pos_(pos)
