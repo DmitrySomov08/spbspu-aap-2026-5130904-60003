@@ -105,7 +105,7 @@ int main()
 {
   const std::size_t count = 3;
 
-  polohov::Shape **shapes = new polohov::Shape *[count]
+  polohov::Shape **const shapes = new polohov::Shape *[count]
   {
   };
 
