@@ -115,14 +115,14 @@ int main()
   using namespace ivanova;
 
   const int count = 3;
-  Shape* shapes[count] = { nullptr, nullptr, nullptr };
+  Shape* shapes[count] = {nullptr, nullptr, nullptr};
 
-  const point_t pts[] = { {polyX1, polyY1}, {polyX2, polyY2}, {polyX3, polyY3} };
+  const point_t pts[] = {{polyX1, polyY1}, {polyX2, polyY2}, {polyX3, polyY3}};
 
   try
   {
-    shapes[0] = new Rectangle(rectWidth, rectHeight, { rectX, rectY });
-    shapes[1] = new Ellipse(ellipseR1, ellipseR2, { ellipseX, ellipseY });
+    shapes[0] = new Rectangle(rectWidth, rectHeight, {rectX, rectY});
+    shapes[1] = new Ellipse(ellipseR1, ellipseR2, {ellipseX, ellipseY});
     shapes[2] = new Polygon(pts, 3);
   }
   catch (const std::exception& e)
@@ -156,7 +156,7 @@ int main()
 
   try
   {
-    const point_t center = { point_x, point_y };
+    const point_t center = {point_x, point_y};
     for (int i = 0; i < count; ++i)
     {
       scaleAroundPoint(shapes[i], center, factor);
