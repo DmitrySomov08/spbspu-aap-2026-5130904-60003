@@ -49,8 +49,10 @@ namespace zhukovskaya
     return {total_width, total_height, total_pos};
   }
 
-  void deleteShapes(Shape **shapes, size_t size) {
-    for (size_t i = 0; i < size; ++i) {
+  void deleteShapes(Shape **shapes, size_t size)
+  {
+    for (size_t i = 0; i < size; ++i)
+    {
       delete shapes[i];
     }
   }
@@ -91,11 +93,14 @@ namespace zhukovskaya
     std::cout << ", center = (" << total_frame.pos.x << ", " << total_frame.pos.y << ")\n";
   }
 }
+
 int main()
 {
-using namespace zhukovskaya;
+  using namespace zhukovskaya;
+
   const size_t shape_cnt = 3;
   Shape *shapes[shape_cnt] = {nullptr, nullptr, nullptr};
+
   try
   {
     shapes[0] = new Rectangle(r_width, r_height, r_pos);
@@ -104,7 +109,7 @@ using namespace zhukovskaya;
   }
   catch (const std::exception &e)
   {
-    std::cerr << "error of figure creating" << e.what() << "\n";
+    std::cerr << "error of figure creating: " << e.what() << "\n";
     deleteShapes(shapes, shape_cnt);
     return 1;
   }
@@ -122,14 +127,24 @@ using namespace zhukovskaya;
     deleteShapes(shapes, shape_cnt);
     return 1;
   }
-  for (size_t i = 0; i < shape_cnt; ++i)
+
+  try
   {
-    scaleShape(shapes[i], pnt, ratio);
+    for (size_t i = 0; i < shape_cnt; ++i)
+    {
+      scaleShape(shapes[i], pnt, ratio);
+    }
   }
+  catch (const std::exception &e)
+  {
+    std::cerr << e.what() << "\n";
+    deleteShapes(shapes, shape_cnt);
+    return 2;
+  }
+
   std::cout << "after scale:\n";
   printInfo(shapes, shape_cnt);
 
   deleteShapes(shapes, shape_cnt);
-
   return 0;
 }

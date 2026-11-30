@@ -1,8 +1,8 @@
-#include <stdexcept>
 #ifndef SHAPE_HPP
 #define SHAPE_HPP
-
 #include "base-types.hpp"
+#include <stdexcept>
+
 namespace zhukovskaya
 {
   class Shape
