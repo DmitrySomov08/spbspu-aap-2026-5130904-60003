@@ -1,3 +1,4 @@
+#include <stdexcept>
 #ifndef SHAPE_HPP
 #define SHAPE_HPP
 

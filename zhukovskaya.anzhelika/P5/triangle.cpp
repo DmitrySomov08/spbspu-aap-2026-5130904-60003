@@ -11,7 +11,14 @@ namespace zhukovskaya
     a_(a),
     b_(b),
     c_(c)
-  {}
+  {
+    double product = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    const double pogr = 0.000000001;
+    if (std::abs(product) < pogr)
+    {
+      throw std::invalid_argument("Triangle points are collinear (zero area)");
+    }
+  }
 
   point_t Triangle::getCenter() const
   {
