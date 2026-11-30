@@ -1,6 +1,5 @@
 #include "methods.hpp"
 #include "shape.hpp"
-#include "concave.hpp"
 
 #include <iostream>
 #include <stdexcept>
@@ -106,24 +105,14 @@ void khaustov::scaleShapes(Shape** figures, size_t count, const point_t& scale_p
       throw std::invalid_argument("No figure");
     }
 
-    const Concave* const concave = dynamic_cast< const Concave* >(figures[i]);
-    point_t center = {0, 0};
+    const point_t old_center = figures[i]->getFrameRect().center;
+    figures[i]->scale(factor);
+    const point_t new_center = figures[i]->getFrameRect().center;
 
-    if (concave != nullptr)
-    {
-      center = concave->getCenter();
-    }
-    else
-    {
-      center = figures[i]->getFrameRect().center;
-    }
-
-    const double dx = scale_point.x - center.x;
-    const double dy = scale_point.y - center.y;
+    const double dx = scale_point.x + (old_center.x - scale_point.x) * factor - new_center.x;
+    const double dy = scale_point.y + (old_center.y - scale_point.y) * factor - new_center.y;
 
     figures[i]->move(dx, dy);
-    figures[i]->scale(factor);
-    figures[i]->move(-dx * factor, -dy * factor);
   }
 }
 

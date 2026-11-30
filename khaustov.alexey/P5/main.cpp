@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include <new>
+#include <exception>
 
 int main()
 {
@@ -74,7 +74,7 @@ int main()
     khaustov::deleteFigures(figures, figuresCount);
     return 1;
   }
-  catch (const std::bad_alloc& e)
+  catch (const std::exception& e)
   {
     std::cerr << "Error: " << e.what() << "\n";
     khaustov::deleteFigures(figures, figuresCount);
