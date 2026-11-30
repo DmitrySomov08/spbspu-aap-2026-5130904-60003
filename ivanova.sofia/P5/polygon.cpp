@@ -105,12 +105,12 @@ namespace ivanova
         sum_x += ptr_[i].x;
         sum_y += ptr_[i].y;
       }
-      const double size = static_cast<double>(count_);
-      return { sum_x / size, sum_y / size };
+      const double size = static_cast< double >(count_);
+      return {sum_x / size, sum_y / size};
     }
 
     const double factor = 1.0 / (six * signed_area);
-    return { cx * factor, cy * factor };
+    return {cx * factor, cy * factor};
   }
 
   double Polygon::getArea() const
@@ -159,8 +159,8 @@ namespace ivanova
       }
     }
 
-    const point_t center = { (max_x + min_x) / two, (max_y + min_y) / two };
-    return { max_x - min_x, max_y - min_y, center };
+    const point_t center = {(max_x + min_x) / two, (max_y + min_y) / two};
+    return {max_x - min_x, max_y - min_y, center};
   }
 
   void Polygon::move(const point_t& new_pos)
