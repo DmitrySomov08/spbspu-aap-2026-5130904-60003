@@ -5,7 +5,7 @@
 
 namespace ivanova
 {
-  class Polygon : public Shape
+  class Polygon: public Shape
   {
   public:
     Polygon(const Polygon& other);
