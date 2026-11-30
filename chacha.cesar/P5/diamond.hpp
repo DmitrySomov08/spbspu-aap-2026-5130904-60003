@@ -5,26 +5,26 @@
 
 namespace chacha
 {
-class Diamond : public Shape
-{
- public:
-  Diamond(double h_diag, double v_diag, const point_t& center);
+  class Diamond: public Shape
+  {
+  public:
+    Diamond(double h_diag, double v_diag, const point_t& center);
 
-  double getArea() const override;
+    double getArea() const override;
 
-  rectangle_t getFrameRect() const override;
+    rectangle_t getFrameRect() const override;
 
-  void move(double dx, double dy) override;
+    void move(double dx, double dy) override;
 
-  void move(const point_t& new_pos) override;
+    void move(const point_t& new_pos) override;
 
-  void scale(double factor) override;
+    void scale(double factor) override;
 
- private:
-  double h_diag_;
-  double v_diag_;
-  point_t center_;
-};
+  private:
+    double h_diag_;
+    double v_diag_;
+    point_t center_;
+  };
 }
 
 #endif
