@@ -25,16 +25,16 @@ namespace erarslan {
     while (input >> symbol && symbol != '\n') {
       if (size + 1 == capacity) {
         std::size_t const newCapacity = capacity * 2;
-        char* newBuffer = new (std::nothrow) char[newCapacity];
-        if (newBuffer == nullptr) {
+        char* const new_buffer = new (std::nothrow) char[newCapacity];
+        if (new_buffer == nullptr) {
           delete[] buffer;
           return nullptr;
         }
         for (std::size_t i = 0; i < size; ++i) {
-          newBuffer[i] = buffer[i];
+          new_buffer[i] = buffer[i];
         }
         delete[] buffer;
-        buffer = newBuffer;
+        buffer = new_buffer;
         capacity = newCapacity;
       }
       buffer[size] = symbol;
@@ -87,7 +87,7 @@ namespace erarslan {
 
   int run()
   {
-    char* input = readLine(std::cin);
+    char* const input = readLine(std::cin);
     if (input == nullptr) {
       std::cerr << "Error: cannot allocate memory for the input string\n";
       return 1;
@@ -99,21 +99,21 @@ namespace erarslan {
     }
 
     std::size_t const length = std::strlen(input);
-    char* withoutLatin = new (std::nothrow) char[length + 1];
-    char* latinLetters = new (std::nothrow) char[kLatTwoBufferSize];
-    if (withoutLatin == nullptr || latinLetters == nullptr) {
-      delete[] withoutLatin;
-      delete[] latinLetters;
+    char* const without_latin = new (std::nothrow) char[length + 1];
+    char* const latin_letters = new (std::nothrow) char[kLatTwoBufferSize];
+    if (without_latin == nullptr || latin_letters == nullptr) {
+      delete[] without_latin;
+      delete[] latin_letters;
       delete[] input;
       std::cerr << "Error: cannot allocate memory for the result\n";
       return 1;
     }
 
-    std::cout << removeLatinLetters(input, withoutLatin) << '\n';
-    std::cout << uniteLatinLetters(input, kSecondString, latinLetters) << '\n';
+    std::cout << removeLatinLetters(input, without_latin) << '\n';
+    std::cout << uniteLatinLetters(input, kSecondString, latin_letters) << '\n';
 
-    delete[] withoutLatin;
-    delete[] latinLetters;
+    delete[] without_latin;
+    delete[] latin_letters;
     delete[] input;
     return 0;
   }
