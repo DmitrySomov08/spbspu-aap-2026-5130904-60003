@@ -130,7 +130,7 @@ int main()
     return 1;
   }
 
-  point_t point{};
+  babushkina::point_t point{};
   std::cout << "Enter scaling point: ";
   if (!(std::cin >> point.x >> point.y))
   {
