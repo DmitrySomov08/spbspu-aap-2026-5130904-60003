@@ -2,21 +2,24 @@
 #define ELLIPSE_HPP
 #include "shape.hpp"
 
-class Ellipse: public Shape
+namespace babushkina
 {
-public:
-  Ellipse(double r1, double r2, point_t center);
+  class Ellipse: public Shape
+  {
+  public:
+    Ellipse(double r1, double r2, point_t center);
 
-  double getArea() const override;
-  rectangle_t getFrameRect() const override;
-  void move(const point_t &new_pos) override;
-  void move(double dx, double dy) override;
-  void scale(double factor) override;
+    double getArea() const override;
+    rectangle_t getFrameRect() const override;
+    void move(const point_t &new_pos) override;
+    void move(double dx, double dy) override;
+    void scale(double factor) override;
 
-private:
-  double r1_;
-  double r2_;
-  point_t center_;
-};
+  private:
+    double r1_;
+    double r2_;
+    point_t center_;
+  };
 
-#endif
+  #endif
+}

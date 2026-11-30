@@ -88,29 +88,37 @@ namespace babushkina
     std::cout << "width: " << total_frame.width << ", height: " << total_frame.height;
     std::cout << ", center: (" << total_frame.pos.x << ", " << total_frame.pos.y << ")\n";
   }
+
+  void deleteShapes(Shape **shapes, size_t k)
+  {
+    for (size_t i = 0; i < k; i++)
+    {
+      delete shapes[i];
+    }
+  }
 }
 
 int main()
 {
   const double rect_width = 3.0;
   const double rect_height = 9.0;
-  const point_t rect_pos = {10.0, 4.0};
+  const babushkina::point_t rect_pos = {10.0, 4.0};
 
   const double ell_r1 = 5.0;
   const double ell_r2 = 7.0;
-  const point_t ell_pos = {1.0, 6.0};
+  const babushkina::point_t ell_pos = {1.0, 6.0};
 
   const double dmnd_d1 = 11.0;
   const double dmnd_d2 = 2.0;
-  const point_t dmnd_pos = {-4.0, 8.0};
+  const babushkina::point_t dmnd_pos = {-4.0, 8.0};
 
   const size_t CNT = 3;
-  Shape *shapes[CNT]{};
+  babushkina::Shape *shapes[CNT]{};
   try
   {
-    shapes[0] = new Rectangle(rect_width, rect_height, rect_pos);
-    shapes[1] = new Diamond(dmnd_d1, dmnd_d2, dmnd_pos);
-    shapes[2] = new Ellipse(ell_r1, ell_r2, ell_pos);
+    shapes[0] = new babushkina::Rectangle(rect_width, rect_height, rect_pos);
+    shapes[1] = new babushkina::Diamond(dmnd_d1, dmnd_d2, dmnd_pos);
+    shapes[2] = new babushkina::Ellipse(ell_r1, ell_r2, ell_pos);
 
     std::cout << "Before scaling:\n";
     babushkina::printShapes(shapes, CNT);
@@ -118,10 +126,7 @@ int main()
   catch (std::exception &e)
   {
     std::cerr << e.what() << "\n";
-    for (size_t i = 0; i < CNT; i++)
-    {
-      delete shapes[i];
-    }
+    babushkina::deleteShapes(shapes, CNT);
     return 1;
   }
 
@@ -130,10 +135,7 @@ int main()
   if (!(std::cin >> point.x >> point.y))
   {
     std::cerr << "Error: wrong input\n";
-    for (size_t i = 0; i < CNT; i++)
-    {
-      delete shapes[i];
-    }
+    babushkina::deleteShapes(shapes, CNT);
     return 1;
   }
 
@@ -142,10 +144,7 @@ int main()
   if (!(std::cin >> factor))
   {
     std::cerr << "Error: wrong input\n";
-    for (size_t i = 0; i < CNT; i++)
-    {
-      delete shapes[i];
-    }
+    babushkina::deleteShapes(shapes, CNT);
     return 1;
   }
 
@@ -156,18 +155,12 @@ int main()
   catch (const std::exception &e)
   {
     std::cerr << e.what() << "\n";
-    for (size_t i = 0; i < CNT; i++)
-    {
-      delete shapes[i];
-    }
+    babushkina::deleteShapes(shapes, CNT);
     return 1;
   }
 
   std::cout << "After scaling:\n";
   babushkina::printShapes(shapes, CNT);
-  for (size_t i = 0; i < CNT; i++)
-  {
-    delete shapes[i];
-  }
+  babushkina::deleteShapes(shapes, CNT);
   return 0;
 }

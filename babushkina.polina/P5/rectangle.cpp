@@ -1,42 +1,46 @@
 #include "rectangle.hpp"
 #include <iostream>
+#include <stdexcept>
 
-Rectangle::Rectangle(double width, double height, point_t pos):
-  rect_{width, height, pos}
+namespace babushkina
 {
-  if (rect_.width <= 0 || rect_.height <= 0)
+  Rectangle::Rectangle(double width, double height, point_t pos):
+    rect_{width, height, pos}
   {
-    throw std::invalid_argument("Error: bad size");
+    if (rect_.width <= 0 || rect_.height <= 0)
+    {
+      throw std::invalid_argument("Error: bad size");
+    }
   }
-}
 
-double Rectangle::getArea() const
-{
-  return rect_.width * rect_.height;
-}
-
-rectangle_t Rectangle::getFrameRect() const
-{
-  return rect_;
-}
-
-void Rectangle::move(const point_t &new_pos)
-{
-  rect_.pos = new_pos;
-}
-
-void Rectangle::move(double dx, double dy)
-{
-  rect_.pos.x += dx;
-  rect_.pos.y += dy;
-}
-
-void Rectangle::scale(double factor)
-{
-  if (factor <= 0)
+  double Rectangle::getArea() const
   {
-    throw std::invalid_argument("Error: factor must be positive");
+    return rect_.width * rect_.height;
   }
-  rect_.width *= factor;
-  rect_.height *= factor;
+
+  rectangle_t Rectangle::getFrameRect() const
+  {
+    return rect_;
+  }
+
+  void Rectangle::move(const point_t &new_pos)
+  {
+    rect_.pos = new_pos;
+  }
+
+  void Rectangle::move(double dx, double dy)
+  {
+    rect_.pos.x += dx;
+    rect_.pos.y += dy;
+  }
+
+  void Rectangle::scale(double factor)
+  {
+    if (factor <= 0)
+    {
+      throw std::invalid_argument("Error: factor must be positive");
+    }
+    rect_.width *= factor;
+    rect_.height *= factor;
+  }
 }
