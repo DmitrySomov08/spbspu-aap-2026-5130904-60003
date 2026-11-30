@@ -1,9 +1,9 @@
 #include "ellipse.hpp"
 #include <stdexcept>
 
-namespace ivanova 
+namespace ivanova
 {
-  Ellipse::Ellipse(double r1, double r2, point_t center) :
+  Ellipse::Ellipse(double r1, double r2, point_t center):
     pos_(center),
     r1_(r1),
     r2_(r2)
