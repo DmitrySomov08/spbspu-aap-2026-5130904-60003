@@ -10,7 +10,6 @@
 namespace ivanova
 {
   const double two = 2.0;
-  const double one = 1.0;
 
   const double rectWidth = 6.0;
   const double rectHeight = 4.0;
@@ -29,28 +28,24 @@ namespace ivanova
   const double polyX3 = 4.0;
   const double polyY3 = 6.0;
 
-  void scaleAroundPoint(Shape *shape, point_t center, double factor)
+  void scaleAroundPoint(Shape* shape, point_t center, double factor)
   {
     if (shape == nullptr || factor <= 0.0)
     {
       throw std::invalid_argument("Invalid arguments for scaling");
     }
 
-    point_t shape_center = shape->getFrameRect().pos;
-    const Polygon *const poly = dynamic_cast< const Polygon * >(shape);
-    if (poly != nullptr)
-    {
-      shape_center = poly->getCentroid();
-    }
-
-    const double dx = (one - factor) * (shape_center.x - center.x);
-    const double dy = (one - factor) * (shape_center.y - center.y);
-
-    shape->move(dx, dy);
+    const point_t old_pos = shape->getFrameRect().pos;
+    shape->move(center);
+    const point_t new_pos = shape->getFrameRect().pos;
     shape->scale(factor);
+
+    const double dx = factor * (old_pos.x - new_pos.x);
+    const double dy = factor * (old_pos.y - new_pos.y);
+    shape->move(dx, dy);
   }
 
-  double getTotalArea(Shape **shapes, int count)
+  double getTotalArea(Shape** shapes, int count)
   {
     double sum = 0.0;
     for (int i = 0; i < count; ++i)
@@ -60,7 +55,7 @@ namespace ivanova
     return sum;
   }
 
-  rectangle_t getTotalFrameRect(Shape **shapes, int count)
+  rectangle_t getTotalFrameRect(Shape** shapes, int count)
   {
     const rectangle_t first = shapes[0]->getFrameRect();
     double min_x = first.pos.x - first.width / two;
@@ -90,7 +85,7 @@ namespace ivanova
     return result;
   }
 
-  void printShapes(Shape **shapes, int count)
+  void printShapes(Shape** shapes, int count)
   {
     for (int i = 0; i < count; ++i)
     {
@@ -106,7 +101,7 @@ namespace ivanova
     std::cout << ", pos = (" << total.pos.x << ", " << total.pos.y << "))\n";
   }
 
-  void freeShapes(Shape *shapes[], int count)
+  void freeShapes(Shape* shapes[], int count)
   {
     for (int i = 0; i < count; ++i)
     {
@@ -120,17 +115,17 @@ int main()
   using namespace ivanova;
 
   const int count = 3;
-  Shape *shapes[count] = {nullptr, nullptr, nullptr};
+  Shape* shapes[count] = { nullptr, nullptr, nullptr };
 
-  const point_t pts[] = {{polyX1, polyY1}, {polyX2, polyY2}, {polyX3, polyY3}};
+  const point_t pts[] = { {polyX1, polyY1}, {polyX2, polyY2}, {polyX3, polyY3} };
 
   try
   {
-    shapes[0] = new Rectangle(rectWidth, rectHeight, {rectX, rectY});
-    shapes[1] = new Ellipse(ellipseR1, ellipseR2, {ellipseX, ellipseY});
+    shapes[0] = new Rectangle(rectWidth, rectHeight, { rectX, rectY });
+    shapes[1] = new Ellipse(ellipseR1, ellipseR2, { ellipseX, ellipseY });
     shapes[2] = new Polygon(pts, 3);
   }
-  catch (const std::exception &e)
+  catch (const std::exception& e)
   {
     std::cerr << "Error: " << e.what() << '\n';
     freeShapes(shapes, count);
@@ -161,13 +156,13 @@ int main()
 
   try
   {
-    const point_t center = {point_x, point_y};
+    const point_t center = { point_x, point_y };
     for (int i = 0; i < count; ++i)
     {
       scaleAroundPoint(shapes[i], center, factor);
     }
   }
-  catch (const std::exception &e)
+  catch (const std::exception& e)
   {
     std::cerr << "Error: " << e.what() << '\n';
     freeShapes(shapes, count);
