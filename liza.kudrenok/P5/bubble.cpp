@@ -2,7 +2,8 @@
 #include <stdexcept>
 namespace kudrenok
 {
-  Bubble::Bubble(const point_t& cpos, double rad, const point_t& pos):
+    const double pi = 3.141592;
+    Bubble::Bubble(const point_t& cpos, double rad, const point_t& pos):
     cpos_(cpos),
     rad_(rad),
     pos_(pos)
@@ -24,7 +25,6 @@ namespace kudrenok
 
   double Bubble::getArea() const
   {
-    const double pi = 3.1415;
     return pi * rad_ * rad_;
   }
 
