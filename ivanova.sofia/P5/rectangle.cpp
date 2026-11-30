@@ -3,7 +3,7 @@
 
 namespace ivanova
 {
-  Rectangle::Rectangle(double width, double height, const point_t& pos) :
+  Rectangle::Rectangle(double width, double height, const point_t& pos):
     width_(width),
     height_(height),
     pos_(pos)
@@ -21,7 +21,7 @@ namespace ivanova
 
   rectangle_t Rectangle::getFrameRect() const
   {
-    return { width_, height_, pos_ };
+    return {width_, height_, pos_};
   }
 
   void Rectangle::move(const point_t& new_pos)
