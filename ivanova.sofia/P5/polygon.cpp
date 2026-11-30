@@ -55,7 +55,7 @@ namespace ivanova
   {
     if (this != &other)
     {
-      point_t* new_ptr = new point_t[other.count_];
+      const point_t* new_ptr = new point_t[other.count_];
       std::copy(other.ptr_, other.ptr_ + other.count_, new_ptr);
       delete[] ptr_;
       ptr_ = new_ptr;
