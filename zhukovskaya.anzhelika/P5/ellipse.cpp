@@ -14,7 +14,7 @@ namespace zhukovskaya
     }
   };
 
-  
+
   double Ellipse::getArea() const
   {
     const double pi = 3.14159265;

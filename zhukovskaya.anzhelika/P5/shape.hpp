@@ -2,7 +2,7 @@
 #define SHAPE_HPP
 
 #include "base-types.hpp"
-namespace zhukovskaya 
+namespace zhukovskaya
 {
   class Shape
   {
@@ -12,9 +12,9 @@ namespace zhukovskaya
     virtual rectangle_t getFrameRect() const = 0;
     virtual void move(const point_t &new_place) = 0;
     virtual void move(double dx, double dy) = 0;
-    void scale(double ratio) 
+    void scale(double ratio)
     {
-      if (ratio <= 0.0) 
+      if (ratio <= 0.0)
       {
         throw std::invalid_argument("Ratio must be >0");
       }

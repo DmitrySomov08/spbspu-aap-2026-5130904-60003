@@ -1,7 +1,7 @@
 #include "rectangle.hpp"
 #include <iostream>
 #include <stdexcept>
-namespace zhukovskaya 
+namespace zhukovskaya
 {
   Rectangle::Rectangle(double width, double height, const point_t &center):
     rect_{width, height, center}
@@ -32,7 +32,7 @@ namespace zhukovskaya
     rect_.pos.y += dy;
   }
 
-  void Rectangle::scaleUnsafely(double ratio) 
+  void Rectangle::scaleUnsafely(double ratio)
   {
     rect_.width *= ratio;
     rect_.height *= ratio;

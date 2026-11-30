@@ -1,6 +1,6 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
-namespace zhukovskaya 
+namespace zhukovskaya
 {
   struct point_t
   {
