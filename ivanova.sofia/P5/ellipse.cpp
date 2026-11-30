@@ -23,7 +23,7 @@ namespace ivanova
   rectangle_t Ellipse::getFrameRect() const
   {
     const double two = 2.0;
-    return { r1_ * two, r2_ * two, pos_ };
+    return {r1_ * two, r2_ * two, pos_};
   }
 
   void Ellipse::move(const point_t& new_pos)
