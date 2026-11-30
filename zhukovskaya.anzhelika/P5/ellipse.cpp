@@ -10,10 +10,9 @@ namespace zhukovskaya
   {
     if (rx <= 0 || ry <= 0)
     {
-      throw std::invalid_argument("radiuses muse be >0");
+      throw std::invalid_argument("radiuses must be >0");
     }
   }
-
 
   double Ellipse::getArea() const
   {
