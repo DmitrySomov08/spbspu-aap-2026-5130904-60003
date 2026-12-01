@@ -25,10 +25,10 @@ namespace
     {
       const std::size_t j = (i + 1) % count;
 
-      const long double x1 = static_cast<long double>(vertices[i].x) - origin_x;
-      const long double y1 = static_cast<long double>(vertices[i].y) - origin_y;
-      const long double x2 = static_cast<long double>(vertices[j].x) - origin_x;
-      const long double y2 = static_cast<long double>(vertices[j].y) - origin_y;
+      const long double x1 = static_cast< long double >(vertices[i].x) - origin_x;
+      const long double y1 = static_cast< long double >(vertices[i].y) - origin_y;
+      const long double x2 = static_cast< long double >(vertices[j].x) - origin_x;
+      const long double y2 = static_cast< long double >(vertices[j].y) - origin_y;
 
       twice_area += x1 * y2 - x2 * y1;
 
@@ -39,8 +39,7 @@ namespace
     }
 
     const long double scale = std::max(max_x - min_x, max_y - min_y);
-    const long double tolerance = std::numeric_limits<double>::epsilon()
-      * scale * scale * count;
+    const long double tolerance = std::numeric_limits< double >::epsilon() * scale * scale * count;
 
     return std::abs(twice_area) <= tolerance;
   }
@@ -160,8 +159,7 @@ namespace boretskii
     for (std::size_t i = 0; i < vertices_count_; ++i)
     {
       const std::size_t j = (i + 1) % vertices_count_;
-      area += vertices_[i].x * vertices_[j].y
-        - vertices_[j].x * vertices_[i].y;
+      area += vertices_[i].x * vertices_[j].y - vertices_[j].x * vertices_[i].y;
     }
 
     return std::abs(area) / half;
@@ -189,10 +187,7 @@ namespace boretskii
 
     const double width = max_x - min_x;
     const double height = max_y - min_y;
-    const point_t pos = {
-      (max_x + min_x) / half,
-      (max_y + min_y) / half
-    };
+    const point_t pos = {(max_x + min_x) / half, (max_y + min_y) / half};
 
     return {width, height, pos};
   }
@@ -226,11 +221,9 @@ namespace boretskii
 
     for (std::size_t i = 0; i < vertices_count_; ++i)
     {
-      vertices_[i].x = frame_center.x
-        + k * (vertices_[i].x - frame_center.x);
+      vertices_[i].x = frame_center.x + k * (vertices_[i].x - frame_center.x);
 
-      vertices_[i].y = frame_center.y
-        + k * (vertices_[i].y - frame_center.y);
+      vertices_[i].y = frame_center.y + k * (vertices_[i].y - frame_center.y);
     }
   }
 }

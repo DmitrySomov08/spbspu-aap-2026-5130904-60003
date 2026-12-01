@@ -75,8 +75,7 @@ namespace boretskii
     std::cout << " at (" << (max_x + min_x) / half << ", " << (max_y + min_y) / half << ")\n\n";
   }
 
-  static void scaleAll(
-      Shape* const* shapes, const std::size_t count, const point_t& p, const double k)
+  static void scaleAll(Shape* const* shapes, const std::size_t count, const point_t& p, const double k)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
@@ -100,24 +99,16 @@ int main()
 
   try
   {
-    shapes[0] = new boretskii::Rectangle(
-        {0.0, 0.0},
-        boretskii::rectangleWidth,
-        boretskii::rectangleHeight
-    );
+    shapes[0] = new boretskii::Rectangle({0.0, 0.0}, boretskii::rectangleWidth, boretskii::rectangleHeight);
 
-    shapes[1] = new boretskii::Bubble(
-        boretskii::bubbleRadius,
+    shapes[1] = new boretskii::Bubble(boretskii::bubbleRadius,
         {boretskii::bubbleGeoCoordinate, boretskii::bubbleGeoCoordinate},
-        {boretskii::bubbleRealCoordinate, boretskii::bubbleRealCoordinate}
-    );
+        {boretskii::bubbleRealCoordinate, boretskii::bubbleRealCoordinate});
 
-    const boretskii::point_t poly_verts[] = {
-      {boretskii::polygonMinCoordinate, boretskii::polygonMinCoordinate},
-      {boretskii::polygonMaxCoordinate, boretskii::polygonMinCoordinate},
-      {boretskii::polygonMaxCoordinate, boretskii::polygonMaxCoordinate},
-      {boretskii::polygonMinCoordinate, boretskii::polygonMaxCoordinate}
-    };
+    const boretskii::point_t poly_verts[] = {{boretskii::polygonMinCoordinate, boretskii::polygonMinCoordinate},
+        {boretskii::polygonMaxCoordinate, boretskii::polygonMinCoordinate},
+        {boretskii::polygonMaxCoordinate, boretskii::polygonMaxCoordinate},
+        {boretskii::polygonMinCoordinate, boretskii::polygonMaxCoordinate}};
 
     const std::size_t poly_verts_count = sizeof(poly_verts) / sizeof(poly_verts[0]);
 

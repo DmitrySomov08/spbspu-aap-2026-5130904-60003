@@ -3,6 +3,11 @@
 #include <cmath>
 #include <stdexcept>
 
+namespace
+{
+  constexpr double diameter_multiplier = 2.0;
+}
+
 namespace boretskii
 {
   Bubble::Bubble(double radius, const point_t& geo_center, const point_t& real_center):
@@ -27,7 +32,7 @@ namespace boretskii
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {2.0 * radius_, 2.0 * radius_, geo_center_};
+    return {diameter_multiplier * radius_, diameter_multiplier * radius_, geo_center_};
   }
 
   void Bubble::move(const point_t& point)
