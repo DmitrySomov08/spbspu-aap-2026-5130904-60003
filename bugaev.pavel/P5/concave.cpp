@@ -3,7 +3,8 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace bugaev {
+namespace bugaev
+{
   static double calcCrossProduct(const point_t &a, const point_t &b, const point_t &c)
 
   {

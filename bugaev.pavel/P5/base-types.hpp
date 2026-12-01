@@ -1,7 +1,8 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace bugaev {
+namespace bugaev
+{
   const double half = 0.5;
 
   struct point_t

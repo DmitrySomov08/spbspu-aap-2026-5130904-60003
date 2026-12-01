@@ -9,7 +9,8 @@
 #include "ring.hpp"
 #include "shape.hpp"
 
-namespace bugaev {
+namespace bugaev
+{
   const int bad_input_code = 1;
   const int memory_error_code = 2;
   const std::size_t shapes_count = 3;
@@ -138,12 +139,14 @@ int main()
 
     std::cout << "After scaling:\n";
     bugaev::printShapes(shapes, bugaev::shapes_count);
-  } catch (const std::bad_alloc &)
+  }
+  catch (const std::bad_alloc &)
 
   {
     std::cerr << "Error: not enough memory\n";
     code = bugaev::memory_error_code;
-  } catch (const std::invalid_argument &error)
+  }
+  catch (const std::invalid_argument &error)
 
   {
     std::cerr << "Error: " << error.what() << '\n';

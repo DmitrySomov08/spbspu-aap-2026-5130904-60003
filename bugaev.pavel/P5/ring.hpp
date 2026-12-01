@@ -3,9 +3,9 @@
 
 #include "shape.hpp"
 
-namespace bugaev {
-  class Ring:
-    public Shape
+namespace bugaev
+{
+  class Ring: public Shape
 
   {
   public:

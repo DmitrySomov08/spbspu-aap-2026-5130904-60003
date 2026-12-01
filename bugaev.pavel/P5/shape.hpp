@@ -3,7 +3,8 @@
 
 #include "base-types.hpp"
 
-namespace bugaev {
+namespace bugaev
+{
   class Shape
 
   {

@@ -3,9 +3,9 @@
 
 #include "shape.hpp"
 
-namespace bugaev {
-  class Rectangle:
-    public Shape
+namespace bugaev
+{
+  class Rectangle: public Shape
 
   {
   public:
