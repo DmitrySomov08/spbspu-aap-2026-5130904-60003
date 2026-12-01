@@ -5,7 +5,7 @@
 namespace bugaev {
   const double pi = 3.1415;
   const double two = 2.0;
-} // namespace bugaev
+}
 
 bugaev::Ring::Ring(const point_t &center, double outer_radius, double inner_radius):
   center_(center),

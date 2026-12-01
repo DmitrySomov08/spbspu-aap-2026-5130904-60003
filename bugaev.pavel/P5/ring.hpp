@@ -21,6 +21,6 @@ namespace bugaev {
     double outer_radius_;
     double inner_radius_;
   };
-} // namespace bugaev
+}
 
 #endif

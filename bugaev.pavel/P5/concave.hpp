@@ -22,6 +22,6 @@ namespace bugaev {
     point_t c_;
     point_t d_;
   };
-} // namespace bugaev
+}
 
 #endif

@@ -18,6 +18,6 @@ namespace bugaev {
     double height;
     point_t pos;
   };
-} // namespace bugaev
+}
 
 #endif

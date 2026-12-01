@@ -110,7 +110,7 @@ namespace bugaev {
       delete shapes[i];
     }
   }
-} // namespace bugaev
+}
 
 int main()
 {

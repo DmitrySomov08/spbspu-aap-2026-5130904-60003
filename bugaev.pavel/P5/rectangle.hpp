@@ -21,6 +21,6 @@ namespace bugaev {
     double width_;
     double height_;
   };
-} // namespace bugaev
+}
 
 #endif
