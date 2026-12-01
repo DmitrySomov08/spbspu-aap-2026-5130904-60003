@@ -6,8 +6,7 @@
 namespace bugaev
 {
   class Concave: public Shape
-  
- 
+
 {
   public:
     Concave(const point_t &a, const point_t &b, const point_t &c, const point_t &d);

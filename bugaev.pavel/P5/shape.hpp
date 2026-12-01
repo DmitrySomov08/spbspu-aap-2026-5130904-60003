@@ -6,8 +6,7 @@
 namespace bugaev
 {
   class Shape
-  
- 
+
 {
   public:
     virtual ~Shape() = default;

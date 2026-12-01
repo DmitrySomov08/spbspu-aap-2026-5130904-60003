@@ -6,8 +6,7 @@
 namespace bugaev
 {
   class Rectangle: public Shape
-  
- 
+
 {
   public:
     Rectangle(const point_t &center, double width, double height);

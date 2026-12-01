@@ -6,30 +6,26 @@
 namespace bugaev
 {
   static double calcCrossProduct(const point_t &a, const point_t &b, const point_t &c)
-  
- 
+
 {
     return ((b.x - a.x) * (c.y - a.y)) - ((b.y - a.y) * (c.x - a.x));
   }
 
   static void scalePoint(point_t &point, const point_t &center, double factor)
-  
- 
+
 {
     point.x = center.x + ((point.x - center.x) * factor);
     point.y = center.y + ((point.y - center.y) * factor);
   }
 
   static double getMin(double first, double second)
-  
- 
+
 {
     return (first < second) ? first : second;
   }
 
   static double getMax(double first, double second)
-  
- 
+
 {
     return (first > second) ? first : second;
   }
@@ -47,8 +43,7 @@ bugaev::Concave::Concave(const point_t &a, const point_t &b, const point_t &c, c
   const bool is_positive = (ab > 0.0) && (bc > 0.0) && (ca > 0.0);
   const bool is_negative = (ab < 0.0) && (bc < 0.0) && (ca < 0.0);
   if (!is_positive && !is_negative)
-  
- 
+
 {
     throw std::invalid_argument("point d must lie strictly inside triangle abc");
   }
@@ -90,8 +85,7 @@ void bugaev::Concave::move(double dx, double dy)
 void bugaev::Concave::scale(double factor)
 {
   if (factor <= 0.0)
-  
- 
+
 {
     throw std::invalid_argument("scale factor must be positive");
   }
