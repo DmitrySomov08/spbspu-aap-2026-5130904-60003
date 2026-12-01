@@ -5,6 +5,7 @@
 
 namespace lagunov
 {
+  const double EPSILON = 1e-9;
   const double PI = 3.1415926535;
 
   class Ring: public Shape

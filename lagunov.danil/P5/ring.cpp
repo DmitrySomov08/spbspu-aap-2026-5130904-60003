@@ -1,8 +1,6 @@
 #include "ring.hpp"
 #include <iostream>
 
-const double EPSILON = 1e-9;
-
 lagunov::Ring::Ring(double r1, double r2, const point_t& center):
   r1_{r1},
   r2_{r2},
