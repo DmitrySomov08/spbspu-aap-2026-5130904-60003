@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace bugaev {
-  class Rectangle: public Shape {
+namespace bugaev
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(const point_t &center, double width, double height);
     double getArea() const override;

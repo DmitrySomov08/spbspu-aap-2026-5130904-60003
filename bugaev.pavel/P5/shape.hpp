@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace bugaev {
-  class Shape {
+namespace bugaev
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;
