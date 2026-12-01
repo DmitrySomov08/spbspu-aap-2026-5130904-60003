@@ -1,6 +1,5 @@
 #include <cctype>
 #include <cstddef>
-#include <cstring>
 #include <iostream>
 #include <new>
 
@@ -11,12 +10,31 @@ namespace erarslan {
   std::size_t const kLatTwoBufferSize = kAlphabetSize + 1;
   char const* const kSecondString = "def ghk";
 
-  char* readLine(std::istream& input)
+  char* extendString(char const* source, std::size_t size, std::size_t new_capacity)
   {
+    char* const result = new (std::nothrow) char[new_capacity];
+    if (result == nullptr) {
+      return nullptr;
+    }
+    char const* from = source;
+    char const* const end = source + size;
+    char* to = result;
+    while (from != end) {
+      *to = *from;
+      ++to;
+      ++from;
+    }
+    return result;
+  }
+
+  char* readLine(std::istream& input, std::size_t* length)
+  {
+    std::ios_base::fmtflags const old_flags = input.flags();
     std::size_t capacity = kInitialCapacity;
     std::size_t size = 0;
     char* buffer = new (std::nothrow) char[capacity];
     if (buffer == nullptr) {
+      input.flags(old_flags);
       return nullptr;
     }
 
@@ -24,46 +42,44 @@ namespace erarslan {
     input >> std::noskipws;
     while (input >> symbol && symbol != '\n') {
       if (size + 1 == capacity) {
-        std::size_t const newCapacity = capacity * 2;
-        char* const new_buffer = new (std::nothrow) char[newCapacity];
-        if (new_buffer == nullptr) {
-          delete[] buffer;
+        std::size_t const new_capacity = capacity * 2;
+        char* const extended = extendString(buffer, size, new_capacity);
+        delete[] buffer;
+        if (extended == nullptr) {
+          input.flags(old_flags);
           return nullptr;
         }
-        for (std::size_t i = 0; i < size; ++i) {
-          new_buffer[i] = buffer[i];
-        }
-        delete[] buffer;
-        buffer = new_buffer;
-        capacity = newCapacity;
+        buffer = extended;
+        capacity = new_capacity;
       }
-      buffer[size] = symbol;
+      *(buffer + size) = symbol;
       ++size;
     }
-    buffer[size] = '\0';
+    *(buffer + size) = '\0';
+    *length = size;
+    input.flags(old_flags);
     return buffer;
   }
 
   char* removeLatinLetters(char const* source, char* destination)
   {
-    std::size_t j = 0;
-    for (std::size_t i = 0; source[i] != '\0'; ++i) {
-      unsigned char const symbol = static_cast< unsigned char >(source[i]);
-      if (!std::isalpha(symbol)) {
-        destination[j] = source[i];
-        ++j;
+    char* to = destination;
+    for (char const* from = source; *from != '\0'; ++from) {
+      if (!std::isalpha(static_cast< unsigned char >(*from))) {
+        *to = *from;
+        ++to;
       }
     }
-    destination[j] = '\0';
+    *to = '\0';
     return destination;
   }
 
   void markLatinLetters(char const* text, int* seen)
   {
-    for (std::size_t i = 0; text[i] != '\0'; ++i) {
-      unsigned char const symbol = static_cast< unsigned char >(text[i]);
+    for (char const* current = text; *current != '\0'; ++current) {
+      unsigned char const symbol = static_cast< unsigned char >(*current);
       if (std::isalpha(symbol)) {
-        seen[std::tolower(symbol) - 'a'] = 1;
+        *(seen + (std::tolower(symbol) - 'a')) = 1;
       }
     }
   }
@@ -74,31 +90,33 @@ namespace erarslan {
     markLatinLetters(first, seen);
     markLatinLetters(second, seen);
 
-    std::size_t j = 0;
-    for (std::size_t k = 0; k < kAlphabetSize; ++k) {
-      if (seen[k] != 0) {
-        destination[j] = static_cast< char >('a' + k);
-        ++j;
+    char* to = destination;
+    char letter = 'a';
+    for (int const* mark = seen; mark != seen + kAlphabetSize; ++mark) {
+      if (*mark != 0) {
+        *to = letter;
+        ++to;
       }
+      ++letter;
     }
-    destination[j] = '\0';
+    *to = '\0';
     return destination;
   }
 
   int run()
   {
-    char* const input = readLine(std::cin);
+    std::size_t length = 0;
+    char* const input = readLine(std::cin, &length);
     if (input == nullptr) {
       std::cerr << "Error: cannot allocate memory for the input string\n";
       return 1;
     }
-    if (input[0] == '\0' && std::cin.eof()) {
+    if (length == 0 && std::cin.eof()) {
       delete[] input;
       std::cerr << "Error: no input string\n";
       return 1;
     }
 
-    std::size_t const length = std::strlen(input);
     char* const without_latin = new (std::nothrow) char[length + 1];
     char* const latin_letters = new (std::nothrow) char[kLatTwoBufferSize];
     if (without_latin == nullptr || latin_letters == nullptr) {
