@@ -2,22 +2,22 @@
 #define BASE_TYPES_HPP
 
 namespace bugaev {
-const double half = 0.5;
+  const double half = 0.5;
 
-struct point_t
+  struct point_t
 
-{
-  double x;
-  double y;
-};
+  {
+    double x;
+    double y;
+  };
 
-struct rectangle_t
+  struct rectangle_t
 
-{
-  double width;
-  double height;
-  point_t pos;
-};
+  {
+    double width;
+    double height;
+    point_t pos;
+  };
 } // namespace bugaev
 
 #endif
