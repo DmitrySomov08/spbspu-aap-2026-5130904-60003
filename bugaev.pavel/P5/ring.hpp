@@ -3,8 +3,12 @@
 
 #include "shape.hpp"
 
-namespace bugaev {
-  class Ring: public Shape {
+namespace bugaev
+{
+  class Ring: public Shape
+  
+ 
+{
   public:
     Ring(const point_t &center, double outer_radius, double inner_radius);
     double getArea() const override;
