@@ -39,20 +39,11 @@ sardanov::Concave::Concave(const point_t& a, const point_t& b, const point_t& c,
 
 double sardanov::Concave::getArea() const
 {
-  double outer = getCross(a_, b_, c_);
-  double notch = getCross(a_, center_, c_);
-
-  if (outer < 0.0)
-  {
-    outer *= (-1.0);
-  }
-
-  if (notch < 0.0)
-  {
-    notch *= (-1.0);
-  }
-
-  return (outer - notch) * koef;
+  const double ab = (a_.x * b_.y) - (b_.x * a_.y);
+  const double bc = (b_.x * c_.y) - (c_.x * b_.y);
+  const double cd = (c_.x * center_.y) - (center_.x * c_.y);
+  const double da = (center_.x * a_.y) - (a_.x * center_.y);
+  return std::abs(ab + bc + cd + da) * koef;
 }
 
 sardanov::rectangle_t sardanov::Concave::getFrameRect() const
