@@ -2,8 +2,7 @@
 
 #include <stdexcept>
 
-namespace bugaev
-{
+namespace bugaev {
   const double pi = 3.1415;
   const double two = 2.0;
 }
@@ -13,10 +12,8 @@ bugaev::Ring::Ring(const point_t &center, double outer_radius, double inner_radi
   outer_radius_(outer_radius),
   inner_radius_(inner_radius)
 {
-  if ((inner_radius_ <= 0.0) || (outer_radius_ <= inner_radius_))
-
-  {
-    throw std::invalid_argument("ring radius to meet the codition");
+  if ((inner_radius_ <= 0.0) || (outer_radius_ <= inner_radius_)) {
+    throw std::invalid_argument("ring radii must satisfy 0 < inner < outer");
   }
 }
 
@@ -42,13 +39,8 @@ void bugaev::Ring::move(double dx, double dy)
   center_.y += dy;
 }
 
-void bugaev::Ring::scale(double factor)
+void bugaev::Ring::scaleShape(double factor)
 {
-  if (factor <= 0.0)
-
-  {
-    throw std::invalid_argument("scale factor must be positive");
-  }
   outer_radius_ *= factor;
   inner_radius_ *= factor;
 }
