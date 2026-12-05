@@ -7,9 +7,7 @@ bugaev::Rectangle::Rectangle(const point_t &center, double width, double height)
   width_(width),
   height_(height)
 {
-  if ((width_ <= 0.0) || (height_ <= 0.0))
-
-  {
+  if ((width_ <= 0.0) || (height_ <= 0.0)) {
     throw std::invalid_argument("rectangle sides must be positive");
   }
 }
@@ -35,13 +33,8 @@ void bugaev::Rectangle::move(double dx, double dy)
   center_.y += dy;
 }
 
-void bugaev::Rectangle::scale(double factor)
+void bugaev::Rectangle::scaleShape(double factor)
 {
-  if (factor <= 0.0)
-
-  {
-    throw std::invalid_argument("scale factor must be positive");
-  }
   width_ *= factor;
   height_ *= factor;
 }
