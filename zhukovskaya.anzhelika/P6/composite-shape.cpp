@@ -16,8 +16,8 @@ namespace zhukovskaya
     cnt_ = 0;
   }
   CompositeShape::CompositeShape():
-  shapes_(nullptr),
-  cnt_(0)
+    shapes_(nullptr),
+    cnt_(0)
   {}
 
   CompositeShape::~CompositeShape()
@@ -29,8 +29,8 @@ namespace zhukovskaya
     delete[] shapes_;
   }
   CompositeShape::CompositeShape(const CompositeShape& other):
-  shapes_(other.cnt_ == 0 ? nullptr : new Shape* [other.cnt_]),
-  cnt_(0)
+    shapes_(other.cnt_ == 0 ? nullptr : new Shape*[other.cnt_]),
+    cnt_(0)
   {
     try
     {
@@ -48,8 +48,8 @@ namespace zhukovskaya
   }
 
   CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
-  shapes_(other.shapes_),
-  cnt_(other.cnt_)
+    shapes_(other.shapes_),
+    cnt_(other.cnt_)
   {
     other.shapes_ = nullptr;
     other.cnt_ = 0;
@@ -67,7 +67,8 @@ namespace zhukovskaya
 
   CompositeShape& CompositeShape::operator=(CompositeShape&& other) noexcept
   {
-    if (this == &other) {
+    if (this == &other)
+    {
       return *this;
     }
     for (size_t i = 0; i < cnt_; ++i)
