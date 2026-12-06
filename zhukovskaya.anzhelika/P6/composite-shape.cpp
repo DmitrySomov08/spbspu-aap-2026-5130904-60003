@@ -77,7 +77,7 @@ namespace zhukovskaya
     shapes = other.shapes;
     cnt = other.cnt;
 
-    other.shapes == nullptr;
+    other.shapes = nullptr;
     other.cnt = 0;
   }
 
