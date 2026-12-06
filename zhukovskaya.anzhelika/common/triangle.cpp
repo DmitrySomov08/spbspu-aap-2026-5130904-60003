@@ -7,10 +7,9 @@ namespace zhukovskaya
   const double two = 2.0;
   const double three = 3.0;
 
-  Triangle::Triangle(const point_t &a, const point_t &b, const point_t &c):
-    a_(a),
-    b_(b),
-    c_(c)
+  Triangle::Triangle(const point_t &a, const point_t &b, const point_t &c) : a_(a),
+                                                                             b_(b),
+                                                                             c_(c)
   {
     const double product = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
     const double pogr = 0.000000001;
@@ -70,7 +69,7 @@ namespace zhukovskaya
     c_.y = center.y + ((c_.y - center.y) * ratio);
   }
 
-  Shape* Triangle::copy() const
+  Shape *Triangle::copy() const
   {
     return new Triangle(*this);
   }

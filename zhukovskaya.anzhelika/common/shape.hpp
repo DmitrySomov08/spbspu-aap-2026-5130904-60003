@@ -22,7 +22,8 @@ namespace zhukovskaya
       scaleUnsafely(ratio);
     }
 
-    virtual Shape* copy() const = 0;
+    virtual Shape *copy() const = 0;
+
   protected:
     virtual void scaleUnsafely(double ratio) = 0;
   };

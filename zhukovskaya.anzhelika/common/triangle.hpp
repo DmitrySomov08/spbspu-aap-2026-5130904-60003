@@ -3,7 +3,7 @@
 #include "shape.hpp"
 namespace zhukovskaya
 {
-  class Triangle: public Shape
+  class Triangle : public Shape
   {
   private:
     point_t a_, b_, c_;
@@ -15,7 +15,8 @@ namespace zhukovskaya
     rectangle_t getFrameRect() const override;
     void move(double dx, double dy) override;
     void move(const point_t &new_place) override;
-    Shape* copy() const override;
+    Shape *copy() const override;
+
   protected:
     void scaleUnsafely(double ratio) override;
   };

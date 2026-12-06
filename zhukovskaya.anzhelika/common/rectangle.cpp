@@ -4,8 +4,7 @@
 #include <new>
 namespace zhukovskaya
 {
-  Rectangle::Rectangle(double width, double height, const point_t &center):
-    rect_{width, height, center}
+  Rectangle::Rectangle(double width, double height, const point_t &center) : rect_{width, height, center}
   {
     if (width <= 0.0 || height <= 0.0)
     {
@@ -39,7 +38,7 @@ namespace zhukovskaya
     rect_.height *= ratio;
   }
 
-  Shape* Rectangle::copy() const
+  Shape *Rectangle::copy() const
   {
     return new Rectangle(*this);
   }

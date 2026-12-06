@@ -3,7 +3,7 @@
 #include "shape.hpp"
 namespace zhukovskaya
 {
-  class Rectangle: public Shape
+  class Rectangle : public Shape
   {
   private:
     rectangle_t rect_;
@@ -15,7 +15,8 @@ namespace zhukovskaya
     rectangle_t getFrameRect() const override;
     void move(double dx, double dy) override;
     void move(const point_t &new_place) override;
-    Shape* copy() const override;
+    Shape *copy() const override;
+
   protected:
     void scaleUnsafely(double ratio) override;
   };

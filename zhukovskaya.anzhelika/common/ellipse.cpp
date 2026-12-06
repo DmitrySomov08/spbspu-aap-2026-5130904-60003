@@ -4,10 +4,9 @@
 #include <new>
 namespace zhukovskaya
 {
-  Ellipse::Ellipse(double rx, double ry, const point_t &cent):
-    rx_(rx),
-    ry_(ry),
-    centr_(cent)
+  Ellipse::Ellipse(double rx, double ry, const point_t &cent) : rx_(rx),
+                                                                ry_(ry),
+                                                                centr_(cent)
   {
     if (rx <= 0 || ry <= 0)
     {
@@ -43,7 +42,7 @@ namespace zhukovskaya
     ry_ *= ratio;
   }
 
-  Shape* Ellipse::copy() const
+  Shape *Ellipse::copy() const
   {
     return new Ellipse(*this);
   }
