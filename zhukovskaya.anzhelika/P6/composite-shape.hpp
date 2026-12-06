@@ -1,14 +1,14 @@
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
-#include "shape.hpp"
+#include "common/shape.hpp"
 #include <cstddef>
 namespace zhukovskaya
 {
   class CompositeShape
   {
     private:
-    Shape** shapes;
-    size_t cnt;
+    Shape** shapes_;
+    size_t cnt_;
 
     public:
     CompositeShape();
