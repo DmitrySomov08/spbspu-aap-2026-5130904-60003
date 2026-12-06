@@ -4,12 +4,12 @@
 #include <stdexcept>
 
 namespace bugaev {
-static double calcCrossProduct(const point_t& a, const point_t& b,
-                               const point_t& c) {
+static double calcCrossProduct(const point_t &a, const point_t &b,
+                               const point_t &c) {
   return ((b.x - a.x) * (c.y - a.y)) - ((b.y - a.y) * (c.x - a.x));
 }
 
-static void scalePoint(point_t& point, const point_t& center, double factor) {
+static void scalePoint(point_t &point, const point_t &center, double factor) {
   point.x = center.x + ((point.x - center.x) * factor);
   point.y = center.y + ((point.y - center.y) * factor);
 }
@@ -21,10 +21,10 @@ static double getMin(double first, double second) {
 static double getMax(double first, double second) {
   return (first > second) ? first : second;
 }
-}  // namespace bugaev
+} // namespace bugaev
 
-bugaev::Concave::Concave(const point_t& a, const point_t& b, const point_t& c,
-                         const point_t& d)
+bugaev::Concave::Concave(const point_t &a, const point_t &b, const point_t &c,
+                         const point_t &d)
     : a_(a), b_(b), c_(c), d_(d) {
   const double ab = calcCrossProduct(a_, b_, d_);
   const double bc = calcCrossProduct(b_, c_, d_);
@@ -53,7 +53,7 @@ bugaev::rectangle_t bugaev::Concave::getFrameRect() const {
           {(left + right) * half, (bottom + top) * half}};
 }
 
-void bugaev::Concave::move(const point_t& target) {
+void bugaev::Concave::move(const point_t &target) {
   move(target.x - d_.x, target.y - d_.y);
 }
 

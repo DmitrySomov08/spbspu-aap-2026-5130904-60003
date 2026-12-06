@@ -5,15 +5,15 @@
 
 namespace bugaev {
 class Concave : public Shape {
- public:
-  Concave(const point_t& a, const point_t& b, const point_t& c,
-          const point_t& d);
+public:
+  Concave(const point_t &a, const point_t &b, const point_t &c,
+          const point_t &d);
   double getArea() const override;
   rectangle_t getFrameRect() const override;
-  void move(const point_t& target) override;
+  void move(const point_t &target) override;
   void move(double dx, double dy) override;
 
- private:
+private:
   point_t a_;
   point_t b_;
   point_t c_;
@@ -21,6 +21,6 @@ class Concave : public Shape {
 
   void scaleShape(double factor) override;
 };
-}  // namespace bugaev
+} // namespace bugaev
 
 #endif
