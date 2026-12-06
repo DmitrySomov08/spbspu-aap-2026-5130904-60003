@@ -2,9 +2,9 @@
 #include <stdexcept>
 #include <cstddef>
 #include <new>
-#include "common/ellipse.hpp"
-#include "common/rectangle.hpp"
-#include "common/triangle.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/triangle.hpp"
 #include "composite-shape.hpp"
 namespace zhukovskaya
 {
