@@ -1,6 +1,6 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
-#include "common/shape.hpp"
+#include "shape.hpp"
 namespace zhukovskaya
 {
   class Rectangle: public Shape

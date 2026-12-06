@@ -1,6 +1,6 @@
 #ifndef ELLIPSE_HPP
 #define ELLIPSE_HPP
-#include "common/shape.hpp"
+#include "shape.hpp"
 namespace zhukovskaya
 {
   class Ellipse : public Shape

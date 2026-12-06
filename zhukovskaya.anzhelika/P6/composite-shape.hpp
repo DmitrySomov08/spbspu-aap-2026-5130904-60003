@@ -1,6 +1,6 @@
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
-#include "common/shape.hpp"
+#include "shape.hpp"
 #include <cstddef>
 namespace zhukovskaya
 {
