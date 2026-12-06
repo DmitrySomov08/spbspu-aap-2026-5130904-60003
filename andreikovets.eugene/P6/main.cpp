@@ -8,7 +8,8 @@
 #include "../common/square.hpp"
 #include "multishape.hpp"
 
-namespace andreikovets {
+namespace andreikovets
+{
   void scaleAroundPoint(Shape& shape, const point_t& scale_point, double factor)
   {
     const point_t init_pos = shape.getFrameRect().pos;
@@ -20,7 +21,8 @@ namespace andreikovets {
 
   rectangle_t getSumFrameRect(const MultiShape& shapes)
   {
-    if (shapes.empty()) {
+    if (shapes.empty())
+    {
       throw std::invalid_argument("Invalid input for getSumFrameRect");
     }
     const double div_two = 2.0;
@@ -30,7 +32,8 @@ namespace andreikovets {
     double min_y = first.pos.y - first.height / div_two;
     double max_y = first.pos.y + first.height / div_two;
 
-    for (size_t i = 1; i < shapes.size(); ++i) {
+    for (size_t i = 1; i < shapes.size(); ++i)
+    {
       const rectangle_t rect = shapes.at(i).getFrameRect();
       min_x = std::min(min_x, rect.pos.x - rect.width / div_two);
       max_x = std::max(max_x, rect.pos.x + rect.width / div_two);
@@ -45,7 +48,8 @@ namespace andreikovets {
   void printShapesInfo(const MultiShape& shapes)
   {
     double sum_area = 0.0;
-    for (size_t i = 0; i < shapes.size(); ++i) {
+    for (size_t i = 0; i < shapes.size(); ++i)
+    {
       const Shape& shape = shapes.at(i);
       const double area = shape.getArea();
       const rectangle_t rect = shape.getFrameRect();
@@ -73,12 +77,14 @@ int main()
   andreikovets::point_t scale_point{0.0, 0.0};
   double factor = 0.0;
   std::cout << "Enter scale point (x y) and factor: ";
-  if (!(std::cin >> scale_point.x >> scale_point.y >> factor)) {
+  if (!(std::cin >> scale_point.x >> scale_point.y >> factor))
+  {
     std::cerr << "Error: invalid input\n";
     return 1;
   }
 
-  try {
+  try
+  {
     andreikovets::MultiShape shapes;
 
     const double square_size = 3.0;
@@ -98,7 +104,8 @@ int main()
     andreikovets::printShapesInfo(shapes);
 
     andreikovets::MultiShape copy(shapes);
-    for (size_t i = 0; i < copy.size(); ++i) {
+    for (size_t i = 0; i < copy.size(); ++i)
+    {
       andreikovets::scaleAroundPoint(copy.at(i), scale_point, factor);
     }
 
@@ -111,7 +118,9 @@ int main()
     andreikovets::printShapesInfo(copy);
 
     return 0;
-  } catch (const std::exception& e) {
+  }
+  catch (const std::exception& e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
   }

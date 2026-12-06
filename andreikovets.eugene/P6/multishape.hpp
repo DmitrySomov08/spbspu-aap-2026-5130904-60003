@@ -5,8 +5,10 @@
 
 #include "../common/shape.hpp"
 
-namespace andreikovets {
-  class MultiShape {
+namespace andreikovets
+{
+  class MultiShape
+  {
   public:
     MultiShape();
     MultiShape(const MultiShape& other);

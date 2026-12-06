@@ -114,7 +114,7 @@ void andreikovets::MultiShape::add(Shape* shape, size_t pos)
   {
     throw std::out_of_range("add index out of range");
   }
-  Shape** new_shapes = new Shape*[count_ + 1];
+  Shape** const new_shapes = new Shape*[count_ + 1];
   for (size_t i = 0; i < pos; ++i)
   {
     new_shapes[i] = shapes_[i];
@@ -204,7 +204,7 @@ void andreikovets::MultiShape::remove(size_t index)
     clear();
     return;
   }
-  Shape** new_shapes = new Shape*[count_ - 1];
+  Shape** const new_shapes = new Shape*[count_ - 1];
   for (size_t i = 0; i < index; ++i)
   {
     new_shapes[i] = shapes_[i];
