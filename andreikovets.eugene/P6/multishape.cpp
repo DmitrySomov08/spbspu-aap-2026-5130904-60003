@@ -5,8 +5,7 @@
 andreikovets::MultiShape::MultiShape():
   shapes_(nullptr),
   count_(0)
-{
-}
+{}
 
 andreikovets::MultiShape::MultiShape(const MultiShape& other):
   shapes_(nullptr),
@@ -16,7 +15,9 @@ andreikovets::MultiShape::MultiShape(const MultiShape& other):
   {
     return;
   }
-  shapes_ = new Shape* [count_] {};
+  shapes_ = new Shape* [count_]
+  {
+  };
   for (size_t i = 0; i < count_; ++i)
   {
     try
@@ -53,7 +54,9 @@ andreikovets::MultiShape& andreikovets::MultiShape::operator=(const MultiShape& 
   Shape** new_shapes = nullptr;
   if (other.count_ > 0)
   {
-    new_shapes = new Shape* [other.count_] {};
+    new_shapes = new Shape* [other.count_]
+    {
+    };
   }
   for (size_t i = 0; i < other.count_; ++i)
   {
