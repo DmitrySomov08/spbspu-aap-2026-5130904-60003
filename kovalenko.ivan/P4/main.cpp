@@ -101,8 +101,7 @@ int main()
     char top[kovalenko::top_count + 1] = {};
     kovalenko::copyTopFrequentSymbols(top, line.get());
     std::cout << top << "\n";
-  }
-  catch (const std::bad_alloc&) {
+  } catch (const std::bad_alloc&) {
     std::cerr << "Error: not enough memory\n";
     return kovalenko::memory_error_code;
   }
