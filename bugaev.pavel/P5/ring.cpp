@@ -5,11 +5,12 @@
 namespace bugaev {
 const double pi = 3.1415;
 const double two = 2.0;
-} // namespace bugaev
+}  // namespace bugaev
 
-bugaev::Ring::Ring(const point_t &center, double outer_radius,
+bugaev::Ring::Ring(const point_t& center, double outer_radius,
                    double inner_radius)
-    : center_(center), outer_radius_(outer_radius),
+    : center_(center),
+      outer_radius_(outer_radius),
       inner_radius_(inner_radius) {
   if ((inner_radius_ <= 0.0) || (outer_radius_ <= inner_radius_)) {
     throw std::invalid_argument("ring radii must satisfy 0 < inner < outer");
@@ -26,7 +27,7 @@ bugaev::rectangle_t bugaev::Ring::getFrameRect() const {
   return {diameter, diameter, center_};
 }
 
-void bugaev::Ring::move(const point_t &target) { center_ = target; }
+void bugaev::Ring::move(const point_t& target) { center_ = target; }
 
 void bugaev::Ring::move(double dx, double dy) {
   center_.x += dx;
