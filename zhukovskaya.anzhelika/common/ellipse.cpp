@@ -4,7 +4,7 @@
 #include <new>
 namespace zhukovskaya
 {
-  Ellipse::Ellipse(double rx, double ry, const point_t &cent):
+  Ellipse::Ellipse(double rx, double ry, const point_t& cent):
     rx_(rx),
     ry_(ry),
     centr_(cent)
@@ -32,7 +32,7 @@ namespace zhukovskaya
     centr_.y += dy;
   }
 
-  void Ellipse::move(const point_t &new_place)
+  void Ellipse::move(const point_t& new_place)
   {
     centr_ = new_place;
   }

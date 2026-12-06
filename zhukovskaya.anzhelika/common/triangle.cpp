@@ -7,7 +7,7 @@ namespace zhukovskaya
   const double two = 2.0;
   const double three = 3.0;
 
-  Triangle::Triangle(const point_t &a, const point_t &b, const point_t &c):
+  Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c):
     a_(a),
     b_(b),
     c_(c)
@@ -52,7 +52,7 @@ namespace zhukovskaya
     c_.y += dy;
   }
 
-  void Triangle::move(const point_t &new_place)
+  void Triangle::move(const point_t& new_place)
   {
     const point_t center = getCenter();
     move(new_place.x - center.x, new_place.y - center.y);

@@ -28,8 +28,8 @@ namespace zhukovskaya
     }
     delete[] shapes_;
   }
-  CompositeShape::CompositeShape(const CompositeShape &other):
-  shapes_(other.cnt_ == 0 ? nullptr : new Shape*[other.cnt_]),
+  CompositeShape::CompositeShape(const CompositeShape& other):
+  shapes_(other.cnt_ == 0 ? nullptr : new Shape* [other.cnt_]),
   cnt_(0)
   {
     try
@@ -40,14 +40,14 @@ namespace zhukovskaya
         cnt_++;
       }
     }
-    catch(...)
+    catch (...)
     {
       CompositeShape::~CompositeShape();
       return;
     }
   }
 
-  CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
+  CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
   shapes_(other.shapes_),
   cnt_(other.cnt_)
   {
@@ -65,7 +65,7 @@ namespace zhukovskaya
     return *this;
   }
 
-  CompositeShape& CompositeShape::operator=(CompositeShape &&other) noexcept
+  CompositeShape& CompositeShape::operator=(CompositeShape&& other) noexcept
   {
     if (this == &other) {
       return *this;

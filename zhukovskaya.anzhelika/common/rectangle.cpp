@@ -4,7 +4,7 @@
 #include <new>
 namespace zhukovskaya
 {
-  Rectangle::Rectangle(double width, double height, const point_t &center):
+  Rectangle::Rectangle(double width, double height, const point_t& center):
     rect_{width, height, center}
   {
     if (width <= 0.0 || height <= 0.0)
@@ -22,7 +22,7 @@ namespace zhukovskaya
     return rect_;
   }
 
-  void Rectangle::move(const point_t &new_place)
+  void Rectangle::move(const point_t& new_place)
   {
     rect_.pos = new_place;
   }

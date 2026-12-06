@@ -13,10 +13,10 @@ namespace zhukovskaya
     public:
     CompositeShape();
     ~CompositeShape();
-    CompositeShape(const CompositeShape &other);
-    CompositeShape(CompositeShape &&other) noexcept;
-    CompositeShape& operator=(const CompositeShape &other);
-    CompositeShape& operator=(CompositeShape &&other) noexcept;
+    CompositeShape(const CompositeShape& other);
+    CompositeShape(CompositeShape&& other) noexcept;
+    CompositeShape& operator=(const CompositeShape& other);
+    CompositeShape& operator=(CompositeShape&& other) noexcept;
 
     void append(Shape* shape);
     void preappend(Shape* shape);

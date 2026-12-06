@@ -9,7 +9,7 @@
 namespace zhukovskaya
 {
   const double div_two = 2.0;
-  void scaleShape(Shape &shape, const point_t &start, double ratio)
+  void scaleShape(Shape& shape, const point_t& start, double ratio)
   {
     const point_t pos_start = shape.getFrameRect().pos;
     shape.move(start);
@@ -21,7 +21,7 @@ namespace zhukovskaya
     shape.move(dx, dy);
   }
 
-  rectangle_t getTotalFrame(const CompositeShape &composite)
+  rectangle_t getTotalFrame(const CompositeShape& composite)
   {
     if (composite.empty())
     {
@@ -56,7 +56,7 @@ namespace zhukovskaya
     return {total_width, total_height, total_pos};
   }
 
-  void printInfo(const CompositeShape &composite)
+  void printInfo(const CompositeShape& composite)
   {
     double total_area = 0.0;
     for (size_t i = 0; i < composite.size(); ++i)
@@ -126,7 +126,7 @@ int main()
     zhukovskaya::printInfo(comp);
   }
 
-  catch (std::exception &e)
+  catch (std::exception& e)
   {
     std::cerr << e.what();
     return 2;
