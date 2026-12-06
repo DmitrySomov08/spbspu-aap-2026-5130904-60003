@@ -1,6 +1,6 @@
-#include "ellipse.hpp"
-#include "rectangle.hpp"
-#include "triangle.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/triangle.hpp"
 #include <iostream>
 #include <stdexcept>
 namespace zhukovskaya
@@ -19,9 +19,9 @@ namespace zhukovskaya
 
   const double div_two = 2.0;
 
-  rectangle_t getTotalFrame(const Shape *const shapes_[], size_t size)
+  rectangle_t getTotalFrame(const Shape *const shapes[], size_t size)
   {
-    const rectangle_t start_pnt = shapes_[0]->getFrameRect();
+    const rectangle_t start_pnt = shapes[0]->getFrameRect();
     double minx = start_pnt.pos.x - start_pnt.width / div_two;
     double maxx = start_pnt.pos.x + start_pnt.width / div_two;
     double miny = start_pnt.pos.y - start_pnt.height / div_two;
@@ -29,7 +29,7 @@ namespace zhukovskaya
 
     for (size_t i = 1; i < size; ++i)
     {
-      const rectangle_t s_pnt = shapes_[i]->getFrameRect();
+      const rectangle_t s_pnt = shapes[i]->getFrameRect();
       const double s_minx = s_pnt.pos.x - s_pnt.width / div_two;
       const double s_maxx = s_pnt.pos.x + s_pnt.width / div_two;
       const double s_miny = s_pnt.pos.y - s_pnt.height / div_two;
@@ -49,11 +49,11 @@ namespace zhukovskaya
     return {total_width, total_height, total_pos};
   }
 
-  void deleteshapes_(Shape **shapes_, size_t size)
+  void deleteshapes(Shape **shapes, size_t size)
   {
     for (size_t i = 0; i < size; ++i)
     {
-      delete shapes_[i];
+      delete shapes[i];
     }
   }
 
@@ -69,14 +69,14 @@ namespace zhukovskaya
     shape->move(dx, dy);
   }
 
-  void printInfo(const Shape *const shapes_[], size_t size)
+  void printInfo(const Shape *const shapes[], size_t size)
   {
     double total_area = 0.0;
     for (size_t i = 0; i < size; ++i)
     {
-      const double area = shapes_[i]->getArea();
+      const double area = shapes[i]->getArea();
       total_area += area;
-      const rectangle_t rect_frame = shapes_[i]->getFrameRect();
+      const rectangle_t rect_frame = shapes[i]->getFrameRect();
 
       std::cout << "Shape " << (i + 1) << ":\n";
       std::cout << "area = " << area << "\n";
@@ -86,7 +86,7 @@ namespace zhukovskaya
     }
 
     std::cout << "Total area: " << total_area << "\n";
-    const rectangle_t total_frame = getTotalFrame(shapes_, size);
+    const rectangle_t total_frame = getTotalFrame(shapes, size);
 
     std::cout << "total frame: width = " << total_frame.width;
     std::cout << ", height = " << total_frame.height;
@@ -99,23 +99,23 @@ int main()
   using namespace zhukovskaya;
 
   const size_t shape_cnt = 3;
-  Shape *shapes_[shape_cnt] = {nullptr, nullptr, nullptr};
+  Shape *shapes[shape_cnt] = {nullptr, nullptr, nullptr};
 
   try
   {
-    shapes_[0] = new Rectangle(r_width, r_height, r_pos);
-    shapes_[1] = new Ellipse(ell_rx, ell_ry, ell_pos);
-    shapes_[2] = new Triangle(triangle_a, triangle_b, triangle_c);
+    shapes[0] = new Rectangle(r_width, r_height, r_pos);
+    shapes[1] = new Ellipse(ell_rx, ell_ry, ell_pos);
+    shapes[2] = new Triangle(triangle_a, triangle_b, triangle_c);
   }
   catch (const std::exception &e)
   {
     std::cerr << "error of figure creating: " << e.what() << "\n";
-    deleteshapes_(shapes_, shape_cnt);
+    deleteshapes(shapes, shape_cnt);
     return 1;
   }
 
   std::cout << "before scale: \n";
-  printInfo(shapes_, shape_cnt);
+  printInfo(shapes, shape_cnt);
 
   std::cout << "enter coordinates of center and scale ratio: \n";
   point_t pnt;
@@ -124,7 +124,7 @@ int main()
   if (!(std::cin >> pnt.x >> pnt.y >> ratio))
   {
     std::cerr << "error: invalid arguments\n";
-    deleteshapes_(shapes_, shape_cnt);
+    deleteshapes(shapes, shape_cnt);
     return 1;
   }
 
@@ -132,19 +132,19 @@ int main()
   {
     for (size_t i = 0; i < shape_cnt; ++i)
     {
-      scaleShape(shapes_[i], pnt, ratio);
+      scaleShape(shapes[i], pnt, ratio);
     }
   }
   catch (const std::exception &e)
   {
     std::cerr << e.what() << "\n";
-    deleteshapes_(shapes_, shape_cnt);
+    deleteshapes(shapes, shape_cnt);
     return 2;
   }
 
   std::cout << "after scale:\n";
-  printInfo(shapes_, shape_cnt);
+  printInfo(shapes, shape_cnt);
 
-  deleteshapes_(shapes_, shape_cnt);
+  deleteshapes(shapes, shape_cnt);
   return 0;
 }
