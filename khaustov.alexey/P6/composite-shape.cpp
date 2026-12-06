@@ -25,7 +25,7 @@ namespace khaustov
 
     try
     {
-      figures_ = new Shape * [other.size_];
+      figures_ = new Shape*[other.size_];
 
       for (size_t i = 0; i < other.size_; ++i)
       {
@@ -57,13 +57,13 @@ namespace khaustov
 
     CompositeShape copy(other);
 
-    Shape** tempFigures = figures_;
+    Shape** const temp_figures = figures_;
     figures_ = copy.figures_;
-    copy.figures_ = tempFigures;
+    copy.figures_ = temp_figures;
 
-    size_t tempSize = size_;
+    const size_t temp_size = size_;
     size_ = copy.size_;
-    copy.size_ = tempSize;
+    copy.size_ = temp_size;
 
     return *this;
   }
@@ -102,12 +102,12 @@ namespace khaustov
       throw std::out_of_range("Incorrect position");
     }
 
-    Shape* copy = figure.clone();
-    Shape** newFigures = nullptr;
+    Shape* const copy = figure.clone();
+    Shape** new_figures = nullptr;
 
     try
     {
-      newFigures = new Shape * [size_ + 1];
+      new_figures = new Shape*[size_ + 1];
     }
     catch (...)
     {
@@ -117,18 +117,18 @@ namespace khaustov
 
     for (size_t i = 0; i < position; ++i)
     {
-      newFigures[i] = figures_[i];
+      new_figures[i] = figures_[i];
     }
 
-    newFigures[position] = copy;
+    new_figures[position] = copy;
 
     for (size_t i = position; i < size_; ++i)
     {
-      newFigures[i + 1] = figures_[i];
+      new_figures[i + 1] = figures_[i];
     }
 
     delete[] figures_;
-    figures_ = newFigures;
+    figures_ = new_figures;
     size_ += 1;
   }
 
