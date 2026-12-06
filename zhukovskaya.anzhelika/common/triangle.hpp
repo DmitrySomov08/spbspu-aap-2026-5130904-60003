@@ -1,6 +1,6 @@
 #ifndef TRIANGLE_HPP
 #define TRIANGLE_HPP
-#include "shape.hpp"
+#include "common/shape.hpp"
 namespace zhukovskaya
 {
   class Triangle: public Shape
