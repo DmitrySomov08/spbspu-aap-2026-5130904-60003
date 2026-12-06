@@ -34,12 +34,8 @@ void vakulov::Diamond::move(const double dx, const double dy)
   move({center_.x + dx, center_.y + dy});
 }
 
-void vakulov::Diamond::scale(const double mult)
+void vakulov::Diamond::scaleShape(const double mult)
 {
-  if (mult <= 0.0)
-  {
-    throw std::invalid_argument("inv scale");
-  }
   horizontal_diagonal_ *= mult;
   vertical_diagonal_ *= mult;
 }

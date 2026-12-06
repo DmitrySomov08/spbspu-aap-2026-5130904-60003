@@ -14,10 +14,10 @@ vakulov::Rubber::Rubber(
   {
     throw std::invalid_argument("inv rubber radii");
   }
-  const double dx = outer_offset_.x;
-  const double dy = outer_offset_.y;
-  const double distance = std::sqrt(dx * dx + dy * dy);
-  if ((distance == 0.0) || (distance >= outer_radius - inner_radius))
+  const double distance = std::hypot(outer_offset_.x, outer_offset_.y);
+  const double relative_diff = 1e-12;
+  const double tolerance = relative_diff * outer_radius;
+  if ((distance <= tolerance) || (distance >= outer_radius - inner_radius))
   {
     throw std::invalid_argument("inv rubber centers");
   }
@@ -47,12 +47,8 @@ void vakulov::Rubber::move(const double dx, const double dy)
   move({inner_center_.x + dx, inner_center_.y + dy});
 }
 
-void vakulov::Rubber::scale(const double mult)
+void vakulov::Rubber::scaleShape(const double mult)
 {
-  if (mult <= 0.0)
-  {
-    throw std::invalid_argument("inv scale");
-  }
   outer_offset_.x *= mult;
   outer_offset_.y *= mult;
   outer_radius_ *= mult;

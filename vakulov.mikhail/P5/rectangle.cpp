@@ -33,12 +33,8 @@ void vakulov::Rectangle::move(const double dx, const double dy)
   move({center_.x + dx, center_.y + dy});
 }
 
-void vakulov::Rectangle::scale(const double mult)
+void vakulov::Rectangle::scaleShape(const double mult)
 {
-  if (mult <= 0.0)
-  {
-    throw std::invalid_argument("inv scale");
-  }
   width_ *= mult;
   height_ *= mult;
 }

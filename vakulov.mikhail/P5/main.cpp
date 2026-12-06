@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cstddef>
+#include <exception>
 #include <iostream>
 
 #include "diamond.hpp"
@@ -67,40 +68,54 @@ void vakulov::print(const Shape* const shapes[], const std::size_t count)
 
 int main()
 {
-  const vakulov::point_t rect_center{1.0, 1.0};
-  const double rect_width = 4.0;
-  const double rect_height = 2.0;
-  vakulov::Rectangle rect(rect_center, rect_width, rect_height);
-
-  const vakulov::point_t diamond_center{-3.0, 2.0};
-  const double horizontal_diagonal = 6.0;
-  const double vertical_diagonal = 4.0;
-  vakulov::Diamond diamond(diamond_center, horizontal_diagonal, vertical_diagonal);
-
-  const vakulov::point_t outer_center{4.0, -2.0};
-  const vakulov::point_t inner_center{5.0, -2.0};
-  const double outer_radius = 3.0;
-  const double inner_radius = 1.0;
-  vakulov::Rubber rubber(outer_center, outer_radius, inner_center, inner_radius);
-
   const std::size_t count = 3;
-  vakulov::Shape* const shapes[count]{&rect, &diamond, &rubber};
-
-  std::cout << "before\n";
-  vakulov::print(shapes, count);
-
-  const int input_error = 1;
-  vakulov::point_t pivot{};
-  double mult = 0.0;
-  if (!vakulov::read(pivot, mult))
+  vakulov::Shape* shapes[count]{};
+  int result = 0;
+  try
   {
-    std::cerr << "inv input\n";
-    return input_error;
+    const vakulov::point_t rect_center{1.0, 1.0};
+    const double rect_width = 4.0;
+    const double rect_height = 2.0;
+    shapes[0] = new vakulov::Rectangle(rect_center, rect_width, rect_height);
+
+    const vakulov::point_t diamond_center{-3.0, 2.0};
+    const double horizontal_diagonal = 6.0;
+    const double vertical_diagonal = 4.0;
+    shapes[1] = new vakulov::Diamond(diamond_center, horizontal_diagonal, vertical_diagonal);
+
+    const vakulov::point_t outer_center{4.0, -2.0};
+    const vakulov::point_t inner_center{5.0, -2.0};
+    const double outer_radius = 3.0;
+    const double inner_radius = 1.0;
+    shapes[2] = new vakulov::Rubber(outer_center, outer_radius, inner_center, inner_radius);
+
+    std::cout << "before\n";
+    vakulov::print(shapes, count);
+
+    vakulov::point_t pivot{};
+    double mult = 0.0;
+    if (vakulov::read(pivot, mult))
+    {
+      vakulov::scale(shapes, count, pivot, mult);
+      std::cout << "after\n";
+      vakulov::print(shapes, count);
+    }
+    else
+    {
+      std::cerr << "inv input\n";
+      result = 1;
+    }
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << e.what() << '\n';
+    result = 1;
   }
 
-  vakulov::scale(shapes, count, pivot, mult);
-  std::cout << "after\n";
-  vakulov::print(shapes, count);
+  for (const vakulov::Shape* const shape : shapes)
+  {
+    delete shape;
+  }
 
-  return 0;
+  return result;
 }
