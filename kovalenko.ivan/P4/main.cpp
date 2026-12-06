@@ -89,7 +89,7 @@ int main()
 {
   try {
     const std::unique_ptr< char[] > line = kovalenko::readLine(std::cin);
-    if (std::cin.bad()) {
+    if (std::cin.bad() || (std::cin.eof() && (line[0] == '\0'))) {
       std::cerr << "Error: cannot read input\n";
       return kovalenko::input_error_code;
     }
