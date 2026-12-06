@@ -69,4 +69,9 @@ namespace zhukovskaya
     b_.y = center.y + ((b_.y - center.y) * ratio);
     c_.y = center.y + ((c_.y - center.y) * ratio);
   }
+
+  Shape* Triangle::copy() const
+  {
+    return new Triangle(*this);
+  }
 }

@@ -1,6 +1,7 @@
 #include "ellipse.hpp"
 #include <iostream>
 #include <stdexcept>
+#include <new>
 namespace zhukovskaya
 {
   Ellipse::Ellipse(double rx, double ry, const point_t &cent):
@@ -40,5 +41,10 @@ namespace zhukovskaya
   {
     rx_ *= ratio;
     ry_ *= ratio;
+  }
+
+  Shape* Ellipse::copy() const
+  {
+    return new Ellipse(*this);
   }
 }

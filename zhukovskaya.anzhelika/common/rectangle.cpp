@@ -1,6 +1,7 @@
 #include "rectangle.hpp"
 #include <iostream>
 #include <stdexcept>
+#include <new>
 namespace zhukovskaya
 {
   Rectangle::Rectangle(double width, double height, const point_t &center):
@@ -36,5 +37,10 @@ namespace zhukovskaya
   {
     rect_.width *= ratio;
     rect_.height *= ratio;
+  }
+
+  Shape* Rectangle::copy() const
+  {
+    return new Rectangle(*this);
   }
 }
