@@ -37,3 +37,8 @@ void andreikovets::Square::scaleShape(double factor)
 {
   size_ *= factor;
 }
+
+andreikovets::Shape* andreikovets::Square::copy() const
+{
+  return new Square(*this);
+}

@@ -20,6 +20,7 @@ namespace andreikovets
     rectangle_t getFrameRect() const override;
     void move(double add_x, double add_y) override;
     void move(const point_t& new_pos) override;
+    Shape* copy() const override;
 
   protected:
     void scaleShape(double factor) override;

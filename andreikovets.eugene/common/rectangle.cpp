@@ -39,3 +39,8 @@ void andreikovets::Rectangle::scaleShape(double factor)
   width_ *= factor;
   height_ *= factor;
 }
+
+andreikovets::Shape* andreikovets::Rectangle::copy() const
+{
+  return new Rectangle(*this);
+}

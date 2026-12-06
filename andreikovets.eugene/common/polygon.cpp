@@ -156,3 +156,8 @@ void andreikovets::Polygon::scaleShape(double factor)
     vertex_[i].y = pos.y + (vertex_[i].y - pos.y) * factor;
   }
 }
+
+andreikovets::Shape* andreikovets::Polygon::copy() const
+{
+  return new Polygon(*this);
+}

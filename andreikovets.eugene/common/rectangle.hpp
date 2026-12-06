@@ -1,24 +1,26 @@
-#ifndef SQUARE_HPP
-#define SQUARE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace andreikovets
 {
-  class Square: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Square(double size, const point_t& pos);
+    Rectangle(double width, double height, const point_t& pos);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& new_pos) override;
     void move(double add_x, double add_y) override;
+    Shape* copy() const override;
 
   protected:
     void scaleShape(double factor) override;
 
   private:
-    double size_;
+    double width_;
+    double height_;
     point_t pos_;
   };
 }
