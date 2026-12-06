@@ -16,6 +16,6 @@ public:
 protected:
   virtual void scaleShape(double factor) = 0;
 };
-}
+} // namespace bugaev
 
 #endif
