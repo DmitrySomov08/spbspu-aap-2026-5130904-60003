@@ -18,7 +18,6 @@ namespace zhukovskaya
     Shape* copy() const override;
   protected:
     void scaleUnsafely(double ratio) override;
-    
   };
 }
 #endif
