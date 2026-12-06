@@ -1,23 +1,24 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace bugaev {
-const double half = 0.5;
-
-struct point_t
-
+namespace bugaev
 {
-  double x;
-  double y;
-};
+  const double half = 0.5;
 
-struct rectangle_t
+  struct point_t
 
-{
-  double width;
-  double height;
-  point_t pos;
-};
-} // namespace bugaev
+  {
+    double x;
+    double y;
+  };
+
+  struct rectangle_t
+
+  {
+    double width;
+    double height;
+    point_t pos;
+  };
+}
 
 #endif
