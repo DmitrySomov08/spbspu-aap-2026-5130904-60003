@@ -88,7 +88,7 @@ static void deleteShapes(Shape **shapes, std::size_t count) {
     delete shapes[i];
   }
 }
-}
+} // namespace bugaev
 
 int main() {
   bugaev::Shape *shapes[bugaev::shapes_count] = {};
