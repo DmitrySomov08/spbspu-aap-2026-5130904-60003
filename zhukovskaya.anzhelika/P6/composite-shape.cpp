@@ -62,7 +62,7 @@ namespace zhukovskaya
       return *this;
     }
     CompositeShape temp(other);
-
+    return *this;
   }
 
   CompositeShape& CompositeShape::operator=(CompositeShape &&other) noexcept
@@ -79,6 +79,7 @@ namespace zhukovskaya
 
     other.shapes = nullptr;
     other.cnt = 0;
+    return *this;
   }
 
   void CompositeShape::append(Shape* shape)
