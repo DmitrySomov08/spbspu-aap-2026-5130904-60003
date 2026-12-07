@@ -14,6 +14,7 @@ namespace andreikovets
     virtual void move(const point_t& new_pos) = 0;
     virtual void move(double add_x, double add_y) = 0;
     void scale(double factor);
+    virtual Shape* copy() const = 0;
 
   protected:
     virtual void scaleShape(double factor) = 0;
