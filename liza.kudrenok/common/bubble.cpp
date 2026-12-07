@@ -60,4 +60,8 @@ namespace kudrenok
     cpos_.x = pos_.x + (cpos_.x - pos_.x) * k;
     cpos_.y = pos_.y + (cpos_.y - pos_.y) * k;
   }
+  Shape* Bubble::clone() const
+  {
+    return new Bubble(*this);
+  }
 }
