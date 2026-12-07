@@ -146,4 +146,9 @@ namespace khaustov
       points_[i].y = center.y + (points_[i].y - center.y) * factor;
     }
   }
+
+  Shape* Concave::clone() const
+  {
+    return new Concave(*this);
+  }
 }

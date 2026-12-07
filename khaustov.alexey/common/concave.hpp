@@ -21,6 +21,8 @@ namespace khaustov
     void move(double dx, double dy) override;
     void scale(double factor) override;
 
+    Shape* clone() const override;
+
   private:
     static const size_t pointsCount = 4;
     point_t points_[pointsCount];

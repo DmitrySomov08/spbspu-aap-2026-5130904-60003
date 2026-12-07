@@ -50,4 +50,9 @@ namespace khaustov
     width_ *= factor;
     height_ *= factor;
   }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }
