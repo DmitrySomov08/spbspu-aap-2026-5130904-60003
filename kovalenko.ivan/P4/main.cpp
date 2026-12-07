@@ -1,7 +1,6 @@
 #include <cstddef>
 #include <cstring>
 #include <iostream>
-#include <memory>
 #include <new>
 
 namespace kovalenko {
@@ -10,6 +9,7 @@ namespace kovalenko {
 
   const std::size_t symbols_count = 256;
   const std::size_t top_count = 3;
+  const std::size_t start_capacity = 16;
 
   static char* copyCommonSymbols(char* result, const char* first, const char* second)
   {
@@ -65,45 +65,62 @@ namespace kovalenko {
     return result;
   }
 
-  static std::unique_ptr< char[] > readLine(std::istream& input)
+  static char* readLine(std::istream& input)
   {
+    std::size_t capacity = start_capacity;
+    char* line = new char[capacity];
     std::size_t length = 0;
-    std::unique_ptr< char[] > line(new char[length + 1]);
-    line[0] = '\0';
     char symbol = '\0';
     while (input.get(symbol) && (symbol != '\n')) {
-      std::unique_ptr< char[] > new_line(new char[length + 2]);
-      for (std::size_t i = 0; i < length; ++i) {
-        new_line[i] = line[i];
+      if ((length + 1) == capacity) {
+        capacity *= 2;
+        char* new_line = nullptr;
+        try {
+          new_line = new char[capacity];
+        } catch (const std::bad_alloc&) {
+          delete[] line;
+          throw;
+        }
+        for (std::size_t i = 0; i < length; ++i) {
+          new_line[i] = line[i];
+        }
+        delete[] line;
+        line = new_line;
       }
-      new_line[length] = symbol;
-      new_line[length + 1] = '\0';
-      line = std::move(new_line);
+      line[length] = symbol;
       ++length;
     }
+    line[length] = '\0';
     return line;
   }
 }
 
 int main()
 {
+  char* line = nullptr;
+  char* common = nullptr;
   try {
-    const std::unique_ptr< char[] > line = kovalenko::readLine(std::cin);
+    line = kovalenko::readLine(std::cin);
     if (std::cin.bad() || (std::cin.eof() && (line[0] == '\0'))) {
       std::cerr << "Error: cannot read input\n";
+      delete[] line;
       return kovalenko::input_error_code;
     }
 
-    const std::unique_ptr< char[] > common(new char[std::strlen(line.get()) + 1]);
-    kovalenko::copyCommonSymbols(common.get(), line.get(), "abc ef");
-    std::cout << common.get() << "\n";
+    common = new char[std::strlen(line) + 1];
+    kovalenko::copyCommonSymbols(common, line, "abc ef");
+    std::cout << common << "\n";
 
     char top[kovalenko::top_count + 1] = {};
-    kovalenko::copyTopFrequentSymbols(top, line.get());
+    kovalenko::copyTopFrequentSymbols(top, line);
     std::cout << top << "\n";
   } catch (const std::bad_alloc&) {
     std::cerr << "Error: not enough memory\n";
+    delete[] common;
+    delete[] line;
     return kovalenko::memory_error_code;
   }
+  delete[] common;
+  delete[] line;
   return 0;
 }
