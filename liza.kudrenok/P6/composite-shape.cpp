@@ -196,7 +196,7 @@ namespace kudrenok
       return;
     }
 
-    Shape** new_shapes = new Shape*[size_ - one];
+    Shape** const new_shapes = new Shape*[size_ - one];
     for (size_t i = 0; i < index; ++i)
     {
       new_shapes[i] = shapes_[i];
