@@ -233,7 +233,7 @@ void andreikovets::MultiShape::dropLast()
   remove(count_ - 1);
 }
 
-void andreikovets::MultiShape::clear()
+void andreikovets::MultiShape::clear() noexcept
 {
   for (size_t i = 0; i < count_; ++i)
   {
@@ -244,12 +244,12 @@ void andreikovets::MultiShape::clear()
   count_ = 0;
 }
 
-size_t andreikovets::MultiShape::size() const
+size_t andreikovets::MultiShape::size() const noexcept
 {
   return count_;
 }
 
-bool andreikovets::MultiShape::empty() const
+bool andreikovets::MultiShape::empty() const noexcept
 {
   return count_ == 0;
 }

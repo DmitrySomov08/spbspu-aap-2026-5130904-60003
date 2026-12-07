@@ -30,9 +30,9 @@ namespace andreikovets
     void remove(size_t index);
     void dropFirst();
     void dropLast();
-    void clear();
-    size_t size() const;
-    bool empty() const;
+    void clear() noexcept;
+    size_t size() const noexcept;
+    bool empty() const noexcept;
 
   private:
     Shape** shapes_;
