@@ -78,6 +78,10 @@ namespace venediktov
   }
   void isoScale(Shape& fig, const point_t& pos, double factor)
   {
+    if (factor <= 0.0)
+    {
+      throw std::invalid_argument("Factor must be positive");
+    }
     const point_t old_pos = fig.getFrameRect().pos;
     fig.move(pos);
     const point_t new_pos = fig.getFrameRect().pos;
