@@ -18,7 +18,7 @@ double kovalenko::Square::getArea() const
 
 kovalenko::rectangle_t kovalenko::Square::getFrameRect() const
 {
-  return { side_, side_, pos_ };
+  return {side_, side_, pos_};
 }
 
 void kovalenko::Square::move(const point_t& new_pos)

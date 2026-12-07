@@ -25,7 +25,7 @@ double kovalenko::Diamond::getArea() const
 
 kovalenko::rectangle_t kovalenko::Diamond::getFrameRect() const
 {
-  return { horizontal_diagonal_, vertical_diagonal_, pos_ };
+  return {horizontal_diagonal_, vertical_diagonal_, pos_};
 }
 
 void kovalenko::Diamond::move(const point_t& new_pos)

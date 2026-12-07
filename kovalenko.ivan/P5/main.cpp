@@ -38,7 +38,7 @@ namespace kovalenko {
     }
     const double width = right - left;
     const double height = top - bottom;
-    return { width, height, { left + (width * half), bottom + (height * half) } };
+    return {width, height, {left + (width * half), bottom + (height * half)}};
   }
 
   static void printShapes(const Shape* const* shapes, const char* const* names, std::size_t count)
@@ -71,16 +71,28 @@ namespace kovalenko {
 int main()
 {
   try {
-    kovalenko::Rectangle rectangle({ -3.0, 2.0 }, 4.0, 2.0);
-    kovalenko::Square square({ 2.0, 2.0 }, 3.0);
-    kovalenko::Diamond diamond({ 0.0, -3.0 }, 6.0, 4.0);
-    kovalenko::Shape* shapes[kovalenko::shapes_count] = { &rectangle, &square, &diamond };
-    const char* names[kovalenko::shapes_count] = { "Rectangle", "Square", "Diamond" };
+    const double rectangle_x = -3.0;
+    const double rectangle_y = 2.0;
+    const double rectangle_width = 4.0;
+    const double rectangle_height = 2.0;
+    const double square_x = 2.0;
+    const double square_y = 2.0;
+    const double square_side = 3.0;
+    const double diamond_x = 0.0;
+    const double diamond_y = -3.0;
+    const double diamond_horizontal = 6.0;
+    const double diamond_vertical = 4.0;
+
+    kovalenko::Rectangle rectangle({rectangle_x, rectangle_y}, rectangle_width, rectangle_height);
+    kovalenko::Square square({square_x, square_y}, square_side);
+    kovalenko::Diamond diamond({diamond_x, diamond_y}, diamond_horizontal, diamond_vertical);
+    kovalenko::Shape* shapes[kovalenko::shapes_count] = {&rectangle, &square, &diamond};
+    const char* names[kovalenko::shapes_count] = {"Rectangle", "Square", "Diamond"};
 
     std::cout << "Before scaling:\n";
     kovalenko::printShapes(shapes, names, kovalenko::shapes_count);
 
-    kovalenko::point_t scale_center = { 0.0, 0.0 };
+    kovalenko::point_t scale_center = {0.0, 0.0};
     double factor = 0.0;
     if (!(std::cin >> scale_center.x >> scale_center.y >> factor)) {
       std::cerr << "Error: invalid scaling parameters\n";
