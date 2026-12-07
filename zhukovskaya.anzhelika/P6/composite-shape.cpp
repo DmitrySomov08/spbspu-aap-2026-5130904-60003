@@ -60,10 +60,10 @@ namespace zhukovskaya
       return *this;
     }
     CompositeShape temp(other);
-    Shape** temp_sh = shapes_;
+    Shape** const temp_sh = shapes_;
     shapes_ = temp.shapes_;
     temp.shapes_ = temp_sh;
-    size_t temp_cnt = cnt_;
+    const size_t temp_cnt = cnt_;
     cnt_ = temp.cnt_;
     temp.cnt_ = temp_cnt;
     return *this;
