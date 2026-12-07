@@ -23,6 +23,11 @@ vakulov::Rubber::Rubber(
   }
 }
 
+vakulov::Shape* vakulov::Rubber::clone() const
+{
+  return new Rubber(*this);
+}
+
 double vakulov::Rubber::getArea() const
 {
   const double pi = 3.1415;
