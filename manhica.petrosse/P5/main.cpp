@@ -159,17 +159,19 @@ int main()
 {
   using namespace manhica;
 
+  std::array< Shape *, 4 > shapes = {nullptr, nullptr, nullptr, nullptr};
+
+  int result = 0;
+
   try
   {
-    Rectangle rectangle1(RECTANGLE_ONE_WIDTH, RECTANGLE_ONE_HEIGHT, {0.0, 0.0});
+    shapes[0] = new Rectangle(RECTANGLE_ONE_WIDTH, RECTANGLE_ONE_HEIGHT, {0.0, 0.0});
 
-    Rectangle rectangle2(RECTANGLE_TWO_WIDTH, RECTANGLE_TWO_HEIGHT, {RECTANGLE_TWO_X, RECTANGLE_TWO_Y});
+    shapes[1] = new Rectangle(RECTANGLE_TWO_WIDTH, RECTANGLE_TWO_HEIGHT, {RECTANGLE_TWO_X, RECTANGLE_TWO_Y});
 
-    Triangle triangle({TRIANGLE_LEFT_X, 0.0}, {0.0, TRIANGLE_TOP_Y}, {TRIANGLE_RIGHT_X, 0.0});
+    shapes[2] = new Triangle({TRIANGLE_LEFT_X, 0.0}, {0.0, TRIANGLE_TOP_Y}, {TRIANGLE_RIGHT_X, 0.0});
 
-    Ellipse ellipse({ELLIPSE_CENTER_X, ELLIPSE_CENTER_Y}, ELLIPSE_RADIUS_X, ELLIPSE_RADIUS_Y);
-
-    std::array< Shape *, 4 > shapes = {&rectangle1, &rectangle2, &triangle, &ellipse};
+    shapes[3] = new Ellipse({ELLIPSE_CENTER_X, ELLIPSE_CENTER_Y}, ELLIPSE_RADIUS_X, ELLIPSE_RADIUS_Y);
 
     std::cout << std::fixed << std::setprecision(2);
 
@@ -185,27 +187,35 @@ int main()
         || !std::isfinite(scaling_point.y))
     {
       std::cerr << "Error: invalid point coordinates\n";
-      return 1;
+      result = 1;
     }
-
-    std::cout << "Enter scaling factor: ";
-
-    if (!(std::cin >> scaling_factor) || !std::isfinite(scaling_factor) || scaling_factor <= 0.0)
+    else
     {
-      std::cerr << "Error: scaling factor must be positive and finite\n";
-      return 1;
+      std::cout << "Enter scaling factor: ";
+
+      if (!(std::cin >> scaling_factor) || !std::isfinite(scaling_factor) || scaling_factor <= 0.0)
+      {
+        std::cerr << "Error: scaling factor must be positive and finite\n";
+        result = 1;
+      }
+      else
+      {
+        scaleShapes(shapes.data(), shapes.size(), scaling_point, scaling_factor);
+
+        std::cout << "\n=== AFTER SCALING ===\n";
+        printShapes(shapes.data(), shapes.size());
+      }
     }
-
-    scaleShapes(shapes.data(), shapes.size(), scaling_point, scaling_factor);
-
-    std::cout << "\n=== AFTER SCALING ===\n";
-    printShapes(shapes.data(), shapes.size());
   }
   catch (const std::exception &error)
   {
     std::cerr << "Error: " << error.what() << '\n';
-    return 1;
+    result = 1;
   }
 
-  return 0;
+  for (const Shape *const shape : shapes)
+  {
+    delete shape;
+  }
+  return result;
 }
