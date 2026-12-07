@@ -14,6 +14,7 @@ int main()
   khaustov::Shape* rectangle = nullptr;
   khaustov::Shape* concave = nullptr;
   khaustov::Shape* ellipse = nullptr;
+  int result = 0;
 
   try
   {
@@ -74,17 +75,17 @@ int main()
   catch (const std::invalid_argument& e)
   {
     std::cerr << "Error: " << e.what() << "\n";
-    return 1;
+    result = 1;
   }
   catch (const std::exception& e)
   {
     std::cerr << "Error: " << e.what() << "\n";
-    return 2;
+    result = 2;
   }
 
   delete rectangle;
   delete concave;
   delete ellipse;
 
-  return 0;
+  return result;
 }
