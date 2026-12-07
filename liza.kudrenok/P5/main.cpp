@@ -4,7 +4,6 @@
 #include "../common/xquare.hpp"
 #include "../common/bubble.hpp"
 
-
 namespace kudrenok
 {
   const int success_code = 0;
