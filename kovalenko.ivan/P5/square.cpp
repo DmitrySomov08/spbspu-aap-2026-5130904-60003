@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-kovalenko::Square::Square(const point_t& center, double side) :
+kovalenko::Square::Square(const point_t& center, double side):
   pos_(center),
   side_(side)
 {

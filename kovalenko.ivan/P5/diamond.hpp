@@ -4,7 +4,7 @@
 #include "shape.hpp"
 
 namespace kovalenko {
-  class Diamond : public Shape {
+  class Diamond: public Shape {
   public:
     Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal);
 

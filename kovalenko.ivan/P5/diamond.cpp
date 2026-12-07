@@ -8,7 +8,7 @@ namespace kovalenko {
   }
 }
 
-kovalenko::Diamond::Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal) :
+kovalenko::Diamond::Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal):
   pos_(center),
   horizontal_diagonal_(horizontal_diagonal),
   vertical_diagonal_(vertical_diagonal)

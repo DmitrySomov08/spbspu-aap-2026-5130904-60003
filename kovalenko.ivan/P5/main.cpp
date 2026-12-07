@@ -38,7 +38,7 @@ namespace kovalenko {
     }
     const double width = right - left;
     const double height = top - bottom;
-    return { width, height,{ left + (width * half), bottom + (height * half) } };
+    return { width, height, { left + (width * half), bottom + (height * half) } };
   }
 
   static void printShapes(const Shape* const* shapes, const char* const* names, std::size_t count)
@@ -90,12 +90,10 @@ int main()
 
     std::cout << "After scaling:\n";
     kovalenko::printShapes(shapes, names, kovalenko::shapes_count);
-  }
-  catch (const std::invalid_argument& error) {
+  } catch (const std::invalid_argument& error) {
     std::cerr << "Error: " << error.what() << "\n";
     return kovalenko::input_error_code;
-  }
-  catch (const std::exception& error) {
+  } catch (const std::exception& error) {
     std::cerr << "Error: " << error.what() << "\n";
     return kovalenko::internal_error_code;
   }
