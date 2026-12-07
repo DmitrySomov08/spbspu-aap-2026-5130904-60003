@@ -14,6 +14,7 @@ namespace kudrenok
     void move(const point_t& pos) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
 
   private:
     point_t cpos_;
