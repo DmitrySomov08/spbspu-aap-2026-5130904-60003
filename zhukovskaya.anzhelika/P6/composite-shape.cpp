@@ -1,11 +1,9 @@
 #include "composite-shape.hpp"
-#include <new>
 #include <cstddef>
 #include <stdexcept>
-#include <iostream>
 namespace zhukovskaya
 {
-  void CompositeShape::clear()
+  void CompositeShape::clear() noexcept
   {
     for (size_t i = 0; i < cnt_; ++i)
     {
@@ -34,7 +32,7 @@ namespace zhukovskaya
   {
     try
     {
-      for (size_t i = 0; i < cnt_; ++i)
+      for (size_t i = 0; i < other.cnt_; ++i)
       {
         shapes_[i] = other.shapes_[i]->copy();
         cnt_++;
@@ -42,8 +40,8 @@ namespace zhukovskaya
     }
     catch (...)
     {
-      CompositeShape::~CompositeShape();
-      return;
+      clear();
+      throw;
     }
   }
 
@@ -61,7 +59,13 @@ namespace zhukovskaya
     {
       return *this;
     }
-    const CompositeShape temp(other);
+    CompositeShape temp(other);
+    Shape** temp_sh = shapes_;
+    shapes_ = temp.shapes_;
+    temp.shapes_ = temp_sh;
+    size_t temp_cnt = cnt_;
+    cnt_ = temp.cnt_;
+    temp.cnt_ = temp_cnt;
     return *this;
   }
 
@@ -71,10 +75,8 @@ namespace zhukovskaya
     {
       return *this;
     }
-    for (size_t i = 0; i < cnt_; ++i)
-    {
-      clear();
-    }
+    clear();
+
     shapes_ = other.shapes_;
     cnt_ = other.cnt_;
 
@@ -124,7 +126,7 @@ namespace zhukovskaya
     {
       throw std::invalid_argument("the shape is nullptr");
     }
-    if (ind >= cnt_)
+    if (ind > cnt_)
     {
       throw std::out_of_range("the index is out of range of array, must be < cnt_");
     }
@@ -134,7 +136,7 @@ namespace zhukovskaya
       new_arr[i] = shapes_[i];
     }
     new_arr[ind] = shape;
-    for (size_t i = ind + 1; i < cnt_; ++i)
+    for (size_t i = ind; i < cnt_; ++i)
     {
       new_arr[i + 1] = shapes_[i];
     }
@@ -145,16 +147,13 @@ namespace zhukovskaya
 
   void CompositeShape::remove(size_t ind)
   {
-    if (ind > cnt_)
+    if (ind >= cnt_)
     {
       throw std::out_of_range("the index is out of range of array, must be < cnt_");
     }
-    delete shapes_[ind];
     if (cnt_ == 1)
     {
-      delete[] shapes_;
-      cnt_ = 0;
-      shapes_ = nullptr;
+      clear();
       return;
     }
 
@@ -167,6 +166,7 @@ namespace zhukovskaya
     {
       new_arr[i - 1] = shapes_[i];
     }
+    delete shapes_[ind];
     delete[] shapes_;
     shapes_ = new_arr;
     cnt_--;
@@ -180,18 +180,16 @@ namespace zhukovskaya
     }
     if (cnt_ == 1)
     {
-      delete[] shapes_;
-      cnt_ = 0;
-      shapes_ = nullptr;
+      clear();
       return;
     }
-    delete shapes_[0];
 
     Shape** const new_arr = new Shape*[cnt_ - 1];
     for (size_t i = 0; i < cnt_ - 1; ++i)
     {
       new_arr[i] = shapes_[i + 1];
     }
+    delete shapes_[0];
     delete[] shapes_;
     shapes_ = new_arr;
     cnt_--;
@@ -205,6 +203,7 @@ namespace zhukovskaya
     }
     if (cnt_ == 1)
     {
+      delete shapes_[0];
       delete[] shapes_;
       cnt_ = 0;
       shapes_ = nullptr;
@@ -215,6 +214,7 @@ namespace zhukovskaya
     {
       new_arr[i] = shapes_[i];
     }
+    delete shapes_[cnt_ - 1];
     delete[] shapes_;
     shapes_ = new_arr;
     cnt_--;
@@ -253,17 +253,17 @@ namespace zhukovskaya
   {
     if (ind >= cnt_)
     {
-      throw std::out_of_range("the index is out of range if array? must be < cnt_");
+      throw std::out_of_range("the index is out of range if array, must be < cnt_");
     }
     return *shapes_[ind];
   }
 
-  Shape& CompositeShape::at(size_t ind)
+  Shape& CompositeShape::at(size_t ind) noexcept
   {
     return *shapes_[ind];
   }
 
-  const Shape& CompositeShape::at(size_t ind) const
+  const Shape& CompositeShape::at(size_t ind) const noexcept
   {
     return *shapes_[ind];
   }

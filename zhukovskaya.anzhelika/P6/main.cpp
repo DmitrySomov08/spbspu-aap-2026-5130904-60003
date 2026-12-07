@@ -79,6 +79,19 @@ namespace zhukovskaya
     std::cout << ", height = " << total_frame.height;
     std::cout << ", center = (" << total_frame.pos.x << ", " << total_frame.pos.y << ")\n";
   }
+
+  void appendSafe(CompositeShape& comp, Shape* shape)
+  {
+    try
+    {
+      comp.append(shape);
+    }
+    catch (...)
+    {
+      delete shape;
+      throw;
+    }
+  }
 }
 
 int main()
@@ -98,9 +111,9 @@ int main()
     const zhukovskaya::point_t triangle_c = {0.0, 1.0};
 
     zhukovskaya::CompositeShape comp;
-    comp.append(new zhukovskaya::Rectangle(r_width, r_height, r_pos));
-    comp.append(new zhukovskaya::Ellipse(ell_rx, ell_ry, ell_pos));
-    comp.append(new zhukovskaya::Triangle(triangle_a, triangle_b, triangle_c));
+    zhukovskaya::appendSafe(comp, new zhukovskaya::Rectangle(r_width, r_height, r_pos));
+    zhukovskaya::appendSafe(comp, new zhukovskaya::Ellipse(ell_rx, ell_ry, ell_pos));
+    zhukovskaya::appendSafe(comp, new zhukovskaya::Triangle(triangle_a, triangle_b, triangle_c));
 
     zhukovskaya::printInfo(comp);
 
@@ -125,8 +138,7 @@ int main()
     }
     zhukovskaya::printInfo(comp);
   }
-
-  catch (std::exception& e)
+  catch (const std::exception& e)
   {
     std::cerr << e.what();
     return 2;

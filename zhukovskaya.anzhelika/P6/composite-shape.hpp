@@ -25,7 +25,7 @@ namespace zhukovskaya
     void remove(size_t ind);
     void dropFirst();
     void dropLast();
-    void clear();
+    void clear() noexcept;
 
     Shape& last();
     const Shape& last() const;
@@ -33,8 +33,8 @@ namespace zhukovskaya
     const Shape& first() const;
     Shape& get(size_t ind);
     const Shape& get(size_t ind) const;
-    Shape& at(size_t ind);
-    const Shape& at(size_t ind) const;
+    Shape& at(size_t ind) noexcept;
+    const Shape& at(size_t ind) const noexcept;
 
     size_t size() const noexcept;
     bool empty() const noexcept;
