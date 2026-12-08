@@ -27,15 +27,15 @@ namespace vakulov
     const Shape& last() const;
     Shape& at(std::size_t index);
     const Shape& at(std::size_t index) const;
-    Shape& get(std::size_t index);
-    const Shape& get(std::size_t index) const;
+    Shape& get(std::size_t index) noexcept;
+    const Shape& get(std::size_t index) const noexcept;
 
     bool remove(std::size_t index);
     bool dropFirst();
     bool dropLast();
-    void clear();
-    std::size_t size() const;
-    bool empty() const;
+    void clear() noexcept;
+    std::size_t size() const noexcept;
+    bool empty() const noexcept;
 
   private:
     Shape** shapes_ = nullptr;
