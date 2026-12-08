@@ -95,20 +95,10 @@ namespace kudrenok
     }
     if (index > size_)
     {
-      delete shape;
       throw std::out_of_range("Index out of range");
     }
 
-    Shape** new_shapes = nullptr;
-    try
-    {
-      new_shapes = new Shape*[size_ + one];
-    }
-    catch (...)
-    {
-      delete shape;
-      throw;
-    }
+    Shape** const new_shapes = new Shape*[size_ + one];
 
     for (size_t i = 0; i < index; ++i)
     {
@@ -135,23 +125,39 @@ namespace kudrenok
     add(0, shape);
   }
 
-  Shape& CompositeShape::first()
+    Shape& CompositeShape::first()
   {
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
     return get(0);
   }
 
   const Shape& CompositeShape::first() const
   {
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
     return get(0);
   }
 
   Shape& CompositeShape::last()
   {
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
     return get(size_ - one);
   }
 
   const Shape& CompositeShape::last() const
   {
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
     return get(size_ - one);
   }
 
@@ -245,7 +251,7 @@ namespace kudrenok
     return size_ == 0;
   }
 
-  double CompositeShape::getArea() const noexcept
+  double CompositeShape::getArea() const
   {
     double total = 0.0;
     for (size_t i = 0; i < size_; ++i)
@@ -255,7 +261,7 @@ namespace kudrenok
     return total;
   }
 
-  rectangle_t CompositeShape::getFrameRect() const noexcept
+  rectangle_t CompositeShape::getFrameRect() const
   {
     if (empty())
     {
