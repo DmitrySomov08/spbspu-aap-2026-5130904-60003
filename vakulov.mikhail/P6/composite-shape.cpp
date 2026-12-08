@@ -141,12 +141,12 @@ const vakulov::Shape& vakulov::CompositeShape::at(const std::size_t index) const
   return get(index);
 }
 
-vakulov::Shape& vakulov::CompositeShape::get(const std::size_t index)
+vakulov::Shape& vakulov::CompositeShape::get(const std::size_t index) noexcept
 {
   return *shapes_[index];
 }
 
-const vakulov::Shape& vakulov::CompositeShape::get(const std::size_t index) const
+const vakulov::Shape& vakulov::CompositeShape::get(const std::size_t index) const noexcept
 {
   return *shapes_[index];
 }
@@ -177,7 +177,7 @@ bool vakulov::CompositeShape::dropLast()
   return !empty() && remove(size_ - 1);
 }
 
-void vakulov::CompositeShape::clear()
+void vakulov::CompositeShape::clear() noexcept
 {
   for (std::size_t i = 0; i < size_; i++)
   {
@@ -188,12 +188,12 @@ void vakulov::CompositeShape::clear()
   size_ = 0;
 }
 
-std::size_t vakulov::CompositeShape::size() const
+std::size_t vakulov::CompositeShape::size() const noexcept
 {
   return size_;
 }
 
-bool vakulov::CompositeShape::empty() const
+bool vakulov::CompositeShape::empty() const noexcept
 {
   return size_ == 0;
 }
