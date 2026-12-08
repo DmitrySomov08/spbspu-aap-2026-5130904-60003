@@ -39,8 +39,8 @@ namespace kudrenok
     size_t size() const noexcept;
     bool empty() const noexcept;
 
-    double getArea() const noexcept;
-    rectangle_t getFrameRect() const noexcept;
+    double getArea() const;
+    rectangle_t getFrameRect() const;
     void move(const point_t& pos) noexcept;
     void move(double dx, double dy) noexcept;
     void scale(double k);
