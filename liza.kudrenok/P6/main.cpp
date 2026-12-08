@@ -10,6 +10,19 @@ namespace kudrenok
   const int success_code = 0;
   const int error_code = 1;
   const size_t one = 1;
+  const size_t shapes_count = 3;
+
+  void deleteShapes(Shape* const* shapes, size_t count) noexcept
+  {
+    if (!shapes)
+    {
+      return;
+    }
+    for (size_t i = 0; i < count; ++i)
+    {
+      delete shapes[i];
+    }
+  }
 
   void scaleComposite(CompositeShape& comp, const point_t& pos, double k)
   {
@@ -62,24 +75,19 @@ int main()
   const double bub_rad = 5.0;
   const kudrenok::point_t bub_pos = {1.0, 2.0};
 
-  kudrenok::Shape* rect = nullptr;
-  kudrenok::Shape* xq = nullptr;
-  kudrenok::Shape* bub = nullptr;
+  kudrenok::Shape* raw_shapes[kudrenok::shapes_count] = {nullptr, nullptr, nullptr};
 
   try
   {
+    raw_shapes[0] = new kudrenok::Rectangle(rect_w, rect_h, rect_pos);
+    raw_shapes[one] = new kudrenok::Xquare(xq_side, xq_pos);
+    raw_shapes[one + one] = new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos);
+
     kudrenok::CompositeShape comp;
-    rect = new kudrenok::Rectangle(rect_w, rect_h, rect_pos);
-    comp.append(rect);
-    rect = nullptr;
-
-    xq = new kudrenok::Xquare(xq_side, xq_pos);
-    comp.append(xq);
-    xq = nullptr;
-
-    bub = new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos);
-    comp.append(bub);
-    bub = nullptr;
+    for (size_t i = 0; i < kudrenok::shapes_count; ++i)
+    {
+      comp.append(raw_shapes[i]);
+    }
 
     kudrenok::printComposite(comp);
 
@@ -88,6 +96,7 @@ int main()
     if (!(std::cin >> pos.x >> pos.y >> k) || k <= 0.0)
     {
       std::cerr << "Error: invalid input\n";
+      kudrenok::deleteShapes(raw_shapes, kudrenok::shapes_count);
       return kudrenok::error_code;
     }
 
@@ -96,12 +105,12 @@ int main()
   }
   catch (const std::exception& e)
   {
-    delete rect;
-    delete xq;
-    delete bub;
+    kudrenok::deleteShapes(raw_shapes, kudrenok::shapes_count);
     std::cerr << "Error: " << e.what() << "\n";
     return kudrenok::error_code;
   }
+
+  kudrenok::deleteShapes(raw_shapes, kudrenok::shapes_count);
   return kudrenok::success_code;
 }
 
