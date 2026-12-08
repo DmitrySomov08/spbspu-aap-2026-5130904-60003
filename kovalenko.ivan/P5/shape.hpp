@@ -14,7 +14,7 @@ namespace kovalenko {
     virtual rectangle_t getFrameRect() const = 0;
     virtual void move(const point_t& new_pos) = 0;
     virtual void move(double dx, double dy) = 0;
-    void scale(double factor) {
+    void scale(double factor){
       if (factor <= 0.0) {
         throw std::invalid_argument("Error: factor must be positive");
       }

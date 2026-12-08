@@ -109,19 +109,15 @@ int main()
       std::cout << "After scaling:\n";
       kovalenko::printShapes(shapes, names, kovalenko::shapes_count);
     }
-
-  }
-  catch (const std::invalid_argument& error) {
+  } catch (const std::invalid_argument& error) {
     std::cerr << "Error: " << error.what() << "\n";
     result = kovalenko::input_error_code;
-  }
-  catch (const std::exception& error) {
+  } catch (const std::exception& error) {
     std::cerr << "Error: " << error.what() << "\n";
     result = kovalenko::internal_error_code;
   }
   for (std::size_t i = 0; i < kovalenko::shapes_count; ++i) {
     delete shapes[i];
   }
-
   return result;
 }
