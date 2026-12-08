@@ -80,7 +80,7 @@ namespace kudrenok
     {
       throw std::out_of_range("Index out of range");
     }
-    if (size_ == std::numeric_limits<size_t>::max())
+    if (size_ == std::numeric_limits< size_t >::max())
     {
       throw std::overflow_error("CompositeShape size overflow");
     }
