@@ -33,11 +33,8 @@ void kovalenko::Rectangle::move(double dx, double dy)
   pos_.y += dy;
 }
 
-void kovalenko::Rectangle::scale(double factor)
+void kovalenko::Rectangle::doScale(double factor)
 {
-  if (factor <= 0.0) {
-    throw std::invalid_argument("Scale factor must be positive");
-  }
   width_ *= factor;
   height_ *= factor;
 }

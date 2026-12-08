@@ -39,11 +39,8 @@ void kovalenko::Diamond::move(double dx, double dy)
   pos_.y += dy;
 }
 
-void kovalenko::Diamond::scale(double factor)
+void kovalenko::Diamond::doScale(double factor)
 {
-  if (factor <= 0.0) {
-    throw std::invalid_argument("Scale factor must be positive");
-  }
   horizontal_diagonal_ *= factor;
   vertical_diagonal_ *= factor;
 }

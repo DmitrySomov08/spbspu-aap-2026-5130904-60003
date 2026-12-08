@@ -32,10 +32,7 @@ void kovalenko::Square::move(double dx, double dy)
   pos_.y += dy;
 }
 
-void kovalenko::Square::scale(double factor)
+void kovalenko::Square::doScale(double factor)
 {
-  if (factor <= 0.0) {
-    throw std::invalid_argument("Scale factor must be positive");
-  }
   side_ *= factor;
 }

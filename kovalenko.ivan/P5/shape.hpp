@@ -3,16 +3,24 @@
 
 #include "base-types.hpp"
 
+#include <stdexcept>
+
 namespace kovalenko {
   class Shape {
   public:
-    virtual ~Shape() = default;
+    ~Shape() = default;
 
     virtual double getArea() const = 0;
     virtual rectangle_t getFrameRect() const = 0;
     virtual void move(const point_t& new_pos) = 0;
     virtual void move(double dx, double dy) = 0;
-    virtual void scale(double factor) = 0;
+    void scale(double factor) {
+      if (factor <= 0.0) {
+        throw std::invalid_argument("Error: factor must be positive");
+      }
+    }
+  private:
+    virtual void doScale(double factor) = 0;
   };
 }
 

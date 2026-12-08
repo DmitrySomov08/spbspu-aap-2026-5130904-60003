@@ -70,44 +70,58 @@ namespace kovalenko {
 
 int main()
 {
+  kovalenko::Shape* shapes[kovalenko::shapes_count] = {nullptr, nullptr, nullptr};
+  const char* names[kovalenko::shapes_count] = {"Rectangle", "Square", "Diamond"};
+  int result = 0;
+
   try {
     const double rectangle_x = -3.0;
     const double rectangle_y = 2.0;
     const double rectangle_width = 4.0;
     const double rectangle_height = 2.0;
+
     const double square_x = 2.0;
     const double square_y = 2.0;
     const double square_side = 3.0;
+
     const double diamond_x = 0.0;
     const double diamond_y = -3.0;
     const double diamond_horizontal = 6.0;
     const double diamond_vertical = 4.0;
 
-    kovalenko::Rectangle rectangle({rectangle_x, rectangle_y}, rectangle_width, rectangle_height);
-    kovalenko::Square square({square_x, square_y}, square_side);
-    kovalenko::Diamond diamond({diamond_x, diamond_y}, diamond_horizontal, diamond_vertical);
-    kovalenko::Shape* shapes[kovalenko::shapes_count] = {&rectangle, &square, &diamond};
-    const char* names[kovalenko::shapes_count] = {"Rectangle", "Square", "Diamond"};
+    shapes[0] = new kovalenko::Rectangle({rectangle_x, rectangle_y}, rectangle_width, rectangle_height);
+    shapes[1] = new kovalenko::Square({square_x, square_y}, square_side);
+    shapes[2] = new kovalenko::Diamond({diamond_x, diamond_y}, diamond_horizontal, diamond_vertical);
 
     std::cout << "Before scaling:\n";
     kovalenko::printShapes(shapes, names, kovalenko::shapes_count);
 
     kovalenko::point_t scale_center = {0.0, 0.0};
     double factor = 0.0;
+
     if (!(std::cin >> scale_center.x >> scale_center.y >> factor)) {
       std::cerr << "Error: invalid scaling parameters\n";
-      return kovalenko::input_error_code;
+      result = kovalenko::input_error_code;
     }
-    kovalenko::scaleShapes(shapes, kovalenko::shapes_count, scale_center, factor);
+    else {
+      kovalenko::scaleShapes(shapes, kovalenko::shapes_count, scale_center, factor);
 
-    std::cout << "After scaling:\n";
-    kovalenko::printShapes(shapes, names, kovalenko::shapes_count);
-  } catch (const std::invalid_argument& error) {
-    std::cerr << "Error: " << error.what() << "\n";
-    return kovalenko::input_error_code;
-  } catch (const std::exception& error) {
-    std::cerr << "Error: " << error.what() << "\n";
-    return kovalenko::internal_error_code;
+      std::cout << "After scaling:\n";
+      kovalenko::printShapes(shapes, names, kovalenko::shapes_count);
+    }
+
   }
-  return 0;
+  catch (const std::invalid_argument& error) {
+    std::cerr << "Error: " << error.what() << "\n";
+    result = kovalenko::input_error_code;
+  }
+  catch (const std::exception& error) {
+    std::cerr << "Error: " << error.what() << "\n";
+    result = kovalenko::internal_error_code;
+  }
+  for (std::size_t i = 0; i < kovalenko::shapes_count; ++i) {
+    delete shapes[i];
+  }
+
+  return result;
 }
