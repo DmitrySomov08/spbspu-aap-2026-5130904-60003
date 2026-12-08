@@ -1,4 +1,5 @@
 #include "composite-shape.hpp"
+#include <limits>
 #include <stdexcept>
 #include <utility>
 
@@ -9,16 +10,8 @@ namespace kudrenok
     const double half = 0.5;
     const size_t one = 1;
 
-    void freeShapes(Shape** shapes, size_t count) noexcept
+    void freeShapes(Shape** shapes) noexcept
     {
-      if (!shapes)
-      {
-        return;
-      }
-      for (size_t i = 0; i < count; ++i)
-      {
-        delete shapes[i];
-      }
       delete[] shapes;
     }
   }
@@ -32,19 +25,9 @@ namespace kudrenok
     size_(other.size_),
     shapes_(other.size_ > 0 ? new Shape*[other.size_]{nullptr} : nullptr)
   {
-    size_t created = 0;
-    try
+    for (size_t i = 0; i < size_; ++i)
     {
-      for (size_t i = 0; i < size_; ++i)
-      {
-        shapes_[i] = other.shapes_[i]->clone();
-        ++created;
-      }
-    }
-    catch (...)
-    {
-      freeShapes(shapes_, created);
-      throw;
+      shapes_[i] = other.shapes_[i];
     }
   }
 
@@ -96,6 +79,10 @@ namespace kudrenok
     if (index > size_)
     {
       throw std::out_of_range("Index out of range");
+    }
+    if (size_ == std::numeric_limits<size_t>::max())
+    {
+      throw std::overflow_error("CompositeShape size overflow");
     }
 
     Shape** const new_shapes = new Shape*[size_ + one];
@@ -212,7 +199,6 @@ namespace kudrenok
       new_shapes[i - one] = shapes_[i];
     }
 
-    delete shapes_[index];
     delete[] shapes_;
     shapes_ = new_shapes;
     --size_;
@@ -236,7 +222,7 @@ namespace kudrenok
 
   void CompositeShape::clear() noexcept
   {
-    freeShapes(shapes_, size_);
+    freeShapes(shapes_);
     shapes_ = nullptr;
     size_ = 0;
   }
@@ -341,4 +327,3 @@ namespace kudrenok
     }
   }
 }
-
