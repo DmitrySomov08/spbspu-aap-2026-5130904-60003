@@ -102,8 +102,7 @@ int main()
     if (!(std::cin >> scale_center.x >> scale_center.y >> factor)) {
       std::cerr << "Error: invalid scaling parameters\n";
       result = kovalenko::input_error_code;
-    }
-    else {
+    } else {
       kovalenko::scaleShapes(shapes, kovalenko::shapes_count, scale_center, factor);
 
       std::cout << "After scaling:\n";
