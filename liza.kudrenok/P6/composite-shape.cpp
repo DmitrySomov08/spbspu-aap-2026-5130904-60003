@@ -124,7 +124,6 @@ namespace kudrenok
   {
     add(0, shape);
   }
-
     Shape& CompositeShape::first()
   {
     if (empty())
