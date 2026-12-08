@@ -80,8 +80,8 @@ int main()
   try
   {
     raw_shapes[0] = new kudrenok::Rectangle(rect_w, rect_h, rect_pos);
-    raw_shapes[one] = new kudrenok::Xquare(xq_side, xq_pos);
-    raw_shapes[one + one] = new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos);
+    raw_shapes[kudrenok::one] = new kudrenok::Xquare(xq_side, xq_pos);
+    raw_shapes[kudrenok::one + kudrenok::one] = new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos);
 
     kudrenok::CompositeShape comp;
     for (size_t i = 0; i < kudrenok::shapes_count; ++i)
