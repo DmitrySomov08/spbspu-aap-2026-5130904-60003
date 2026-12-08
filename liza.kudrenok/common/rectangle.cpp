@@ -42,4 +42,8 @@ namespace kudrenok
     box_.width *= k;
     box_.height *= k;
   }
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }

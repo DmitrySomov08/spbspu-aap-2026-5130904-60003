@@ -45,4 +45,8 @@ namespace kudrenok
     }
     side_ *= k;
   }
+  Shape* Xquare::clone() const
+  {
+    return new Xquare(*this);
+  }
 }

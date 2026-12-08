@@ -1,22 +1,25 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef BUBBLE_HPP
+#define BUBBLE_HPP
 #include "shape.hpp"
 
 namespace kudrenok
 {
-  class Rectangle: public Shape
+  class Bubble: public Shape
   {
   public:
-    Rectangle(double w, double h, const point_t& pos);
+    Bubble(const point_t& cpos, double rad, const point_t& pos);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& pos) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
 
   private:
-    rectangle_t box_;
+    point_t cpos_;
+    double rad_;
+    point_t pos_;
   };
 }
 
