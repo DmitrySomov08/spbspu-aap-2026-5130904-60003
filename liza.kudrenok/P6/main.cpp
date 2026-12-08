@@ -62,12 +62,24 @@ int main()
   const double bub_rad = 5.0;
   const kudrenok::point_t bub_pos = {1.0, 2.0};
 
+  kudrenok::Shape* rect = nullptr;
+  kudrenok::Shape* xq = nullptr;
+  kudrenok::Shape* bub = nullptr;
+
   try
   {
     kudrenok::CompositeShape comp;
-    comp.append(new kudrenok::Rectangle(rect_w, rect_h, rect_pos));
-    comp.append(new kudrenok::Xquare(xq_side, xq_pos));
-    comp.append(new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos));
+    rect = new kudrenok::Rectangle(rect_w, rect_h, rect_pos);
+    comp.append(rect);
+    rect = nullptr;
+
+    xq = new kudrenok::Xquare(xq_side, xq_pos);
+    comp.append(xq);
+    xq = nullptr;
+
+    bub = new kudrenok::Bubble(bub_cpos, bub_rad, bub_pos);
+    comp.append(bub);
+    bub = nullptr;
 
     kudrenok::printComposite(comp);
 
@@ -84,9 +96,10 @@ int main()
   }
   catch (const std::exception& e)
   {
+    delete rect;
+    delete xq;
+    delete bub;
     std::cerr << "Error: " << e.what() << "\n";
     return kudrenok::error_code;
   }
 
-  return kudrenok::success_code;
-}
