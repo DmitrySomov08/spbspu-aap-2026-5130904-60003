@@ -13,6 +13,11 @@ vakulov::Diamond::Diamond(const point_t& center, const double horizontal_diagona
   }
 }
 
+vakulov::Shape* vakulov::Diamond::clone() const
+{
+  return new Diamond(*this);
+}
+
 double vakulov::Diamond::getArea() const
 {
   const double half = 0.5;

@@ -3,9 +3,9 @@
 #include <exception>
 #include <iostream>
 
-#include "diamond.hpp"
-#include "rectangle.hpp"
-#include "rubber.hpp"
+#include "../common/diamond.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/rubber.hpp"
 
 namespace vakulov
 {

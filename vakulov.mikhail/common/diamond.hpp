@@ -1,14 +1,15 @@
-#ifndef RUBBER_HPP
-#define RUBBER_HPP
+#ifndef DIAMOND_HPP
+#define DIAMOND_HPP
 
 #include "shape.hpp"
 
 namespace vakulov
 {
-  class Rubber: public Shape
+  class Diamond: public Shape
   {
   public:
-    Rubber(const point_t& outer_center, double outer_radius, const point_t& inner_center, double inner_radius);
+    Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& pos) override;
@@ -17,10 +18,9 @@ namespace vakulov
   private:
     void scaleShape(double mult) override;
 
-    point_t inner_center_;
-    point_t outer_offset_;
-    double outer_radius_;
-    double inner_radius_;
+    point_t center_;
+    double horizontal_diagonal_;
+    double vertical_diagonal_;
   };
 }
 

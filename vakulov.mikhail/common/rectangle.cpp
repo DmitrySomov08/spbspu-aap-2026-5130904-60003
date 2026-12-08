@@ -13,6 +13,11 @@ vakulov::Rectangle::Rectangle(const point_t& center, const double width, const d
   }
 }
 
+vakulov::Shape* vakulov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double vakulov::Rectangle::getArea() const
 {
   return width_ * height_;
