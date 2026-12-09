@@ -93,3 +93,14 @@ somov::rectangle_t somov::getBigFrameRect(const Shape* const* shapes, std::size_
   const double height = max_y - min_y;
   return {width, height, {min_x + (width * half), min_y + (height * half)}};
 }
+
+void somov::freeStore(Shape** ptrs, size_t k) 
+{
+  for (size_t i = 0; i < k; ++i)
+  {
+    delete ptrs[i];
+  }
+
+  delete[] ptrs;
+  ptrs = nullptr;
+}

@@ -17,6 +17,7 @@ namespace somov
   void printRectangle(const rectangle_t& rect);
   void scaleByDot(Shape& shape, const point_t& dot, double factor);
   rectangle_t getBigFrameRect(const Shape* const* shapes, std::size_t count);
+  void freeStore(Shape**, size_t);
 }
 
 #endif
