@@ -10,7 +10,7 @@ namespace somov
   {
   public:
     Triangle(point_t a, point_t b, point_t c);
-
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &) override;

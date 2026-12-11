@@ -14,6 +14,11 @@ namespace somov
     }
   }
 
+  Shape* Rubber::clone() const
+  {
+    return new Rubber(*this);
+  }
+
   double Rubber::getArea() const
   {
     const double pi = 3.1415;

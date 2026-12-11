@@ -1,5 +1,6 @@
 #include "somov.hpp"
 #include "shape.hpp"
+#include "../P6/complexfig.hpp"
 #include <iostream>
 #include <stdexcept>
 
@@ -94,13 +95,49 @@ somov::rectangle_t somov::getBigFrameRect(const Shape* const* shapes, std::size_
   return {width, height, {min_x + (width * half), min_y + (height * half)}};
 }
 
-void somov::freeStore(Shape** ptrs, size_t k) 
+void somov::scaleShapes(Figure& figure, const point_t& pos, double factor)
 {
-  for (size_t i = 0; i < k; ++i)
+  for (size_t i = 0; i < figure.size(); ++i)
   {
-    delete ptrs[i];
+    Shape& current_shape = figure.at(i);
+    somov::scaleByDot(current_shape, pos, factor);
+  }
+}
+
+void somov::printInformation(const Figure& figure)
+{
+  const std::size_t count = figure.size();
+  if (count == 0)
+  {
+    throw std::invalid_argument("ERROR: No figures!");
   }
 
-  delete[] ptrs;
-  ptrs = nullptr;
+  const Shape** const shapes = new const Shape*[count];
+  try
+  {
+    double all_areas = 0.0;
+
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      shapes[i] = &figure.at(i);
+      const double area = shapes[i]->getArea();
+      all_areas += area;
+
+      std::cout << "Shape " << i + 1 << " area: " << area << "\n";
+      printRectangle(shapes[i]->getFrameRect());
+    }
+
+    std::cout << "All area: " << all_areas << "\n";
+    std::cout << "Common Frame rectangle: ";
+    printRectangle(getBigFrameRect(shapes, count));
+    std::cout << "\n";
+  }
+  catch (...)
+  {
+    delete[] shapes;
+    throw;
+  }
+
+  delete[] shapes;
 }
+

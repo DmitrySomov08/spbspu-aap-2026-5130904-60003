@@ -30,6 +30,11 @@ namespace somov
     }
   }
 
+  Shape* Triangle::clone() const
+  {
+    return new Triangle(*this);
+  }
+
   double Triangle::getArea() const
   {
     const double half = 0.5;
