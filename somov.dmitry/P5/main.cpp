@@ -8,7 +8,6 @@
 #include "../common/somov.hpp"
 #include "../common/triangle.hpp"
 
-
 void printShapesInfo(const somov::Shape* const* shapes, std::size_t count)
 {
   double full_area = 0.0;
