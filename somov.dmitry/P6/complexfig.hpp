@@ -38,6 +38,9 @@ namespace somov
     Shape** shapes;
     size_t k;
   };
+
+  void scaleShapes(Figure&, const point_t&, double);
+  void printInformation(const Figure&);
 }
 
 #endif
