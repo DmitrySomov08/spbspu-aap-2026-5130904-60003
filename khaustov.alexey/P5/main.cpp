@@ -1,9 +1,9 @@
-#include "base-types.hpp"
-#include "rectangle.hpp"
-#include "concave.hpp"
-#include "ellipse.hpp"
-#include "methods.hpp"
-#include "shape.hpp"
+#include "../common/base-types.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/concave.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/methods.hpp"
+#include "../common/shape.hpp"
 
 #include <cstddef>
 #include <iostream>

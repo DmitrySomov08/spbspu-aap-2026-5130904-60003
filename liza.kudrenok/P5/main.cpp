@@ -1,8 +1,8 @@
 #include <iostream>
 #include <stdexcept>
-#include "rectangle.hpp"
-#include "xquare.hpp"
-#include "bubble.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
+#include "../common/bubble.hpp"
 
 namespace kudrenok
 {

@@ -1,6 +1,6 @@
-#include "ellipse.hpp"
-#include "rectangle.hpp"
-#include "triangle.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/triangle.hpp"
 #include <iostream>
 #include <stdexcept>
 namespace zhukovskaya
@@ -49,7 +49,7 @@ namespace zhukovskaya
     return {total_width, total_height, total_pos};
   }
 
-  void deleteShapes(Shape **shapes, size_t size)
+  void deleteshapes(Shape **shapes, size_t size)
   {
     for (size_t i = 0; i < size; ++i)
     {
@@ -110,7 +110,7 @@ int main()
   catch (const std::exception &e)
   {
     std::cerr << "error of figure creating: " << e.what() << "\n";
-    deleteShapes(shapes, shape_cnt);
+    deleteshapes(shapes, shape_cnt);
     return 1;
   }
 
@@ -124,7 +124,7 @@ int main()
   if (!(std::cin >> pnt.x >> pnt.y >> ratio))
   {
     std::cerr << "error: invalid arguments\n";
-    deleteShapes(shapes, shape_cnt);
+    deleteshapes(shapes, shape_cnt);
     return 1;
   }
 
@@ -138,13 +138,13 @@ int main()
   catch (const std::exception &e)
   {
     std::cerr << e.what() << "\n";
-    deleteShapes(shapes, shape_cnt);
+    deleteshapes(shapes, shape_cnt);
     return 2;
   }
 
   std::cout << "after scale:\n";
   printInfo(shapes, shape_cnt);
 
-  deleteShapes(shapes, shape_cnt);
+  deleteshapes(shapes, shape_cnt);
   return 0;
 }
