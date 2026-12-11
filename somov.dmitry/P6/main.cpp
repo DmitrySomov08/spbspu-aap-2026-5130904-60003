@@ -1,31 +1,35 @@
 #include "../common/base-types.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/rubber.hpp"
-#include "../common/somov.hpp"
 #include "../common/triangle.hpp"
 #include "complexfig.hpp"
+#include "../common/somov.hpp"
 
 #include <iostream>
 #include <stdexcept>
 
-int main() {
-  somov::Shape *rect = nullptr;
-  somov::Shape *rubb = nullptr;
-  somov::Shape *tria = nullptr;
+int main()
+{
+  somov::Shape* rect = nullptr;
+  somov::Shape* rubb = nullptr;
+  somov::Shape* tria = nullptr;
 
-  try {
+  try
+  {
     somov::point_t get_point{};
 
     std::cout << "Please, enter the point: ";
     std::cin >> get_point.x >> get_point.y;
-    if (std::cin.fail()) {
+    if (std::cin.fail())
+    {
       throw std::invalid_argument("Incorrect input!");
     }
 
     double factor = 0.0;
     std::cout << "Enter factor: ";
     std::cin >> factor;
-    if (std::cin.fail() || factor <= 0) {
+    if (std::cin.fail() || factor <= 0)
+    {
       throw std::invalid_argument("Incorrect factor!");
     }
 
@@ -58,13 +62,17 @@ int main() {
     std::cout << "After:\n";
 
     somov::printInformation(figure);
-  } catch (std::invalid_argument &e) {
+  }
+  catch (std::invalid_argument& e)
+  {
     std::cerr << e.what() << "\n";
     delete rect;
     delete tria;
     delete rubb;
     return somov::incorrectParam;
-  } catch (std::exception &e) {
+  }
+  catch (std::exception& e)
+  {
     std::cerr << e.what();
     delete rect;
     delete tria;
