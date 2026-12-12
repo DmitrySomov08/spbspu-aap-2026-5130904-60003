@@ -25,14 +25,14 @@ namespace somov
     const Shape& first() const;
     Shape& at(size_t);
     const Shape& at(size_t) const;
-    Shape& get(size_t);
+    Shape& get(size_t) noexcept;
     const Shape& get(size_t) const;
     void remove(size_t);
     void dropFirst();
     void dropLast();
-    void clear();
-    size_t size() const;
-    bool empty() const;
+    void clear() noexcept;
+    size_t size() const noexcept;
+    bool empty() const noexcept;
   private:
     void checkPosition(size_t) const;
     Shape** shapes_;
