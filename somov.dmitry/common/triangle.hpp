@@ -1,16 +1,16 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef TRIANGLE_HPP
+#define TRIANGLE_HPP
 
 #include "base-types.hpp"
 #include "shape.hpp"
 
 namespace somov
 {
-  class Rectangle: public Shape
+  class Triangle: public Shape
   {
   public:
-    Rectangle(double width, double height, point_t pos);
-
+    Triangle(point_t a, point_t b, point_t c);
+    Shape *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &) override;
@@ -20,9 +20,9 @@ namespace somov
     void scaleUnsafely(double) override;
 
   private:
-    double width_;
-    double height_;
-    point_t center_;
+    point_t a_;
+    point_t b_;
+    point_t c_;
   };
 }
 

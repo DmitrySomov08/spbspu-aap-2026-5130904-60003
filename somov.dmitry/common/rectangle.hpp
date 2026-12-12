@@ -1,16 +1,16 @@
-#ifndef RUBBER_HPP
-#define RUBBER_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "base-types.hpp"
 #include "shape.hpp"
 
 namespace somov
 {
-  class Rubber: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Rubber(double r1, double r2, point_t center, double dx, double dy);
-
+    Rectangle(double width, double height, point_t pos);
+    Shape *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &) override;
@@ -20,8 +20,8 @@ namespace somov
     void scaleUnsafely(double) override;
 
   private:
-    double min_r_;
-    double max_r_;
+    double width_;
+    double height_;
     point_t center_;
   };
 }

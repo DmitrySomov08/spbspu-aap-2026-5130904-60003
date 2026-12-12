@@ -1,16 +1,16 @@
-#ifndef TRIANGLE_HPP
-#define TRIANGLE_HPP
+#ifndef RUBBER_HPP
+#define RUBBER_HPP
 
 #include "base-types.hpp"
 #include "shape.hpp"
 
 namespace somov
 {
-  class Triangle: public Shape
+  class Rubber: public Shape
   {
   public:
-    Triangle(point_t a, point_t b, point_t c);
-
+    Rubber(double r1, double r2, point_t center, double dx, double dy);
+    Shape *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &) override;
@@ -20,9 +20,9 @@ namespace somov
     void scaleUnsafely(double) override;
 
   private:
-    point_t a_;
-    point_t b_;
-    point_t c_;
+    double min_r_;
+    double max_r_;
+    point_t center_;
   };
 }
 

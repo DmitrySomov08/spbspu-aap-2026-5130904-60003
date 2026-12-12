@@ -3,10 +3,10 @@
 #include <exception>
 #include <stdexcept>
 
-#include "rectangle.hpp"
-#include "rubber.hpp"
-#include "somov.hpp"
-#include "triangle.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/rubber.hpp"
+#include "../common/somov.hpp"
+#include "../common/triangle.hpp"
 
 void printShapesInfo(const somov::Shape* const* shapes, std::size_t count)
 {

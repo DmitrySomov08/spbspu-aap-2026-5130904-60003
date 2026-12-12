@@ -14,6 +14,11 @@ namespace somov
     }
   }
 
+  Shape *Rubber::clone() const
+  {
+    return new Rubber(*this);
+  }
+
   double Rubber::getArea() const
   {
     const double pi = 3.1415;
@@ -28,7 +33,7 @@ namespace somov
     return {diameterFactor * max_r_, diameterFactor * max_r_, center_};
   }
 
-  void Rubber::move(const point_t& new_center)
+  void Rubber::move(const point_t &new_center)
   {
     center_ = new_center;
   }
