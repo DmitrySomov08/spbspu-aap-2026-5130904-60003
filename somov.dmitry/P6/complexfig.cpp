@@ -98,7 +98,7 @@ namespace somov
   {
     if (pos > k_)
     {
-      throw std::invalid_argument("ERROR: position must be >0 and <=k!");
+      throw std::out_of_range("ERROR: position must be >0 and <=k!");
     }
 
     Shape* const copy = other.clone();
@@ -160,7 +160,7 @@ namespace somov
     return *shapes_[pos];
   }
 
-  Shape& Figure::get(size_t pos)
+  Shape& Figure::get(size_t pos) noexcept
   {
     return *shapes_[pos];
   }
@@ -189,6 +189,7 @@ namespace somov
     }
 
     delete shapes_[pos];
+    shapes_[pos] = nullptr;
     delete[] shapes_;
     shapes_ = new_shapes;
     --k_;
@@ -204,7 +205,7 @@ namespace somov
     remove(k_ - 1);
   }
 
-  void Figure::clear()
+  void Figure::clear() noexcept
   {
     for (size_t i = 0; i < k_; ++i)
     {
@@ -216,12 +217,12 @@ namespace somov
     k_ = 0;
   }
 
-  size_t Figure::size() const
+  size_t Figure::size() const noexcept
   {
     return k_;
   }
 
-  bool Figure::empty() const
+  bool Figure::empty() const noexcept
   {
     return k_ == 0;
   }
